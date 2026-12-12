@@ -67,7 +67,7 @@ function pModal(p) {
   <div><label>Tag</label><select data-k="tag">${['', 'Popular', 'Fresh', 'New'].map((t) => `<option value="${t}" ${(v.tag || '') === t ? 'selected' : ''}>${t || 'No tag'}</option>`).join('')}</select></div>
   ${PF.map(([k, l]) => `<div><label>${l}</label><input data-k="${k}" value="${esc(v[k] || '')}"></div>`).join('')}
   <div><label>Price ($)</label><input id="pm-price" type="number" min="0" step="0.01" value="${v.price}"></div><div><label>Unit</label><select id="pm-unit">${['lb', 'piece', 'each', 'pack'].map((u) => `<option ${v.unit === u ? 'selected' : ''}>${u}</option>`).join('')}</select></div><div><label>Minimum quantity (0 = none)</label><input id="pm-min" type="number" min="0" step="0.5" value="${v.min_qty || 0}"></div>
-  <div><label>Sort order</label><input id="pm-sort" type="number" value="${v.sort || 0}"></div></div>
+  <div><label>Sort order</label><input id="pm-sort" type="number" value="${v.sort || 0}"></div><div><label>Code letter (B = beef → BW23)</label><input data-k="code_letter" maxlength="3" value="${esc(v.code_letter || '')}" placeholder="auto"></div></div>
   <div class="row wrap mt"><label class="chk"><input type="checkbox" id="pm-halal" ${v.halal ? 'checked' : ''}> Halal</label><label class="chk"><input type="checkbox" id="pm-stock" ${v.in_stock ? 'checked' : ''}> In stock</label><label class="chk"><input type="checkbox" id="pm-active" ${v.active ? 'checked' : ''}> Visible on website</label></div>
   <div class="row mt">${p ? `<button class="btn red ghost" data-act="p-del" data-id="${p.id}">Delete</button>` : ''}<span class="grow"></span><button class="btn" data-act="p-save" data-id="${p ? p.id : ''}">Save</button></div></div>`, 'c');
   const nm = $('#pm-name'), cat = $('#pm-cat');
@@ -90,6 +90,7 @@ D.uploadPic = uploadPic;
 ACT['p-save'] = async (a) => {
   const id = a.dataset.id, row = {}; $$('.modal [data-k]').forEach((i) => { row[i.dataset.k] = i.value.trim() || null; });
   Object.assign(row, { price: Number($('#pm-price').value), unit: $('#pm-unit').value, min_qty: Math.max(0, Number($('#pm-min').value) || 0), sort: Number($('#pm-sort').value) || 0, halal: $('#pm-halal').checked, in_stock: $('#pm-stock').checked, active: $('#pm-active').checked });
+  if (row.code_letter) row.code_letter = row.code_letter.toUpperCase().replace(/[^A-Z]/g, '').slice(0, 3) || null;
   if (row.category === '__new') { row.category = ($('#pm-newcat').value || '').trim() || null; }
   if (!row.category) throw new Error('Choose a category');
   if (!(row.price >= 0)) throw new Error('Enter a valid price');
@@ -208,22 +209,115 @@ ACT['u-role'] = async () => { const r = must(await S.sb.rpc('admin_set_role', { 
 ACT['u-active'] = async (a) => { must(await S.sb.from('profiles').update({ active: a.checked }).eq('id', a.dataset.id)); toast(a.checked ? 'Account enabled' : 'Account blocked'); };
 
 /* ---------- Settings ---------- */
-const SET = [['qty_quick_on', 'Quick-add buttons (+5 +10 +25) on products and in the cart', 'bool', true, 'Lets customers add a big amount with one tap. They can also type the quantity.'], ['qty_quick_1', '— quick-add button 1 (lb/units)', 'number', 5, '0 hides this button.'], ['qty_quick_2', '— quick-add button 2', 'number', 10, '0 hides this button.'], ['qty_quick_3', '— quick-add button 3', 'number', 25, '0 hides this button.'], ['card_small_below', 'Small card order limit ($)', 'number', 50, 'Card orders under this amount (items + delivery) get a small fee. Orders at or above it pay nothing extra.'], ['card_small_pct', 'Small card order fee (% of the limit)', 'number', 2.5, '2.5 on a $50 limit = $1.25. Set 0 to switch the fee off.'], ['delivery_fee', 'Delivery fee ($)', 'number', 9.99, 'Charged on each order (except free-delivery cases).'], ['free_delivery_lb', 'Free delivery from (lb)', 'number', 100, 'Orders with this many lb or more get free delivery.'], ['first_order_free', 'First order delivery is free', 'bool', true, 'For new customers.'], ['deals_page_size', 'Deals per page', 'number', 4, 'How many deal cards show per page on the website.'], ['card_enabled', 'Accept card payments (Stripe)', 'bool', false, 'Turn ON only after Stripe is connected (see STRIPE-SETUP.md). Customers can then choose card at checkout.'], ['card_hold_buffer_pct', 'Card hold: extra % above the order total', 'number', 15, 'Covers weight differences. The card is charged only the exact final amount; the rest is released.'], ['cod_enabled', 'Allow cash on delivery', 'bool', false, 'OFF = customers must pay by card (turn card payments ON first, or nobody can order).'], ['products_per_page', 'Products per page', 'number', 10, 'How many products show on each page of the shop (most popular first).'], ['sticky_menu', 'Keep the category menu (All, Meat, Fish…) pinned while shopping', 'bool', true, 'The menu stays at the top of the screen only while the customer is in the product section.'],
+const SET = [['min_order_lb', 'Minimum order (lb)', 'number', 10, 'Customers must order at least this many pounds in total (any mix of meat and fish). 0 = no minimum.'], ['qty_quick_on', 'Quick-add buttons (+5 +10 +25) on products and in the cart', 'bool', true, 'Lets customers add a big amount with one tap. They can also type the quantity.'], ['qty_quick_1', '— quick-add button 1 (lb/units)', 'number', 5, '0 hides this button.'], ['qty_quick_2', '— quick-add button 2', 'number', 10, '0 hides this button.'], ['qty_quick_3', '— quick-add button 3', 'number', 25, '0 hides this button.'], ['card_small_below', 'Small card order limit ($)', 'number', 50, 'Card orders under this amount (items + delivery) get a small fee. Orders at or above it pay nothing extra.'], ['card_small_pct', 'Small card order fee (% of the limit)', 'number', 2.5, '2.5 on a $50 limit = $1.25. Set 0 to switch the fee off.'], ['delivery_fee', 'Delivery fee ($)', 'number', 9.99, 'Charged on each order (except free-delivery cases).'], ['free_delivery_lb', 'Free delivery from (lb)', 'number', 100, 'Orders with this many lb or more get free delivery.'], ['first_order_free', 'First order delivery is free', 'bool', true, 'For new customers.'], ['deals_page_size', 'Deals per page', 'number', 4, 'How many deal cards show per page on the website.'], ['card_enabled', 'Accept card payments (Stripe)', 'bool', false, 'Turn ON only after Stripe is connected (see STRIPE-SETUP.md). Customers can then choose card at checkout.'], ['card_hold_buffer_pct', 'Card hold: extra % above the order total', 'number', 15, 'Covers weight differences. The card is charged only the exact final amount; the rest is released.'], ['cod_enabled', 'Allow cash on delivery', 'bool', false, 'OFF = customers must pay by card (turn card payments ON first, or nobody can order).'], ['products_per_page', 'Products per page', 'number', 10, 'How many products show on each page of the shop (most popular first).'], ['sticky_menu', 'Keep the category menu (All, Meat, Fish…) pinned while shopping', 'bool', true, 'The menu stays at the top of the screen only while the customer is in the product section.'],
   ['anim_enabled', 'Slideshow button animations', 'bool', true, 'A short animation (fish swimming, animals walking…) plays before the page scrolls to the products.'], ['anim_meat', '— animation for Meat (chicken, desi bull, goat)', 'bool', true, ''], ['anim_fish', '— animation for Fish (swimming fish)', 'bool', true, ''], ['anim_grocery', '— animation for Grocery (rice, milk, eggs)', 'bool', true, ''], ['anim_produce', '— animation for Fresh produce (tomato, carrot, spinach)', 'bool', true, ''],
-  ['max_orders_per_hour', 'Max orders per customer per hour', 'number', 8, 'Spam protection.']];
+  ['max_orders_per_hour', 'Max orders per customer per hour', 'number', 8, 'Spam protection.'], ['week1_monday', 'Week 1 starts on (a Monday)', 'date', '2026-07-06', 'Item codes like BW23 count weeks from this Monday. Week 23 = the week of Dec 7, 2026. Change only if you want to restart the count.'], ['shop_phone', 'Shop phone (printed on receipts)', 'text', '', 'Optional.'], ['receipt_note', 'Thank-you note on receipts', 'text', 'Thank you for shopping with Deshi Drop! Fresh, zabiha halal, from store to door.', 'Printed at the bottom of the customer receipt.'], ['receipt_email_on', 'E-mail every new order receipt to the shop', 'bool', true, 'Sends to deshidrop.info@gmail.com with the subject starting [TodaySale] (needs the send-receipt function, see UPLOAD-GUIDE).']];
 VIEWS.settings = adminOnly(async () => {
   const cur = {}; must(await S.sb.from('settings').select('*')).forEach((r) => { cur[r.key] = r.value; });
-  $('#view').innerHTML = `<div class="card" style="max-width:640px"><div class="f">${SET.map(([k, l, t, d, h]) => t === 'bool' ? `<div class="full"><label class="chk"><input type="checkbox" data-s="${k}" ${(cur[k] ?? d) ? 'checked' : ''}> ${l}</label><div class="mute small">${h}</div></div>` : `<div><label>${l}</label><input data-s="${k}" type="number" step="0.01" value="${cur[k] ?? d}"><div class="mute small">${h}</div></div>`).join('')}</div><button class="btn mt" data-act="s-save">Save settings</button>
+  $('#view').innerHTML = `<div class="card" style="max-width:640px"><div class="f">${SET.map(([k, l, t, d, h]) => t === 'bool' ? `<div class="full"><label class="chk"><input type="checkbox" data-s="${k}" ${(cur[k] ?? d) ? 'checked' : ''}> ${l}</label><div class="mute small">${h}</div></div>` : `<div class="${t === 'text' ? 'full' : ''}"><label>${l}</label><input data-s="${k}" type="${t === 'number' ? 'number' : t}" ${t === 'number' ? 'step="0.01"' : ''} value="${esc(cur[k] ?? d)}"><div class="mute small">${h}</div></div>`).join('')}</div><button class="btn mt" data-act="s-save">Save settings</button>
   <p class="mute small">Note: some checkout sentences on the website still say “from $9.99”; the amount actually charged always follows this page.</p></div>`;
 });
-ACT['s-save'] = async () => { const rows = $$('[data-s]').map((i) => ({ key: i.dataset.s, value: i.type === 'checkbox' ? i.checked : Number(i.value) })); must(await S.sb.from('settings').upsert(rows)); toast('Settings saved'); };
+ACT['s-save'] = async () => { const rows = $$('[data-s]').map((i) => ({ key: i.dataset.s, value: i.type === 'checkbox' ? i.checked : (i.type === 'number' ? Number(i.value) : i.value.trim()) })); must(await S.sb.from('settings').upsert(rows)); toast('Settings saved'); };
 
-/* ---------- Activity ---------- */
+/* ---------- Activity (plain language, grouped by day) ---------- */
+const ACT_SETTING = Object.fromEntries(SET.map((s) => [s[0], s[1].replace(/\s*\(\$\)/, '')]));
+Object.assign(ACT_SETTING, { carousel: 'Homepage slideshow', cod_enabled: 'Cash on delivery', sticky_menu: 'Sticky category menu', qty_quick_on: 'Quick-add buttons', qty_quick_1: 'Quick-add button 1', qty_quick_2: 'Quick-add button 2', qty_quick_3: 'Quick-add button 3', card_small_below: 'Small card order limit', card_small_pct: 'Small card order fee %', week1_monday: 'Start date of Week 1', shop_timezone: 'Shop time zone', shop_phone: 'Shop phone', receipt_note: 'Receipt thank-you note', receipt_email_on: 'E-mail receipts', site_images: 'Site pictures' });
+const ACT_MONEY = ['delivery_fee', 'card_small_below'];
+const ACT_FIELD = { name: 'name', name_bn: 'Bangla name', name_ar: 'Arabic name', category: 'category', sub: 'type', unit: 'unit', tag: 'tag', icon: 'icon', halal: 'halal label', sort: 'position', min_qty: 'minimum order', code_letter: 'code letter', description: 'description', pct: 'discount %', label: 'label' };
+const cap = (s) => { s = String(s ?? '').replace(/_/g, ' '); return s.charAt(0).toUpperCase() + s.slice(1); };
+const q = (s) => '“' + s + '”';
+const onoff = (v) => (v ? 'ON' : 'OFF');
+const plainVal = (k, v) => {
+  if (v === null || v === undefined || v === '') return 'empty';
+  if (v === true || v === false) return onoff(v);
+  if (typeof v === 'number') return ACT_MONEY.includes(k) || k === 'price' ? money(v) : String(v);
+  if (typeof v === 'object') return 'new settings';
+  const s = String(v); return s.length > 60 ? s.slice(0, 57) + '…' : s;
+};
+function describeAudit(r, names) {
+  const d = r.detail || {}, n = d.new || {}, o = d.old || {}, t = r.table_name, a = r.action;
+  const nm = (src) => src.name || names[t + ':' + r.row_id] || '';
+  if (a === 'set_role') return ['🔑', `${d.email || 'A user'} was given the role “${cap(d.role)}”.`];
+  if (t === 'orders') {
+    const code = n.code || o.code || names['orders:' + r.row_id] || 'an order';
+    if (a === 'insert') return ['🧾', `New order ${code} was created${n.customer_name ? ' for ' + n.customer_name : ''}${n.total != null ? ' (' + money(n.total) + ')' : ''}.`];
+    if (a === 'delete') return ['🗑️', `Order ${code} was deleted.`];
+    const out = [];
+    if ('status' in n) out.push(`Order ${code} moved from ${q(cap(o.status))} to ${q(cap(n.status))}.`);
+    if ('pay_status' in n) out.push(`Payment for order ${code} changed from ${q(cap(o.pay_status))} to ${q(cap(n.pay_status))}.`);
+    if ('driver_id' in n) out.push(n.driver_id ? `A driver was assigned to order ${code}.` : `The driver was removed from order ${code}.`);
+    if ('total' in n) out.push(`Total of order ${code} changed from ${money(o.total)} to ${money(n.total)}.`);
+    if ('receipt_emailed_at' in n) out.push(`Receipt for order ${code} was e-mailed.`);
+    if (!out.length) out.push(`Order ${code} was updated.`);
+    return ['🧾', out.join(' ')];
+  }
+  if (t === 'products') {
+    const p = q(nm(n) || nm(o) || 'a product');
+    if (a === 'insert') return ['➕', `New product added: ${p}${n.price != null ? ' at ' + money(n.price) : ''}.`];
+    if (a === 'delete') return ['🗑️', `Product ${p} was deleted.`];
+    const out = [];
+    Object.keys(n).forEach((k) => {
+      if (k === 'price') out.push(`Price of ${p} changed from ${money(o.price)} to ${money(n.price)}.`);
+      else if (k === 'in_stock') out.push(n.in_stock ? `${p} is back in stock.` : `${p} was marked out of stock.`);
+      else if (k === 'active') out.push(n.active ? `${p} is now shown on the website.` : `${p} was hidden from the website.`);
+      else if (k === 'sort') out.push(`${p} was moved in the product list.`);
+      else if (k === 'image_url' || k === 'photo_key') out.push(`The picture of ${p} was changed.`);
+      else if (k === 'min_qty') out.push(Number(n.min_qty) > 0 ? `Minimum order of ${p} set to ${n.min_qty}.` : `Minimum order of ${p} was removed.`);
+      else out.push(`The ${ACT_FIELD[k] || cap(k).toLowerCase()} of ${p} changed from ${q(plainVal(k, o[k]))} to ${q(plainVal(k, n[k]))}.`);
+    });
+    return ['📦', out.join(' ') || `${p} was updated.`];
+  }
+  if (t === 'deals') {
+    const p = q(names['deals:' + r.row_id] || 'a deal');
+    if (a === 'insert') return ['🏷️', `A new deal was added${n.pct ? ' (' + n.pct + '% off)' : ''}.`];
+    if (a === 'delete') return ['🗑️', 'A deal was deleted.'];
+    const out = [];
+    Object.keys(n).forEach((k) => {
+      if (k === 'sort') out.push(`The order of the deals was changed (${p} moved).`);
+      else if (k === 'active') out.push(n.active ? `Deal ${p} was turned on.` : `Deal ${p} was turned off.`);
+      else if (k === 'pct') out.push(`Discount of deal ${p} changed from ${o.pct}% to ${n.pct}%.`);
+      else if (k === 'starts_at' || k === 'ends_at') out.push(`The ${k === 'starts_at' ? 'start' : 'end'} date of deal ${p} was changed.`);
+      else out.push(`Deal ${p}: ${ACT_FIELD[k] || cap(k).toLowerCase()} was changed.`);
+    });
+    return ['🏷️', out.join(' ') || `Deal ${p} was updated.`];
+  }
+  if (t === 'settings') {
+    const k = r.row_id || n.key || o.key, lab = q(ACT_SETTING[k] || cap(k));
+    if (a === 'delete') return ['⚙️', `Setting ${lab} was removed.`];
+    const nv = n.value, ov = o.value;
+    if (nv !== null && typeof nv === 'object') return ['⚙️', `${ACT_SETTING[k] || cap(k)} was edited.`];
+    if (a === 'insert') return ['⚙️', `Setting ${lab} was set to ${plainVal(k, nv)}.`];
+    if (typeof nv === 'boolean') return ['⚙️', `${ACT_SETTING[k] || cap(k)} was turned ${onoff(nv)}.`];
+    return ['⚙️', `Setting ${lab} changed from ${plainVal(k, ov)} to ${plainVal(k, nv)}.`];
+  }
+  if (t === 'site_content') {
+    const k = r.row_id || n.key || o.key;
+    return ['✏️', a === 'delete' ? `Website text ${q(k)} was reset to the default.` : `Website text ${q(k)} was ${a === 'insert' ? 'added' : 'edited'}.`];
+  }
+  return ['📝', `${cap(a)} in ${cap(t || 'the system')}.`];
+}
 VIEWS.activity = adminOnly(async () => {
-  const rows = must(await S.sb.from('audit_log').select('*').order('at', { ascending: false }).limit(200)), who = {};
-  must(await S.sb.from('profiles').select('id,full_name').in('role', ['admin', 'staff', 'driver'])).forEach((p) => { who[p.id] = p.full_name; });
-  const sum = (r) => { const d = r.detail || {}, n = d.new || {}, o = d.old || {}; if (r.action === 'set_role') return `${d.email} → ${d.role}`; const keys = Object.keys(n).filter((k) => r.action === 'update').map((k) => `${k}: ${o[k] ?? '∅'} → ${n[k] ?? '∅'}`).join(', '); return keys || (n.name || n.code || o.name || o.code || r.row_id || ''); };
-  $('#view').innerHTML = `<div class="card scroll"><table class="tbl"><thead><tr><th>When</th><th>Who</th><th>What</th><th>Details</th></tr></thead><tbody>${rows.map((r) => `<tr><td class="small">${fmtDT(r.at)}</td><td>${esc(who[r.user_id] || (r.user_id || '').slice(0, 8))}</td><td><span class="pill">${esc(r.action)} ${esc(r.table_name || '')}</span></td><td class="small mute">${esc(sum(r)).slice(0, 220)}</td></tr>`).join('') || '<tr><td colspan="4" class="empty">Nothing yet</td></tr>'}</tbody></table></div>`;
+  const rows = must(await S.sb.from('audit_log').select('*').order('at', { ascending: false }).limit(200)), who = {}, names = {};
+  must(await S.sb.from('profiles').select('id,full_name').in('role', ['admin', 'staff', 'driver'])).forEach((p) => { who[p.id] = p.full_name || ''; });
+  const ids = (tb) => [...new Set(rows.filter((r) => r.table_name === tb && r.row_id).map((r) => r.row_id))].slice(0, 150);
+  try {
+    const pi = ids('products'); if (pi.length) must(await S.sb.from('products').select('id,name').in('id', pi)).forEach((p) => { names['products:' + p.id] = p.name; });
+    const oi = ids('orders'); if (oi.length) must(await S.sb.from('orders').select('id,code').in('id', oi)).forEach((o) => { names['orders:' + o.id] = o.code; });
+    const di = ids('deals'); if (di.length) {
+      const dl = must(await S.sb.from('deals').select('id,product_id').in('id', di)), pids = [...new Set(dl.map((x) => x.product_id).filter(Boolean))];
+      const pm = {}; if (pids.length) must(await S.sb.from('products').select('id,name').in('id', pids)).forEach((p) => { pm[p.id] = p.name; });
+      dl.forEach((x) => { names['deals:' + x.id] = pm[x.product_id] || ''; });
+    }
+  } catch (e) { /* names are a nicety; the log still works without them */ }
+  const dayLab = (t) => { const d = new Date(t), td = new Date(), y = new Date(Date.now() - 864e5), same = (a, b) => a.toDateString() === b.toDateString(); return same(d, td) ? 'Today' : same(d, y) ? 'Yesterday' : d.toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric' }); };
+  const tm = (t) => new Date(t).toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' });
+  let last = '', html = '';
+  rows.forEach((r) => {
+    const dl = dayLab(r.at); if (dl !== last) { html += `<h3 class="alog-day">${esc(dl)}</h3>`; last = dl; }
+    const [ico, txt] = describeAudit(r, names), me = S.me && r.user_id === S.me.id;
+    html += `<div class="alog-row"><span class="alog-ico" aria-hidden="true">${ico}</span><div class="alog-body"><div class="alog-txt">${esc(txt)}</div><div class="alog-meta">${esc(me ? 'You' : (who[r.user_id] || 'A team member'))} · ${esc(tm(r.at))}</div></div></div>`;
+  });
+  $('#view').innerHTML = `<p class="mute small" style="margin:0 0 10px">What changed on the website and dashboard, newest first (last 200 changes).</p><div class="card alog">${html || '<div class="empty">Nothing yet</div>'}</div>`;
 });
 
 /* add a user (staff / driver / admin / customer) through the admin-users function */
@@ -256,3 +350,37 @@ ACT['u-pw'] = async (a) => {
   await userCall({ action: 'set_password', user_id: a.dataset.id, password: pw }); toast('Password changed — tell them the new one');
 };
 })();
+
+/* ---------------- Jumu'ah mosque list (shown on the website on Fridays) ---------------- */
+const clk = (t) => { const [h, m] = String(t).split(':').map(Number); return ((h % 12) || 12) + ':' + String(m).padStart(2, '0') + (h >= 12 ? ' PM' : ' AM'); };
+VIEWS.juma = adminOnly(async () => {
+  const r = await S.sb.from('jumuah_mosques').select('*').order('city').order('name');
+  if (r.error) { $('#view').innerHTML = `<div class="card"><h3>Jumu'ah list not set up yet</h3><p>Run <b>supabase/phase12.sql</b> in the Supabase SQL Editor, then open this page again.</p></div>`; return; }
+  S.juma = r.data;
+  $('#view').innerHTML = `<div class="head"><h2>🕌 Jumu'ah mosques</h2></div>
+  <p class="mute">Visitors to the website see this list on <b>Fridays between Sunrise and Asr</b>: they type their Michigan ZIP and get the next Jumu'ah (1st, 2nd, 3rd…) at the nearest mosques. Only enter times the mosque itself published.</p>
+  <div class="card mt scroll"><table class="tbl"><thead><tr><th>Mosque</th><th>City · ZIP</th><th>Jumu'ah times</th><th>Show</th><th></th></tr></thead><tbody>
+  ${S.juma.map((m) => `<tr><td><b>${esc(m.name)}</b><div class="mute small">${esc(m.address)}</div></td><td>${esc(m.city)} · ${esc(m.zip)}</td>
+  <td class="small">${(m.sessions || []).map((x, i) => `<b>${i + 1}.</b> ${clk(x.t)}${x.label ? ' (' + esc(x.label) + ')' : ''}`).join('<br>') || '<span class="mute">not added</span>'}</td>
+  <td><input type="checkbox" data-act="jm-on" data-id="${m.id}" ${m.active ? 'checked' : ''} aria-label="Show"></td>
+  <td><button class="btn ghost sm" data-act="jm-edit" data-id="${m.id}">Edit</button> <button class="btn ghost sm red" data-act="jm-del" data-id="${m.id}">✕</button></td></tr>`).join('') || '<tr><td colspan="5" class="empty">No mosques yet</td></tr>'}</tbody></table></div>
+  <div class="card mt" id="jm-form"><h3 id="jm-ft">Add a mosque</h3><input type="hidden" id="jm-id">
+  <div class="f"><div class="full"><label>Mosque name</label><input id="jm-n" maxlength="120" placeholder="Masjid name"></div>
+  <div class="full"><label>Street address</label><input id="jm-a" maxlength="160" placeholder="9945 W Vernor Hwy"></div>
+  <div><label>City</label><input id="jm-c" maxlength="80" placeholder="Dearborn"></div><div><label>ZIP code (Michigan)</label><input id="jm-z" maxlength="5" inputmode="numeric" placeholder="48120"></div>
+  ${[1, 2, 3, 4].map((i) => `<div><label>${['1st', '2nd', '3rd', '4th'][i - 1]} Jumu'ah time (leave empty if none)</label><input id="jm-t${i}" type="time"></div><div><label>${['1st', '2nd', '3rd', '4th'][i - 1]} label (optional: English, Arabic…)</label><input id="jm-l${i}" maxlength="30"></div>`).join('')}
+  <div class="full"><label>Note (optional, e.g. “Summer times”)</label><input id="jm-no" maxlength="200"></div></div>
+  <div class="row mt"><button class="btn" data-act="jm-save">Save mosque</button><button class="btn ghost" data-act="jm-new">Clear form</button></div>
+  <p class="mute small">The website sorts by the next prayer and then by distance from the visitor's ZIP. Times change with the season — update them here whenever a mosque changes its schedule.</p></div>`;
+});
+ACT['jm-edit'] = (a) => { const m = S.juma.find((x) => String(x.id) === String(a.dataset.id)); if (!m) return; $('#jm-ft').textContent = 'Edit mosque'; $('#jm-id').value = m.id; $('#jm-n').value = m.name; $('#jm-a').value = m.address; $('#jm-c').value = m.city; $('#jm-z').value = m.zip; $('#jm-no').value = m.note || '';
+  for (let i = 1; i <= 4; i++) { const x = (m.sessions || [])[i - 1]; $('#jm-t' + i).value = x ? x.t : ''; $('#jm-l' + i).value = x ? x.label || '' : ''; } $('#jm-form').scrollIntoView({ behavior: 'smooth' }); };
+ACT['jm-new'] = () => D.go('juma');
+ACT['jm-save'] = async () => {
+  const zip = $('#jm-z').value.trim(), name = $('#jm-n').value.trim(); if (!name) return toast('Please type the mosque name'); if (!/^\d{5}$/.test(zip)) return toast('Please enter a 5-digit ZIP code');
+  const sessions = []; for (let i = 1; i <= 4; i++) { const t = $('#jm-t' + i).value; if (t) sessions.push({ t, label: $('#jm-l' + i).value.trim() }); } sessions.sort((x, y) => x.t.localeCompare(y.t));
+  const row = { name, address: $('#jm-a').value.trim(), city: $('#jm-c').value.trim(), zip, sessions, note: $('#jm-no').value.trim(), updated_at: new Date().toISOString() }, id = $('#jm-id').value;
+  must(id ? await S.sb.from('jumuah_mosques').update(row).eq('id', id) : await S.sb.from('jumuah_mosques').insert(row)); toast('Saved — visitors see it right away'); D.go('juma');
+};
+ACT['jm-on'] = async (a) => { must(await S.sb.from('jumuah_mosques').update({ active: a.checked }).eq('id', a.dataset.id)); toast('Saved'); };
+ACT['jm-del'] = async (a) => { if (!confirm('Delete this mosque?')) return; must(await S.sb.from('jumuah_mosques').delete().eq('id', a.dataset.id)); D.go('juma'); };

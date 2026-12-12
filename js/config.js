@@ -5,13 +5,10 @@
    GOOGLE   Google Cloud Console → APIs & Services → Credentials → OAuth client ID (Web).
             Add your site address under "Authorized JavaScript origins".
    FACEBOOK developers.facebook.com → create an app → Facebook Login → add your site domain.
-   TIKTOK   developers.tiktok.com → Login Kit. TikTok only returns a one-time "code"; exchanging it for
-            the user's profile needs a server (it requires your client secret), so the front-end can only
-            start the redirect. Set redirectUri to the server page that finishes the login. */
+   APPLE    Works through the Supabase backend (Authentication → Providers → Apple); nothing to set here. */
 window.DD_CONFIG = {
   auth: {
     google:   { clientId: '' },
-    facebook: { appId: '', version: 'v21.0' },
-    tiktok:   { clientKey: '', redirectUri: '' }
+    facebook: { appId: '', version: 'v21.0' }
   }
 };

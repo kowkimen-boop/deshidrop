@@ -33,18 +33,19 @@
     { name: "Whole Head (per lb)", name_bn: "গরুর মাথা (প্রতি পাউন্ড)", cat: "Meat", cat_bn: "মাংস", sub: "Beef", price: "$3.50", icon: "beef" },
     { name: "Beef Koliza (per lb)", name_bn: "গরুর কলিজা (প্রতি পাউন্ড)", cat: "Meat", cat_bn: "মাংস", sub: "Beef", price: "$3.50", icon: "beef" },
     { name: "Meat – Regular (per lb)", name_bn: "গরুর মাংস – সাধারণ (প্রতি পাউন্ড)", cat: "Meat", cat_bn: "মাংস", sub: "Beef", price: "$6.00", tag: "Popular", icon: "beef", photo: "fl_cubes" },
-    { name: "Meat & Bones – Zero Fat (per lb)", name_bn: "হাড়সহ গরুর মাংস – জিরো ফ্যাট (প্রতি পাউন্ড)", cat: "Meat", cat_bn: "মাংস", sub: "Beef", price: "$5.50", icon: "beef", photo: "fl_beef" },
+    { name: "Meat & Bones – Zero Fat (per lb)", name_bn: "হাড়সহ গরুর মাংস – জিরো ফ্যাট (প্রতি পাউন্ড)", cat: "Meat", cat_bn: "মাংস", sub: "Beef", price: "$4.50", icon: "beef", photo: "dec_mb" },
     { name: "Meat & Bones – Regular (per lb)", name_bn: "হাড়সহ গরুর মাংস – সাধারণ (প্রতি পাউন্ড)", cat: "Meat", cat_bn: "মাংস", sub: "Beef", price: "$4.50", icon: "beef", photo: "pl_mb_regular" },
     { name: "Sina – Only (per lb)", name_bn: "সিনা – শুধু (প্রতি পাউন্ড)", cat: "Meat", cat_bn: "মাংস", sub: "Beef", price: "$4.50", icon: "beef", photo: "pl_sina" },
     { name: "Poncha – Only (per lb)", name_bn: "পোঁচা – শুধু (প্রতি পাউন্ড)", cat: "Meat", cat_bn: "মাংস", sub: "Beef", price: "$4.50", icon: "beef", photo: "pl_poncha" },
     { name: "Leg – Meat & Bones (per lb)", name_bn: "রান – হাড়সহ মাংস (প্রতি পাউন্ড)", cat: "Meat", cat_bn: "মাংস", sub: "Beef", price: "$4.50", icon: "beef", photo: "pl_leg" },
     { name: "Beef Gurda – Kidney (per lb)", name_bn: "গরুর গুর্দা (প্রতি পাউন্ড)", cat: "Meat", cat_bn: "মাংস", sub: "Beef", price: "$3.50", icon: "beef", photo: "pl_gurda" },
     { name: "Brain – Full (per piece)", name_bn: "মগজ – পুরো (প্রতি পিস)", cat: "Meat", cat_bn: "মাংস", sub: "Beef", price: "$10.00", icon: "beef", photo: "pl_brain" },
-    { name: "Lamb (per lb)", name_bn: "ভেড়ার মাংস (প্রতি পাউন্ড)", cat: "Meat", cat_bn: "মাংস", sub: "Lamb & Goat", price: "$6.00", tag: "Min 10 lb", icon: "lamb", photo: "pl_lamb", min_qty: 10 },
-    { name: "Goat (per lb)", name_bn: "খাসির মাংস (প্রতি পাউন্ড)", cat: "Meat", cat_bn: "মাংস", sub: "Lamb & Goat", price: "$8.00", tag: "Min 10 lb", icon: "lamb", photo: "pl_goat", min_qty: 10 },
-    { name: "Meat – Zero Fat (per lb)", name_bn: "গরুর মাংস – জিরো ফ্যাট (প্রতি পাউন্ড)", cat: "Meat", cat_bn: "মাংস", sub: "Beef", price: "$7.30", icon: "beef", photo: "beef" },
-    { name: "Chicken Soft (per lb)", name_bn: "নরম মুরগি (প্রতি পাউন্ড)", cat: "Meat", cat_bn: "মাংস", sub: "Chicken", price: "$2.50", tag: "Fresh", icon: "chicken", photo: "onion" },
-    { name: "Chicken Hard (per piece)", name_bn: "শক্ত মুরগি (প্রতি পিস)", cat: "Meat", cat_bn: "মাংস", sub: "Chicken", price: "$5.00", icon: "chicken", photo: "fl_chicken" },
+    { name: "Lamb (per lb)", name_bn: "ভেড়ার মাংস (প্রতি পাউন্ড)", cat: "Meat", cat_bn: "মাংস", sub: "Lamb & Goat", price: "$6.00", tag: "Weekend special", icon: "lamb", photo: "pl_lamb" },
+    { name: "Goat (per lb)", name_bn: "খাসির মাংস (প্রতি পাউন্ড)", cat: "Meat", cat_bn: "মাংস", sub: "Lamb & Goat", price: "$8.00", tag: "Weekend special", icon: "lamb", photo: "pl_goat" },
+    { name: "Meat – Zero Fat (per lb)", name_bn: "গরুর মাংস – জিরো ফ্যাট (প্রতি পাউন্ড)", cat: "Meat", cat_bn: "মাংস", sub: "Beef", price: "$6.00", icon: "beef", photo: "dec_boneless" },
+    { name: "Chicken Soft (per lb)", name_bn: "নরম মুরগি (প্রতি পাউন্ড)", cat: "Meat", cat_bn: "মাংস", sub: "Chicken", price: "$2.50", tag: "Fresh", icon: "chicken", photo: "dec_regular" },
+    { name: "Pigeon (per piece)", name_bn: "কবুতর (প্রতি পিস)", cat: "Meat", cat_bn: "মাংস", sub: "Chicken", price: "$12.00", tag: "New", icon: "chicken", photo: "dec_pigeon" },
+    { name: "Chicken Hard (per piece)", name_bn: "শক্ত মুরগি (প্রতি পিস)", cat: "Meat", cat_bn: "মাংস", sub: "Chicken", price: "$6.00", tag: "Buy 4 get 1 free", icon: "chicken", photo: "dec_hard" },
     { name: "Chicken Leg – with skin (per lb)", name_bn: "চামড়াসহ মুরগির রান (প্রতি পাউন্ড)", cat: "Meat", cat_bn: "মাংস", sub: "Chicken", price: "$1.50", icon: "chicken" },
     { name: "Chicken Leg – without skin (per lb)", name_bn: "চামড়া ছাড়া মুরগির রান (প্রতি পাউন্ড)", cat: "Meat", cat_bn: "মাংস", sub: "Chicken", price: "$2.00", icon: "chicken" },
     { name: "Chicken Breast (per lb)", name_bn: "মুরগির ব্রেস্ট (প্রতি পাউন্ড)", cat: "Meat", cat_bn: "মাংস", sub: "Chicken", price: "$3.50", icon: "chicken", photo: "potato" },
@@ -90,6 +91,7 @@
     "Meat – Zero Fat (per lb)":"لحم بقري – بدون دهن (للرطل)",
     "Chicken Soft (per lb)":"دجاج طري (للرطل)",
     "Chicken Hard (per piece)":"دجاج قاسي (للحبة)",
+    "Pigeon (per piece)":"حمام (للحبة)",
     "Meat & Bones – Regular (per lb)":"لحم بقري بالعظم – عادي (للرطل)",
     "Sina – Only (per lb)":"صدر بقري فقط (للرطل)",
     "Poncha – Only (per lb)":"بونشا فقط (للرطل)",
@@ -183,6 +185,7 @@
             ${p.deal ? `<div class="price has-deal"><s class="was">${escH(p.price)}</s><span class="now">${escH(p.salePrice)}</span></div>` : `<div class="price">${escH(p.price)}</div>`}
             ${p.in_stock === false ? '<span class="sold-tag">Sold out</span>' : `<button class="add-btn" type="button" data-pid="${i}" aria-label="Add to cart">+</button>`}
           </div>
+          ${(p.cat === 'Meat' && (p.sub === 'Beef' || p.sub === 'Lamb & Goat') && p.in_stock !== false) ? `<button class="card-cust" type="button" data-cust="${i}"><span aria-hidden="true">✂</span> ${escH(window.__ddCustT ? window.__ddCustT('btn', lang) : 'Customize')}</button>` : ''}
         </div>
       </div>`; }
 
@@ -334,6 +337,7 @@
     "fl_beef": "img/p/fl_beef.jpg",
     "fl_chicken": "img/p/fl_chicken.jpg",
     "fl_cubes": "img/p/fl_cubes.jpg",
+    "dec_pigeon": "img/p/dec_pigeon.jpg", "dec_hard": "img/p/dec_hard.jpg", "dec_regular": "img/p/dec_regular.jpg", "dec_mb": "img/p/dec_mb.jpg", "dec_boneless": "img/p/dec_boneless.jpg",
     "chicken_breast": "img/p/chicken_breast.jpg",
     "pepper": "img/p/pepper.jpg",
     "spinach": "img/p/spinach.jpg",

@@ -77,7 +77,7 @@ ACT.range = (a) => { S.range = Number(a.dataset.d); D.go('overview'); };
 /* ---------- Orders ---------- */
 let OF = { st: 'all', q: '' }, drivers = [];
 VIEWS.orders = async () => {
-  const [o, dr] = await Promise.all([S.sb.from('orders').select('*, order_items(id,name,qty,unit_price,list_price,photo_key,image_url)').order('created_at', { ascending: false }).limit(500), S.sb.from('profiles').select('id,full_name').eq('role', 'driver')]);
+  const [o, dr] = await Promise.all([S.sb.from('orders').select('*, order_items(id,name,qty,unit_price,list_price,photo_key,image_url,item_code)').order('created_at', { ascending: false }).limit(500), S.sb.from('profiles').select('id,full_name').eq('role', 'driver')]);
   S.orders = must(o); drivers = must(dr); S.orders.forEach((r) => S.seen.add(r.id));
   $('#va').innerHTML = isAdmin() ? '<button class="btn ghost sm" data-act="csv-orders">⬇ Export CSV</button>' : '';
   drawOrders();
@@ -88,7 +88,7 @@ function drawOrders() {
   $('#view').innerHTML = `<div class="row wrap" style="margin-bottom:12px"><div class="seg">${['all', ...Object.keys(STATUS)].map((k) => `<button data-act="ofilter" data-k="${k}" class="${OF.st === k ? 'on' : ''}">${k === 'all' ? 'All' : STATUS[k]} ${cnt(k)}</button>`).join('')}</div>
     <input id="oq" placeholder="Search code, name, phone, address…" value="${esc(OF.q)}" style="max-width:300px"></div>
     <div class="card scroll"><table class="tbl"><thead><tr><th>Order</th><th>Items</th><th>Customer</th><th>Total</th><th>Pay</th><th>Status</th><th>Placed</th></tr></thead><tbody>
-    ${list.map((o) => `<tr class="click" data-act="odetail" data-id="${o.id}"><td><b>${esc(o.code)}</b></td>
+    ${list.map((o) => `<tr class="click" data-act="odetail" data-id="${o.id}"><td><b>${esc(o.code)}</b>${o.custom_note ? ' <span title="Customer left cutting instructions">✂</span>' : ''}<div class="mute small">Week ${o.week_no || ''}</div></td>
       <td><div class="thumbs">${(o.order_items || []).slice(0, 4).map((i) => `<img class="thumb" src="${esc(photo(i))}" alt="" loading="lazy">`).join('')}</div></td>
       <td>${esc(o.customer_name)}<div class="mute small">${esc(o.phone || '')}</div></td><td><b>${money(o.total)}</b></td>
       <td><span class="pill">${o.pay_method === 'cod' ? 'COD' : 'Card'} · ${esc(o.pay_status)}</span></td><td><span class="pill s-${o.status}">${STATUS[o.status]}</span></td><td class="mute small">${fmtDT(o.created_at)}</td></tr>`).join('') || '<tr><td colspan="7" class="empty">No orders match</td></tr>'}</tbody></table></div>`;
@@ -103,8 +103,10 @@ function orderDrawer(id) {
   const ov = overlay(`<div class="drawer"><button class="x" data-act="close" aria-label="Close">×</button><h2>${esc(o.code)}</h2>
     <div class="row wrap" style="margin:8px 0"><span class="pill s-${o.status}">${STATUS[o.status]}</span><span class="mute small">${fmtDT(o.created_at)}${o.delivered_at ? ' · delivered ' + fmtDT(o.delivered_at) : ''}</span></div>
     <dl class="kv"><dt>Customer</dt><dd><b>${esc(o.customer_name)}</b></dd><dt>Phone</dt><dd>${o.phone ? `<a href="tel:${esc(o.phone.replace(/[^\d+]/g, ''))}">${esc(o.phone)}</a>` : '—'}</dd>
-    <dt>Address</dt><dd>${esc(o.address || '—')} ${o.address ? `<a href="${mapUrl(o.address)}" target="_blank" rel="noopener noreferrer">map ↗</a>` : ''}</dd>${o.notes ? `<dt>Notes</dt><dd>${esc(o.notes)}</dd>` : ''}</dl>
-    <h3>Items</h3>${items.map((i) => `<div class="item"><img class="thumb" src="${esc(photo(i))}" alt=""><div class="grow"><b>${esc(i.name)}</b><div class="mute small">${Number(i.qty)} × ${money(i.unit_price)}${Number(i.list_price) > Number(i.unit_price) ? ` <s>${money(i.list_price)}</s>` : ''}</div></div><b>${money(i.qty * i.unit_price)}</b></div>`).join('')}
+    <dt>Address</dt><dd>${esc(o.address || '—')} ${o.address ? `<a href="${mapUrl(o.address)}" target="_blank" rel="noopener noreferrer">map ↗</a>` : ''}</dd>${o.notes ? `<dt>Notes</dt><dd>${esc(o.notes)}</dd>` : ''}<dt>Week</dt><dd>Week ${o.week_no || '—'}</dd></dl>
+    ${o.custom_note ? `<div class="card" style="box-shadow:none;border:2px solid var(--brand);margin:10px 0"><b>✂ Customer’s cutting instructions</b><div style="margin-top:6px;white-space:pre-wrap">${esc(o.custom_note)}</div></div>` : ''}
+    <div class="row wrap" style="margin:10px 0"><button class="btn sm" data-act="o-print" data-id="${o.id}">🖨 Print receipts</button><button class="btn ghost sm" data-act="o-email" data-id="${o.id}">✉ E-mail receipt${o.receipt_emailed_at ? ' again' : ''}</button></div>
+    <h3>Items</h3>${items.map((i) => `<div class="item"><img class="thumb" src="${esc(photo(i))}" alt=""><div class="grow"><b>${esc(i.name)}</b>${i.item_code ? ` <span class="pill">${esc(i.item_code)}</span>` : ''}<div class="mute small">${Number(i.qty)} × ${money(i.unit_price)}${Number(i.list_price) > Number(i.unit_price) ? ` <s>${money(i.list_price)}</s>` : ''}</div></div><b>${money(i.qty * i.unit_price)}</b></div>`).join('')}
     <div class="row sp mt small"><span>Subtotal</span><span>${money(o.subtotal)}</span></div><div class="row sp small"><span>Delivery</span><span>${money(o.delivery_fee)}</span></div>${Number(o.card_fee) > 0 ? `<div class="row sp small"><span>Card fee (small order)</span><span>${money(o.card_fee)}</span></div>` : ''}<div class="row sp"><b>Total</b><b style="font-size:20px">${money(o.total)}</b></div>
     ${o.pay_method === 'card' && (o.stripe_payment_intent || o.pay_status === 'unpaid') ? cardBox(o) : ''}
     ${canDrive ? `<h3 class="mt">Update</h3><div class="row wrap">${FLOW.map((k) => `<button class="btn sm ${o.status === k ? '' : 'ghost'}" data-act="ostatus" data-id="${o.id}" data-s="${k}">${STATUS[k]}</button>`).join('')}<button class="btn red sm" data-act="ostatus" data-id="${o.id}" data-s="cancelled">Cancel order</button></div>
@@ -148,8 +150,8 @@ ACT.osave = async (a) => {
 ACT.odelete = async (a) => { if (!confirm('Delete this order permanently? Sales totals will change.')) return; must(await S.sb.from('orders').delete().eq('id', a.dataset.id)); toast('Deleted'); closeOv(); D.go('orders'); };
 const csvCell = (v) => { v = String(v ?? ''); if (/^[=+\-@]/.test(v)) v = "'" + v; return '"' + v.replace(/"/g, '""') + '"'; };
 D.downloadCSV = (name, head, rows) => { const b = new Blob([[head, ...rows].map((r) => r.map(csvCell).join(',')).join('\n')], { type: 'text/csv' }); const a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 2000); };
-ACT['csv-orders'] = () => D.downloadCSV('orders.csv', ['Code', 'Date', 'Customer', 'Phone', 'Address', 'Status', 'Payment', 'Pay status', 'Subtotal', 'Delivery', 'Card fee', 'Total', 'Items'],
-  S.orders.map((o) => [o.code, o.created_at, o.customer_name, o.phone, o.address, o.status, o.pay_method, o.pay_status, o.subtotal, o.delivery_fee, o.card_fee || 0, o.total, (o.order_items || []).map((i) => i.qty + 'x ' + i.name).join('; ')]));
+ACT['csv-orders'] = () => D.downloadCSV('orders.csv', ['Code', 'Week', 'Date', 'Customer', 'Phone', 'Address', 'Status', 'Payment', 'Pay status', 'Subtotal', 'Delivery', 'Card fee', 'Total', 'Item codes', 'Customer comment', 'Items'],
+  S.orders.map((o) => [o.code, o.week_no, o.created_at, o.customer_name, o.phone, o.address, o.status, o.pay_method, o.pay_status, o.subtotal, o.delivery_fee, o.card_fee || 0, o.total, [...new Set((o.order_items || []).map((i) => i.item_code).filter(Boolean))].join(' '), o.custom_note || '', (o.order_items || []).map((i) => i.qty + 'x ' + i.name).join('; ')]));
 
 /* ---------- New (manual) order — also used to enter old offline records ---------- */
 const todayKey = () => dayKey(new Date());
@@ -203,9 +205,18 @@ ACT['no-save'] = async (a) => {
     if (past) {   // keep the date so the next old record can be typed straight away
       const keep = $('#no-date').value; toast(`Saved ${r.code} for ${keep} — ${money(r.total)}. Add the next one.`);
       await VIEWS.neworder(); $('#no-date').value = keep; noChange({ target: { id: 'no-date' } }); $('#no-name').focus();
-    } else { toast(`Order ${r.code} created — ${money(r.total)}`); D.go('orders'); }
+    } else {
+      toast(`Order ${r.code} created — ${money(r.total)}`);
+      let full = null; try { full = must(await S.sb.from('orders').select('*, order_items(id,name,qty,unit_price,list_price,photo_key,image_url,item_code)').eq('code', r.code).single()); } catch (e) { /* print needs it; skip if missing */ }
+      if (full) { D.__lastOrder = full; if (!S.orders.some((x) => x.id === full.id)) S.orders.unshift(full); D.emailReceipt && D.emailReceipt(full.id).catch(() => {}); }
+      overlay(`<div class="modal"><button class="x" data-act="close" aria-label="Close">×</button><h2>Order ${esc(r.code)} saved ✅</h2><p>Total <b>${money(r.total)}</b>. What would you like to do next?</p>
+        <div class="row wrap mt">${full ? `<button class="btn" data-act="o-print" data-id="${full.id}">🖨 Print receipts</button>` : ''}<button class="btn ghost" data-act="no-another">+ Another order</button><button class="btn ghost" data-act="no-view">See orders</button></div></div>`, 'c');
+    }
   } finally { a.disabled = false; }
 };
+
+ACT['no-another'] = () => { closeOv(); VIEWS.neworder(); };
+ACT['no-view'] = () => { closeOv(); D.go('orders'); };
 
 /* ---------- Driver: my deliveries ---------- */
 VIEWS.deliveries = async () => {

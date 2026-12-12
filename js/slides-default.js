@@ -149,9 +149,9 @@ window.__SLIDES_DEFAULT = [
    "ar": "عرض لفترة محدودة"
   },
   "h": {
-   "en": "Buy 5 whole hard chicken, get 1 free",
-   "bn": "৫টি শক্ত মুরগি কিনলে ১টি ফ্রি",
-   "ar": "اشترِ ٥ دجاجات قاسية واحصل على واحدة مجانًا"
+   "en": "Buy 4 whole hard chicken, get 1 free",
+   "bn": "৪টি শক্ত মুরগি কিনলে ১টি ফ্রি",
+   "ar": "اشترِ ٤ دجاجات قاسية واحصل على واحدة مجانًا"
   },
   "p": {
    "en": "Farm fresh Zabiha Halal. Order by Thursday — delivered Saturday & Sunday.",
@@ -166,14 +166,14 @@ window.__SLIDES_DEFAULT = [
   "go": "meat",
   "soon": false,
   "imgs": [
+   "dec_hard",
    "promo_chicken_row",
-   "fl_chicken",
-   "promo_chicken_row"
+   "dec_hard"
   ],
   "pl": {
-   "en": "Buy 5 get",
-   "bn": "৫টি কিনলে",
-   "ar": "عند شراء ٥"
+   "en": "Buy 4 get",
+   "bn": "৪টি কিনলে",
+   "ar": "عند شراء ٤"
   },
   "pv": {
    "en": "1 FREE",

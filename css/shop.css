@@ -335,3 +335,129 @@ body.sg-open { overflow: hidden; }
 .qc { margin-top: 10px; display: flex; flex-direction: column; align-items: flex-start; }
 .qc .qchips { margin-top: 8px; }
 .ci-min { margin-top: 6px; font: 600 12px/1.3 'Inter', sans-serif; color: var(--fm-accent-dark); }
+
+/* minimum order (lb) box in the cart */
+.mo-box { margin: 10px 0; padding: 12px 14px; border-radius: 14px; background: linear-gradient(135deg,#fff6dc,#fffdf3); border: 1px solid #f0dca0; color: #5c4400; font: 600 14px/1.35 'Inter', sans-serif; }
+.mo-box.ok { background: linear-gradient(135deg,#e3f3e7,#f7fcf8); border-color: #b9dfc4; color: #17613a; }
+.mo-bar { height: 10px; border-radius: 99px; background: rgba(0,0,0,.08); margin: 9px 0 7px; overflow: hidden; }
+.mo-bar i { display: block; height: 100%; border-radius: 99px; background: linear-gradient(90deg,#f0a500,#e8c14a); transition: width .35s ease; }
+.mo-box.ok .mo-bar i { background: linear-gradient(90deg,#1f8a4c,#4cc57b); }
+.mo-sub { font-weight: 500; font-size: 12.5px; opacity: .85; }
+.cd-btn.cd-btn-wait { background: #e9e5d8; color: #5c4400; box-shadow: none; }
+
+/* ---------- Jumu'ah finder (prayer popup, Fridays between Sunrise and Asr) ---------- */
+.jm { position: relative; overflow: hidden; margin: 14px 0 0; padding: 16px 14px 14px; border-radius: 18px; color: #fff; background: linear-gradient(145deg, #0f5d33 0%, #1c6b3c 45%, #2f9e5f 100%); box-shadow: 0 10px 28px rgba(15,93,51,.35), inset 0 0 0 1px rgba(255,255,255,.18); isolation: isolate; }
+.jm[hidden] { display: none; }
+.jm-glow { position: absolute; inset: -30%; z-index: -1; background: radial-gradient(35% 35% at 20% 25%, rgba(255,255,255,.28), transparent 70%), radial-gradient(30% 30% at 85% 80%, rgba(246,211,106,.4), transparent 70%); animation: jmGlow 8s ease-in-out infinite alternate; }
+@keyframes jmGlow { to { transform: translate(8%, 6%) rotate(8deg) scale(1.1); } }
+.jm-h { display: flex; align-items: center; justify-content: center; gap: 10px; margin: 0; font: 800 17px/1.2 'Manrope', sans-serif; color: #fff !important; }
+.jm-ic { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: rgba(255,255,255,.18); animation: jmPulse 2.6s ease-in-out infinite; }
+@keyframes jmPulse { 0%, 100% { box-shadow: 0 0 0 0 rgba(246,211,106,.6); } 50% { box-shadow: 0 0 0 9px rgba(246,211,106,0); } }
+.jm-sub { margin: 6px 0 12px; text-align: center; font-size: 12.5px; opacity: .92; }
+.jm-form { display: flex; gap: 8px; }
+.jm-form input { flex: 1; min-width: 0; padding: 12px 14px; border-radius: 12px; border: 0; font: 700 16px 'Manrope', sans-serif; letter-spacing: 2px; color: #14211a; background: #fff; text-align: center; }
+.jm-form input::placeholder { letter-spacing: 0; font-weight: 500; font-size: 13.5px; color: #6b786f; }
+.jm-form button { padding: 0 18px; border: 0; border-radius: 12px; font: 800 14px 'Inter', sans-serif; color: #5a3b00; background: linear-gradient(135deg, #f6d36a, #e9b21f); cursor: pointer; box-shadow: 0 4px 12px rgba(0,0,0,.25); transition: transform .15s; }
+.jm-form button:hover { transform: translateY(-1px) scale(1.03); } .jm-form button:active { transform: scale(.96); }
+.jm-msg { margin: 12px 0 0; padding: 10px 12px; border-radius: 10px; background: rgba(255,255,255,.16); font-size: 13px; text-align: center; }
+.jm-near { margin: 14px 0 8px; font: 700 12px 'Inter', sans-serif; letter-spacing: .08em; text-transform: uppercase; opacity: .9; text-align: center; }
+.jm-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.jm-card { position: relative; padding: 12px; border-radius: 14px; color: #14211a; background: #fff; box-shadow: 0 4px 14px rgba(0,0,0,.18); animation: jmIn .45s cubic-bezier(.2,.8,.2,1) both; animation-delay: calc(var(--k) * 70ms); text-align: start; }
+@keyframes jmIn { from { opacity: 0; transform: translateY(12px) scale(.97); } to { opacity: 1; transform: none; } }
+.jm-card.hot { box-shadow: 0 0 0 2px #f6d36a, 0 8px 22px rgba(246,211,106,.5); }
+.jm-card.hot::before { content: "★"; position: absolute; top: -9px; inset-inline-end: 12px; width: 24px; height: 24px; display: grid; place-items: center; border-radius: 50%; background: #f6d36a; color: #7a5200; font-size: 13px; box-shadow: 0 2px 8px rgba(0,0,0,.25); }
+.jm-top { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
+.jm-nm { font: 800 14.5px/1.25 'Manrope', sans-serif; color: #144f2c; }
+.jm-d { flex: none; font: 700 11.5px 'Inter', sans-serif; padding: 3px 8px; border-radius: 99px; background: #e3efe6; color: #144f2c; }
+.jm-ad { margin: 3px 0 8px; font-size: 12px; color: #5d6d63; }
+.jm-ss { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(104px, 1fr)); gap: 6px; }
+.jm-s { position: relative; display: flex; flex-direction: column; gap: 1px; padding: 8px 8px 7px; border-radius: 10px; background: #f3f7f4; border: 1px solid #dbe5dd; }
+.jm-s b { font: 700 10.5px 'Inter', sans-serif; text-transform: uppercase; letter-spacing: .05em; color: #5d6d63; }
+.jm-t { font: 800 16px 'Manrope', sans-serif; color: #14211a; } .jm-s em { font-style: normal; font-size: 11px; color: #5d6d63; }
+.jm-in { font-style: normal; font: 800 10px 'Inter', sans-serif; color: #1c6b3c; margin-top: 2px; }
+.jm-s.next { background: linear-gradient(135deg, #e3f6ea, #fff6d6); border-color: #2f9e5f; box-shadow: 0 0 0 1px #2f9e5f; animation: jmNext 2s ease-in-out infinite; }
+@keyframes jmNext { 50% { box-shadow: 0 0 0 1px #2f9e5f, 0 0 14px rgba(47,158,95,.55); } }
+.jm-s.past { opacity: .5; } .jm-s.past .jm-t { text-decoration: line-through; }
+.jm-none { grid-column: 1 / -1; padding: 8px 10px; border-radius: 10px; background: #fff6e0; color: #7a5200; font-size: 12.5px; font-weight: 600; }
+.jm-note { margin-top: 7px; font-size: 11px; color: #7b887f; }
+.jm-dir { display: inline-block; margin-top: 8px; padding: 6px 12px; border-radius: 99px; font: 700 12px 'Inter', sans-serif; color: #fff; background: #1c6b3c; text-decoration: none; transition: transform .15s, background .15s; } .jm-dir:hover { background: #144f2c; transform: translateX(3px); }
+html[dir="rtl"] .jm-dir:hover { transform: translateX(-3px); }
+.jm-conf { margin: 12px 0 4px; text-align: center; font-size: 11.5px; opacity: .9; }
+.jm-wa { display: block; text-align: center; font: 700 12.5px 'Inter', sans-serif; color: #f6d36a; text-decoration: underline; }
+@media (prefers-reduced-motion: reduce) { .jm-glow, .jm-ic, .jm-s.next, .jm-card { animation: none !important; } }
+
+/* =====================================================================
+   WELCOME POPUP v2 — aurora backdrop, light-ring card, ripple logo, hanging moon & star,
+   rising sparkles, shining title, driving truck, glowing prayer tile, pulsing CTA
+   ===================================================================== */
+.welcome-overlay { background: radial-gradient(70% 45% at 15% 12%, rgba(47,158,95,.55), transparent 70%), radial-gradient(60% 45% at 88% 88%, rgba(200,32,47,.4), transparent 70%), rgba(5,18,11,.78); }
+.welcome-card { position: relative; border: 2px solid transparent; background: linear-gradient(160deg, #d3eedf 0%, #ffffff 46%, #fff9e8 100%) padding-box, conic-gradient(from var(--mnA, 0deg), #2f9e5f, #f6d36a, #c8202f, #2f9e5f) border-box; box-shadow: 0 0 0 1px rgba(255,255,255,.2), 0 24px 70px rgba(0,0,0,.5), 0 0 60px rgba(47,158,95,.35); }
+.wfx { position: absolute; inset: 0; overflow: hidden; border-radius: inherit; pointer-events: none; z-index: 0; }
+.welcome-card > *:not(.wfx):not(.welcome-close) { position: relative; z-index: 1; }
+.welcome-close { z-index: 5 !important; transition: transform .3s ease, background .2s; } .welcome-close:hover { transform: rotate(90deg) scale(1.1); }
+.wfx i { position: absolute; bottom: -20px; left: var(--x); font-style: normal; font-size: var(--s); color: var(--c); opacity: 0; text-shadow: 0 0 8px var(--c); }
+.wl-hang { position: absolute; top: -6px; width: 0; height: 74px; transform-origin: top center; }
+.wl-hang::before { content: ""; position: absolute; left: 0; top: 0; width: 1.5px; height: 100%; background: linear-gradient(#c9a227, rgba(201,162,39,.5)); }
+.wl-hang b { position: absolute; left: -14px; bottom: -22px; font-size: 26px; filter: drop-shadow(0 4px 8px rgba(0,0,0,.25)); }
+.wl-hang.h1 { left: 14%; } .wl-hang.h2 { right: 24%; height: 52px; } .wl-hang.h2 b { font-size: 20px; left: -11px; }
+html[dir="rtl"] .wl-hang.h1 { left: auto; right: 14%; } html[dir="rtl"] .wl-hang.h2 { right: auto; left: 24%; }
+.wl-head { position: relative; }
+.wl-head::before, .wl-head::after { content: ""; position: absolute; left: 50%; top: 48px; width: 96px; height: 96px; margin: -48px 0 0 -48px; border-radius: 50%; border: 2px solid rgba(47,158,95,.5); z-index: 0; opacity: 0; }
+.wl-logo { position: relative; z-index: 1; }
+.wl-sub { position: relative; display: inline-block; padding-bottom: 9px; }
+.wl-sub::before { content: ""; position: absolute; inset-inline: 0; bottom: 3px; border-top: 1.5px dashed rgba(28,107,60,.5); }
+.wl-sub::after { content: "🚚"; position: absolute; bottom: -4px; inset-inline-start: 0; font-size: 13px; line-height: 1; opacity: 0; }
+html[dir="rtl"] .wl-sub::after { transform: scaleX(-1); }
+.wl-head { display: flex; flex-direction: column; align-items: center; }
+.fx-title b.g { background: linear-gradient(100deg, #144f2c 30%, #4cc57b 50%, #144f2c 70%); background-size: 250% 100%; -webkit-background-clip: text; background-clip: text; color: transparent; }
+.fx-title b.r { background: linear-gradient(100deg, #a1181f 30%, #ff6a5e 50%, #a1181f 70%); background-size: 250% 100%; -webkit-background-clip: text; background-clip: text; color: transparent; }
+.wl-prayer-row li { transition: transform .2s ease, box-shadow .2s ease; } .wl-prayer-row li:hover { transform: translateY(-3px); box-shadow: 0 8px 16px rgba(28,107,60,.2); }
+.wl-prayer-row li.next { position: relative; overflow: hidden; background: linear-gradient(135deg, #e3f6ea, #fff4cf); }
+.wl-prayer-row li.next::after { content: ""; position: absolute; top: 0; bottom: 0; width: 40%; left: -60%; background: linear-gradient(100deg, transparent, rgba(255,255,255,.85), transparent); transform: skewX(-18deg); }
+.welcome-card .verse { overflow: hidden; }
+.welcome-card .verse::after { content: ""; position: absolute; top: 0; bottom: 0; width: 35%; left: -50%; background: linear-gradient(100deg, transparent, rgba(246,211,106,.35), transparent); transform: skewX(-18deg); pointer-events: none; }
+.welcome-btn { position: relative; overflow: hidden; display: flex !important; align-items: center; justify-content: center; gap: 10px; font-size: 16px !important; letter-spacing: .3px; padding: 15px 18px !important; background: linear-gradient(110deg, #0f5d33, #2f9e5f, #1c6b3c, #0f5d33) !important; background-size: 300% 100% !important; box-shadow: 0 8px 22px rgba(15,93,51,.45); transition: transform .2s ease; }
+.welcome-btn:hover { transform: translateY(-2px) scale(1.02); } .welcome-btn:active { transform: scale(.97); }
+.welcome-btn::after { content: ""; position: absolute; top: 0; bottom: 0; width: 30%; left: -50%; background: linear-gradient(100deg, transparent, rgba(255,255,255,.55), transparent); transform: skewX(-20deg); }
+.wl-arrow { font-style: normal; font-size: 18px; }
+html[dir="rtl"] .wl-arrow { display: inline-block; transform: scaleX(-1); }
+
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes wlSpinB { to { --mnA: 360deg; } }
+  .welcome-overlay:not([hidden]):not(.closing) .welcome-card { animation: wlCardIn .6s cubic-bezier(.2,.9,.25,1.12) both, wlSpinB 6s linear infinite; }
+  .welcome-overlay:not([hidden]) .wfx i { animation: wlRiseUp var(--t) linear var(--d) infinite; }
+  @keyframes wlRiseUp { 0% { transform: translateY(0) rotate(0) scale(.6); opacity: 0; } 12% { opacity: .9; } 80% { opacity: .7; } 100% { transform: translateY(-560px) rotate(200deg) scale(1.1); opacity: 0; } }
+  .welcome-overlay:not([hidden]) .wl-hang.h1 { animation: wlSwing 3.6s ease-in-out infinite alternate; }
+  .welcome-overlay:not([hidden]) .wl-hang.h2 { animation: wlSwing 4.4s ease-in-out -1.2s infinite alternate; }
+  @keyframes wlSwing { from { transform: rotate(9deg); } to { transform: rotate(-9deg); } }
+  .welcome-overlay:not([hidden]):not(.closing) .wl-logo { animation: wlLogoIn 1s cubic-bezier(.2,.9,.25,1.2) .1s both, wlFloat 4s ease-in-out 1.2s infinite, wlGlow 2.8s ease-in-out 1.2s infinite; }
+  @keyframes wlLogoIn { from { transform: scale(.2) rotate(-200deg); opacity: 0; } to { transform: none; opacity: 1; } }
+  @keyframes wlFloat { 50% { transform: translateY(-4px) scale(1.03); } }
+  @keyframes wlGlow { 0%, 100% { box-shadow: 0 0 0 3px var(--fm-accent), 0 8px 20px rgba(20,79,44,.28); } 50% { box-shadow: 0 0 0 3px #f0c24a, 0 0 34px rgba(246,211,106,.9); } }
+  .welcome-overlay:not([hidden]) .wl-head::before { animation: wlRing 3s ease-out .6s infinite; }
+  .welcome-overlay:not([hidden]) .wl-head::after { animation: wlRing 3s ease-out 1.6s infinite; border-color: rgba(240,194,74,.6); }
+  @keyframes wlRing { 0% { transform: scale(1); opacity: .8; } 100% { transform: scale(2.3); opacity: 0; } }
+  .welcome-overlay:not([hidden]) .fx-title b.g { animation: wlShine 3.6s linear 1s infinite; }
+  .welcome-overlay:not([hidden]) .fx-title b.r { animation: wlShine 3.6s linear 1.6s infinite; }
+  @keyframes wlShine { from { background-position: 120% 0; } to { background-position: -120% 0; } }
+  .welcome-overlay:not([hidden]) .wl-sub::after { animation: wlDrive 4s ease-in-out 1.2s infinite; }
+  @keyframes wlDrive { 0% { inset-inline-start: 0; opacity: 0; } 12%, 85% { opacity: 1; } 100% { inset-inline-start: calc(100% - 14px); opacity: 0; } }
+  .welcome-overlay:not([hidden]) .wl-prayer-row li.next { animation: wlNext 2.2s ease-in-out infinite; }
+  .welcome-overlay:not([hidden]) .wl-prayer-row li.next::after { animation: wlSweep 3s ease-in-out 1s infinite; }
+  @keyframes wlNext { 50% { box-shadow: 0 0 0 1px var(--fm-accent), 0 0 18px rgba(47,158,95,.65); } }
+  @keyframes wlSweep { 0% { left: -60%; } 45%, 100% { left: 130%; } }
+  .welcome-overlay:not([hidden]) .welcome-card .verse::after { animation: wlSweep 5s ease-in-out 1.5s infinite; }
+  .welcome-overlay:not([hidden]) .welcome-btn { animation: wlBtn 4s linear infinite, wlPulse 2.2s ease-out infinite; }
+  .welcome-overlay:not([hidden]) .welcome-btn::after { animation: wlSweep 2.6s ease-in-out 1.2s infinite; }
+  .welcome-overlay:not([hidden]) .wl-arrow { animation: wlNudge 1.2s ease-in-out infinite; }
+  @keyframes wlBtn { to { background-position: 300% 0; } }
+  @keyframes wlPulse { 0% { box-shadow: 0 8px 22px rgba(15,93,51,.45), 0 0 0 0 rgba(47,158,95,.6); } 70%, 100% { box-shadow: 0 8px 22px rgba(15,93,51,.45), 0 0 0 16px rgba(47,158,95,0); } }
+  @keyframes wlNudge { 50% { transform: translateX(5px); } }
+  html[dir="rtl"] .wl-arrow { animation-name: none; }
+}
+@media (prefers-reduced-motion: reduce) { .wfx i { display: none; } .fx-title b.g { color: var(--fm-accent); background: none; } .fx-title b.r { color: var(--fm-red); background: none; } }
+
+/* popup: no moon/star, no rising sparkles, no left-to-right motion on the verse card */
+.wfx, .wl-hang { display: none !important; }
+.welcome-card .verse::after { display: none !important; animation: none !important; }
+.welcome-overlay .verse .quran-ar::before, .welcome-overlay .verse .quran-ar::after, .welcome-overlay .verse figcaption::before { animation: none !important; }

@@ -107,7 +107,12 @@
   DDB.signOut = async () => { const c = await need(); await c.auth.signOut(); await applySession(null); };
   DDB.resetPassword = async (email) => { const c = await need(); const { error } = await c.auth.resetPasswordForEmail(email, { redirectTo: here() }); if (error) fail(error); };
   DDB.updatePassword = async (pw) => { const c = await need(); const { error } = await c.auth.updateUser({ password: pw }); if (error) fail(error); };
-  DDB.oauth = async (provider) => { const c = await need(); const { error } = await c.auth.signInWithOAuth({ provider, options: { redirectTo: here() } }); if (error) fail(error); };
+  DDB.oauth = async (provider) => {
+    const c = await need();
+    // ask Supabase first whether this provider is switched on, so a missing setup shows a friendly message instead of a raw error page
+    try { const r = await fetch(String(C.url).replace(/\/(rest|auth)\/v1.*$/, '').replace(/\/+$/, '') + '/auth/v1/settings', { headers: { apikey: C.anonKey } }); if (r.ok) { const st = await r.json(); if (st && st.external && st.external[provider] === false) { const e = new Error('provider_disabled'); e.code = 'provider_disabled'; throw e; } } } catch (e) { if (e && e.code === 'provider_disabled') throw e; }
+    const { error } = await c.auth.signInWithOAuth({ provider, options: { redirectTo: here() } }); if (error) fail(error);
+  };
 
   DDB.saveProfile = async (patch) => {
     const c = await need(); if (!DDB.user) return;
@@ -122,6 +127,7 @@
     if (error) fail(error);
     DDB.orders = []; return data;
   };
+  DDB.emailReceipt = async (orderId) => { const c = await need(); const { error } = await c.functions.invoke('send-receipt', { body: { order_id: orderId } }); if (error) throw error; };
   DDB.startCheckout = async (orderId) => {
     const c = await need();
     const { data, error } = await c.functions.invoke('create-checkout', { body: { order_id: orderId, return_url: location.origin + location.pathname } });

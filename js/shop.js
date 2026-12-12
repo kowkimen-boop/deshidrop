@@ -24,7 +24,7 @@
       free_lbl: 'FREE', promo_more: 'Add {n} more lb of meat to get a free {item}', promo_more_buy: 'Add {n} more to get 1 free',
       cart_title: 'Your Cart', cart_empty: 'Your cart is empty', cart_empty_sub: 'Add fresh meat, produce and groceries to get started.',
       cart_start: 'Start Shopping', cart_subtotal: 'Subtotal', cart_note: 'Delivery fee is calculated at checkout (from $9.99).',
-      cart_checkout: 'Checkout', cart_clear: 'Clear cart', remove: 'Remove', each: 'each', dec: 'Decrease quantity', inc: 'Increase quantity',
+      cart_checkout: 'Checkout', min_have: 'You have {have} lb in your cart', min_need: 'Add {n} more lb to reach the {min} lb minimum order', min_ok: '✓ Minimum order reached', min_hint: 'Minimum order is {min} lb in total — any mix of beef, chicken, lamb, goat or fish counts.', min_btn: 'Add {n} more lb to check out', min_more: 'Add more items', min_toast: 'Almost there — add {n} more lb to reach the {min} lb minimum.',  cart_clear: 'Clear cart', remove: 'Remove', each: 'each', dec: 'Decrease quantity', inc: 'Increase quantity',
       co_title: 'Confirm Order', co_address: 'Delivery address', co_phone: 'Phone', co_notes: 'Notes (optional)', co_place: 'Place order', co_back: 'Back to cart',
       co_proto: 'Prototype: your order is saved on this device only and payment is not connected yet.', co_total: 'Total (before delivery)',
       co_done: 'Order placed!', co_done_sub: 'Your order {id} has been saved. You can see it in your account.', co_orders: 'View my orders',
@@ -32,7 +32,7 @@
       acct_title: 'My Account', acct_eyebrow: 'Deshi Drop account', acct_h1: 'Welcome back', acct_sub: 'Sign in or create an account to order faster and track your orders.',
       tab_signin: 'Sign In', tab_signup: 'Sign Up', f_name: 'Full name', f_email: 'Email', f_phone: 'Phone (optional)', f_pass: 'Password', f_pass2: 'Confirm password',
       show: 'Show', hide: 'Hide', forgot: 'Forgot password?', terms: 'I agree to the Terms and Privacy Policy', btn_signin: 'Sign In', btn_signup: 'Create Account',
-      or_with: 'or continue with', continue_with: 'Continue with {p}', sw_signup: 'New here? Create an account', sw_signin: 'Already have an account? Sign in',
+      e_provider: '{p} sign-in is not switched on yet. Please use your e-mail for now.', or_with: 'or continue with', continue_with: 'Continue with {p}', sw_signup: 'New here? Create an account', sw_signin: 'Already have an account? Sign in',
       e_name: 'Please enter your name.', e_email: 'Enter a valid email address.', e_pass: 'Password must be at least 8 characters.', e_pass2: 'Passwords do not match.',
       e_terms: 'Please accept the terms to continue.', e_exists: 'An account with this email already exists. Try signing in.', e_bad: 'Email or password is incorrect.',
       e_social_acct: 'This account was created with {p}. Please use that button to sign in.', e_social: 'Sign-in with {p} was cancelled or failed. Please try again.',
@@ -47,7 +47,7 @@
       free_lbl: 'ফ্রি', promo_more: 'আর {n} পাউন্ড মাংস নিলে {item} ফ্রি', promo_more_buy: 'আর {n}টি নিলে ১টি ফ্রি',
       cart_title: 'আপনার কার্ট', cart_empty: 'আপনার কার্ট খালি', cart_empty_sub: 'তাজা মাংস, সবজি ও মুদি পণ্য যোগ করে শুরু করুন।',
       cart_start: 'কেনাকাটা শুরু করুন', cart_subtotal: 'সাবটোটাল', cart_note: 'ডেলিভারি ফি চেকআউটে হিসাব হবে (৯.৯৯ ডলার থেকে)।',
-      cart_checkout: 'চেকআউট', cart_clear: 'কার্ট খালি করুন', remove: 'সরান', each: 'প্রতিটি', dec: 'পরিমাণ কমান', inc: 'পরিমাণ বাড়ান',
+      cart_checkout: 'চেকআউট', min_have: 'আপনার কার্টে {have} পাউন্ড আছে', min_need: '{min} পাউন্ড ন্যূনতম অর্ডারের জন্য আরও {n} পাউন্ড যোগ করুন', min_ok: '✓ ন্যূনতম অর্ডার পূর্ণ হয়েছে', min_hint: 'মোট ন্যূনতম অর্ডার {min} পাউন্ড — গরু, মুরগি, ভেড়া, খাসি বা মাছ যেকোনো মিশ্রণ চলবে।', min_btn: 'চেকআউটের জন্য আরও {n} পাউন্ড যোগ করুন', min_more: 'আরও পণ্য যোগ করুন', min_toast: 'প্রায় হয়ে গেছে — {min} পাউন্ড পূর্ণ করতে আরও {n} পাউন্ড যোগ করুন।',  cart_clear: 'কার্ট খালি করুন', remove: 'সরান', each: 'প্রতিটি', dec: 'পরিমাণ কমান', inc: 'পরিমাণ বাড়ান',
       co_title: 'অর্ডার নিশ্চিত করুন', co_address: 'ডেলিভারির ঠিকানা', co_phone: 'ফোন', co_notes: 'নোট (ঐচ্ছিক)', co_place: 'অর্ডার করুন', co_back: 'কার্টে ফিরুন',
       co_proto: 'প্রোটোটাইপ: আপনার অর্ডার শুধু এই ডিভাইসে সংরক্ষিত হবে এবং পেমেন্ট এখনও যুক্ত হয়নি।', co_total: 'মোট (ডেলিভারি ছাড়া)',
       co_done: 'অর্ডার সম্পন্ন!', co_done_sub: 'আপনার অর্ডার {id} সংরক্ষিত হয়েছে। অ্যাকাউন্টে দেখতে পারবেন।', co_orders: 'আমার অর্ডার দেখুন',
@@ -55,7 +55,7 @@
       acct_title: 'আমার অ্যাকাউন্ট', acct_eyebrow: 'দেশি ড্রপ অ্যাকাউন্ট', acct_h1: 'স্বাগতম', acct_sub: 'দ্রুত অর্ডার করতে ও অর্ডার ট্র্যাক করতে সাইন ইন বা অ্যাকাউন্ট খুলুন।',
       tab_signin: 'সাইন ইন', tab_signup: 'সাইন আপ', f_name: 'পূর্ণ নাম', f_email: 'ইমেইল', f_phone: 'ফোন (ঐচ্ছিক)', f_pass: 'পাসওয়ার্ড', f_pass2: 'পাসওয়ার্ড নিশ্চিত করুন',
       show: 'দেখান', hide: 'লুকান', forgot: 'পাসওয়ার্ড ভুলে গেছেন?', terms: 'আমি শর্তাবলী ও গোপনীয়তা নীতিতে সম্মত', btn_signin: 'সাইন ইন', btn_signup: 'অ্যাকাউন্ট খুলুন',
-      or_with: 'অথবা এর মাধ্যমে চালিয়ে যান', continue_with: '{p} দিয়ে চালিয়ে যান', sw_signup: 'নতুন? অ্যাকাউন্ট খুলুন', sw_signin: 'আগেই অ্যাকাউন্ট আছে? সাইন ইন করুন',
+      e_provider: '{p} দিয়ে সাইন ইন এখনো চালু হয়নি। আপাতত ইমেইল ব্যবহার করুন।', or_with: 'অথবা এর মাধ্যমে চালিয়ে যান', continue_with: '{p} দিয়ে চালিয়ে যান', sw_signup: 'নতুন? অ্যাকাউন্ট খুলুন', sw_signin: 'আগেই অ্যাকাউন্ট আছে? সাইন ইন করুন',
       e_name: 'আপনার নাম লিখুন।', e_email: 'সঠিক ইমেইল দিন।', e_pass: 'পাসওয়ার্ড কমপক্ষে ৮ অক্ষরের হতে হবে।', e_pass2: 'পাসওয়ার্ড মিলছে না।',
       e_terms: 'চালিয়ে যেতে শর্তে সম্মত হন।', e_exists: 'এই ইমেইলে আগেই অ্যাকাউন্ট আছে। সাইন ইন করুন।', e_bad: 'ইমেইল বা পাসওয়ার্ড ভুল।',
       e_social_acct: 'এই অ্যাকাউন্ট {p} দিয়ে খোলা হয়েছে। অনুগ্রহ করে সেই বোতাম দিয়ে সাইন ইন করুন।', e_social: '{p} দিয়ে সাইন ইন বাতিল বা ব্যর্থ হয়েছে। আবার চেষ্টা করুন।',
@@ -70,7 +70,7 @@
       free_lbl: 'مجاني', promo_more: 'أضف {n} رطل لحم إضافي لتحصل على {item} مجانًا', promo_more_buy: 'أضف {n} للحصول على ١ مجانًا',
       cart_title: 'سلة التسوق', cart_empty: 'سلتك فارغة', cart_empty_sub: 'أضف اللحوم والخضروات الطازجة والبقالة للبدء.',
       cart_start: 'ابدأ التسوق', cart_subtotal: 'المجموع الفرعي', cart_note: 'تُحتسب رسوم التوصيل عند إتمام الطلب (ابتداءً من 9.99$).',
-      cart_checkout: 'إتمام الطلب', cart_clear: 'إفراغ السلة', remove: 'إزالة', each: 'للقطعة', dec: 'تقليل الكمية', inc: 'زيادة الكمية',
+      cart_checkout: 'إتمام الطلب', min_have: 'لديك {have} رطل في السلة', min_need: 'أضف {n} رطل إضافي للوصول إلى الحد الأدنى للطلب ({min} رطل)', min_ok: '✓ تم بلوغ الحد الأدنى للطلب', min_hint: 'الحد الأدنى للطلب {min} رطل في المجموع — يُحتسب أي مزيج من لحم البقر والدجاج والضأن والماعز والسمك.', min_btn: 'أضف {n} رطل إضافي لإتمام الطلب', min_more: 'أضف المزيد', min_toast: 'اقتربت — أضف {n} رطل إضافي للوصول إلى الحد الأدنى ({min} رطل).',  cart_clear: 'إفراغ السلة', remove: 'إزالة', each: 'للقطعة', dec: 'تقليل الكمية', inc: 'زيادة الكمية',
       co_title: 'تأكيد الطلب', co_address: 'عنوان التوصيل', co_phone: 'الهاتف', co_notes: 'ملاحظات (اختياري)', co_place: 'إرسال الطلب', co_back: 'العودة إلى السلة',
       co_proto: 'نموذج أولي: يُحفظ طلبك على هذا الجهاز فقط والدفع غير متصل بعد.', co_total: 'الإجمالي (قبل التوصيل)',
       co_done: 'تم إرسال الطلب!', co_done_sub: 'تم حفظ طلبك {id}. يمكنك رؤيته في حسابك.', co_orders: 'عرض طلباتي',
@@ -78,7 +78,7 @@
       acct_title: 'حسابي', acct_eyebrow: 'حساب ديشي دروب', acct_h1: 'أهلًا بعودتك', acct_sub: 'سجّل الدخول أو أنشئ حسابًا لتطلب أسرع وتتابع طلباتك.',
       tab_signin: 'تسجيل الدخول', tab_signup: 'إنشاء حساب', f_name: 'الاسم الكامل', f_email: 'البريد الإلكتروني', f_phone: 'الهاتف (اختياري)', f_pass: 'كلمة المرور', f_pass2: 'تأكيد كلمة المرور',
       show: 'إظهار', hide: 'إخفاء', forgot: 'نسيت كلمة المرور؟', terms: 'أوافق على الشروط وسياسة الخصوصية', btn_signin: 'تسجيل الدخول', btn_signup: 'إنشاء الحساب',
-      or_with: 'أو تابع عبر', continue_with: 'المتابعة عبر {p}', sw_signup: 'جديد هنا؟ أنشئ حسابًا', sw_signin: 'لديك حساب؟ سجّل الدخول',
+      e_provider: 'تسجيل الدخول عبر {p} غير مفعّل بعد. يرجى استخدام البريد الإلكتروني حاليًا.', or_with: 'أو تابع عبر', continue_with: 'المتابعة عبر {p}', sw_signup: 'جديد هنا؟ أنشئ حسابًا', sw_signin: 'لديك حساب؟ سجّل الدخول',
       e_name: 'يرجى إدخال اسمك.', e_email: 'أدخل بريدًا إلكترونيًا صالحًا.', e_pass: 'يجب ألا تقل كلمة المرور عن 8 أحرف.', e_pass2: 'كلمتا المرور غير متطابقتين.',
       e_terms: 'يرجى الموافقة على الشروط للمتابعة.', e_exists: 'يوجد حساب بهذا البريد بالفعل. جرّب تسجيل الدخول.', e_bad: 'البريد الإلكتروني أو كلمة المرور غير صحيحة.',
       e_social_acct: 'أُنشئ هذا الحساب عبر {p}. يرجى استخدام ذلك الزر لتسجيل الدخول.', e_social: 'تم إلغاء تسجيل الدخول عبر {p} أو فشل. حاول مرة أخرى.',
@@ -92,7 +92,7 @@
   Object.assign(T.en, {
     confirm_email: 'Account created! Check your email and click the confirmation link, then sign in.', reset_sent: 'If that email has an account, a password reset link is on its way.',
     e_backend: 'Something went wrong. Please try again.', e_unconfirmed: 'Please confirm your email first — check your inbox.', e_taken: 'An account with this email already exists. Try signing in.',
-    new_pw_h: 'Choose a new password', new_pw_btn: 'Save new password', pw_updated: 'Password updated. You are signed in.', tiktok_na: 'TikTok sign-in is not available yet.',
+    new_pw_h: 'Choose a new password', new_pw_btn: 'Save new password', pw_updated: 'Password updated. You are signed in.',
     status_new: 'Received', status_confirmed: 'Confirmed', status_packing: 'Being packed', status_out_for_delivery: 'Out for delivery', status_delivered: 'Delivered', status_cancelled: 'Cancelled',
     co_card_small: 'Card orders under ${min} add a ${fee} processing fee.', min_qty: 'The minimum order for {name} is {n} {u}.', min_note: 'Minimum order {n} {u}', qty_lbl: 'Quantity', qty_quick: 'Quick add', co_paycod: 'Cash on delivery', co_nopay: 'Ordering is paused for a moment while we finish setting up payments. Please check back soon or message us on WhatsApp.', co_cardonly: 'Pay securely by debit or credit card', free_n: '{n} free', co_paycard: 'Debit / credit card', co_card_note: 'We place a temporary hold on your card for your order total plus up to {pct}% (in case the weight changes) and charge only the exact final amount after your order is weighed. The rest is released.', pay_card_btn: 'Pay by card', pay_held: 'Card hold placed', pay_paid: 'Paid by card', pay_unpaid_card: 'Awaiting card payment', pay_refunded: 'Refunded / released', card_ok: 'Thank you! Your card was verified. We will charge the exact amount after weighing.', card_cancel: 'Card payment was not completed. You can pay from My Orders.', e_card: 'Could not open the card page. Your order is saved — pay from My Orders.', co_pay: 'Payment: cash on delivery', co_delivery_note: 'Delivery from $9.99 — free on your first order or 100+ LB. Your final total is shown once the order is placed.',
     co_done_live: 'Order {id} received. Total {total} (delivery {fee}). Pay cash on delivery — we will contact you to confirm.', fee_free: 'free', orders_loading: 'Loading your orders…',
@@ -101,7 +101,7 @@
   Object.assign(T.bn, {
     confirm_email: 'অ্যাকাউন্ট তৈরি হয়েছে! আপনার ইমেইলে গিয়ে নিশ্চিতকরণ লিংকে ক্লিক করুন, তারপর সাইন ইন করুন।', reset_sent: 'ওই ইমেইলে অ্যাকাউন্ট থাকলে পাসওয়ার্ড রিসেট লিংক পাঠানো হয়েছে।',
     e_backend: 'কিছু একটা সমস্যা হয়েছে। আবার চেষ্টা করুন।', e_unconfirmed: 'আগে আপনার ইমেইল নিশ্চিত করুন — ইনবক্স দেখুন।', e_taken: 'এই ইমেইলে আগেই অ্যাকাউন্ট আছে। সাইন ইন করুন।',
-    new_pw_h: 'নতুন পাসওয়ার্ড দিন', new_pw_btn: 'নতুন পাসওয়ার্ড সংরক্ষণ', pw_updated: 'পাসওয়ার্ড বদলানো হয়েছে। আপনি সাইন ইন আছেন।', tiktok_na: 'টিকটক সাইন ইন এখনও চালু হয়নি।',
+    new_pw_h: 'নতুন পাসওয়ার্ড দিন', new_pw_btn: 'নতুন পাসওয়ার্ড সংরক্ষণ', pw_updated: 'পাসওয়ার্ড বদলানো হয়েছে। আপনি সাইন ইন আছেন।',
     status_new: 'গৃহীত', status_confirmed: 'নিশ্চিত', status_packing: 'প্যাক হচ্ছে', status_out_for_delivery: 'ডেলিভারির পথে', status_delivered: 'পৌঁছে গেছে', status_cancelled: 'বাতিল',
     co_card_small: '${min}-এর কম কার্ড অর্ডারে ${fee} প্রসেসিং ফি যোগ হয়।', min_qty: '{name}-এর সর্বনিম্ন অর্ডার {n} {u}।', min_note: 'সর্বনিম্ন অর্ডার {n} {u}', qty_lbl: 'পরিমাণ', qty_quick: 'দ্রুত যোগ করুন', co_paycod: 'ডেলিভারির সময় নগদ', co_nopay: 'পেমেন্ট চালুর কাজ চলছে, তাই অর্ডার সাময়িক বন্ধ। একটু পরে আবার দেখুন বা WhatsApp-এ মেসেজ করুন।', co_cardonly: 'ডেবিট বা ক্রেডিট কার্ডে নিরাপদে পেমেন্ট করুন', free_n: '{n}টি ফ্রি', co_paycard: 'ডেবিট / ক্রেডিট কার্ড', co_card_note: 'আমরা আপনার কার্ডে অর্ডারের মোট টাকা ও ওজন বদলালে সর্বোচ্চ {pct}% বেশি সাময়িকভাবে হোল্ড করব এবং অর্ডার ওজনের পর ঠিক চূড়ান্ত অঙ্কটুকুই চার্জ করব। বাকিটা ছেড়ে দেওয়া হবে।', pay_card_btn: 'কার্ডে পেমেন্ট করুন', pay_held: 'কার্ডে হোল্ড করা হয়েছে', pay_paid: 'কার্ডে পরিশোধিত', pay_unpaid_card: 'কার্ড পেমেন্টের অপেক্ষায়', pay_refunded: 'ফেরত / ছেড়ে দেওয়া', card_ok: 'ধন্যবাদ! আপনার কার্ড যাচাই হয়েছে। ওজনের পর সঠিক অঙ্ক চার্জ করা হবে।', card_cancel: 'কার্ড পেমেন্ট সম্পন্ন হয়নি। আমার অর্ডার থেকে পেমেন্ট করতে পারবেন।', e_card: 'কার্ড পেজ খোলা যায়নি। আপনার অর্ডার সংরক্ষিত — আমার অর্ডার থেকে পেমেন্ট করুন।', co_pay: 'পেমেন্ট: ডেলিভারির সময় নগদ', co_delivery_note: 'ডেলিভারি $৯.৯৯ থেকে — প্রথম অর্ডারে বা ১০০+ পাউন্ডে ফ্রি। অর্ডার করার পর চূড়ান্ত মোট দেখানো হবে।',
     co_done_live: 'অর্ডার {id} গৃহীত হয়েছে। মোট {total} (ডেলিভারি {fee})। ডেলিভারির সময় নগদ দিন — নিশ্চিত করতে আমরা যোগাযোগ করব।', fee_free: 'ফ্রি', orders_loading: 'আপনার অর্ডার লোড হচ্ছে…',
@@ -110,7 +110,7 @@
   Object.assign(T.ar, {
     confirm_email: 'تم إنشاء الحساب! تحقق من بريدك الإلكتروني واضغط على رابط التأكيد، ثم سجّل الدخول.', reset_sent: 'إذا كان لهذا البريد حساب، فقد أُرسل إليه رابط إعادة تعيين كلمة المرور.',
     e_backend: 'حدث خطأ ما. حاول مرة أخرى.', e_unconfirmed: 'يرجى تأكيد بريدك الإلكتروني أولًا — تحقق من صندوق الوارد.', e_taken: 'يوجد حساب بهذا البريد بالفعل. جرّب تسجيل الدخول.',
-    new_pw_h: 'اختر كلمة مرور جديدة', new_pw_btn: 'حفظ كلمة المرور الجديدة', pw_updated: 'تم تحديث كلمة المرور. أنت مسجّل الدخول.', tiktok_na: 'تسجيل الدخول عبر تيك توك غير متاح بعد.',
+    new_pw_h: 'اختر كلمة مرور جديدة', new_pw_btn: 'حفظ كلمة المرور الجديدة', pw_updated: 'تم تحديث كلمة المرور. أنت مسجّل الدخول.',
     status_new: 'تم الاستلام', status_confirmed: 'مؤكد', status_packing: 'قيد التجهيز', status_out_for_delivery: 'في الطريق إليك', status_delivered: 'تم التسليم', status_cancelled: 'ملغي',
     co_card_small: 'تُضاف رسوم معالجة ${fee} على طلبات البطاقة التي تقل عن ${min}.', min_qty: 'الحد الأدنى لطلب {name} هو {n} {u}.', min_note: 'الحد الأدنى للطلب {n} {u}', qty_lbl: 'الكمية', qty_quick: 'إضافة سريعة', co_paycod: 'نقدًا عند التسليم', co_nopay: 'الطلب متوقف مؤقتًا حتى ننهي إعداد الدفع. تحقق لاحقًا أو راسلنا على واتساب.', co_cardonly: 'ادفع بأمان ببطاقة الخصم أو الائتمان', free_n: '{n} مجانًا', co_paycard: 'بطاقة خصم / ائتمان', co_card_note: 'سنحجز مؤقتًا على بطاقتك إجمالي طلبك مع زيادة تصل إلى {pct}% (تحسبًا لتغيّر الوزن) ونخصم المبلغ النهائي الدقيق فقط بعد وزن طلبك. يُفرج عن الباقي.', pay_card_btn: 'ادفع بالبطاقة', pay_held: 'تم حجز المبلغ على البطاقة', pay_paid: 'مدفوع بالبطاقة', pay_unpaid_card: 'بانتظار الدفع بالبطاقة', pay_refunded: 'تم الاسترداد / الإفراج', card_ok: 'شكرًا! تم التحقق من بطاقتك. سنخصم المبلغ الدقيق بعد الوزن.', card_cancel: 'لم يكتمل الدفع بالبطاقة. يمكنك الدفع من طلباتي.', e_card: 'تعذّر فتح صفحة البطاقة. طلبك محفوظ — ادفع من طلباتي.', co_pay: 'الدفع: نقدًا عند التسليم', co_delivery_note: 'التوصيل من ٩٫٩٩$ — مجاني لطلبك الأول أو لأكثر من ١٠٠ رطل. يظهر الإجمالي النهائي بعد تقديم الطلب.',
     co_done_live: 'تم استلام الطلب {id}. الإجمالي {total} (التوصيل {fee}). الدفع نقدًا عند التسليم — سنتصل بك للتأكيد.', fee_free: 'مجاني', orders_loading: 'جارٍ تحميل طلباتك…',
@@ -158,6 +158,7 @@
   /* ------------------------------------------------------------------ cart */
   const CART_KEY = 'dd_cart';
   let cart = LS.get(CART_KEY, {});                       // { englishProductName: qty }
+  let cnotes = LS.get('dd_cart_notes', {});               // { englishProductName: "customize" comment typed by the customer }
   let cview = 'cart', lastOrder = null;
   const cents = (p) => Math.round(parseFloat(String(p.salePrice || p.price).replace(/[^0-9.]/g, '')) * 100) || 0;
   const money = (c) => '$' + (c / 100).toFixed(2);
@@ -168,11 +169,21 @@
   function cleanCart() {
     const out = {};
     Object.keys(cart).forEach((n) => { const pid = pidOf(n), q = Math.min(999, Math.round(parseFloat(cart[n]) || 0)); if (q > 0 && pid > -1) { const m = minOf(DD().products[pid]); out[n] = m > 0 && q < m ? m : q; } });
-    cart = out;
+    cart = out; Object.keys(cnotes).forEach((n) => { if (!out[n]) delete cnotes[n]; }); LS.set('dd_cart_notes', cnotes);
   }
   const lines = () => Object.keys(cart).map((n) => { const pid = pidOf(n), p = DD().products[pid], u = cents(p); return { pid, p, qty: cart[n], unit: u, total: u * cart[n] }; });
   // free items from offers (the server adds the same ones when the order is placed)
   const isLb = (p) => p.unit ? p.unit === 'lb' : /\(per lb\)/i.test(p.name);
+  const minLb = () => { const v = window.__DD_SETTINGS && window.__DD_SETTINGS.min_order_lb; const n = v == null ? 10 : Number(v); return n > 0 ? n : 0; };
+  const cartLb = () => lines().reduce((a, l) => a + (isLb(l.p) ? l.qty : 0), 0);
+  const lbLeft = () => Math.max(0, Math.round((minLb() - cartLb()) * 100) / 100);
+  function minBox() {
+    const m = minLb(); if (!m) return '';
+    const have = cartLb(), left = lbLeft(), pct = Math.min(100, Math.round(have / m * 100));
+    return '<div class="mo-box' + (left ? '' : ' ok') + '" role="status"><div class="mo-top"><b>' + esc(left ? t('min_need', { n: left, min: m }) : t('min_ok')) + '</b></div>' +
+      '<div class="mo-bar"><i style="width:' + pct + '%"></i></div><div class="mo-sub">' + esc(t('min_have', { have: have })) + ' · ' + esc(t('min_hint', { min: m })) + '</div></div>';
+  }
+  window.__ddMin = { min: minLb, have: cartLb, left: lbLeft };
   function promoState() {
     const ls = lines(), now = Date.now(), free = [], hints = [];
     const byName = (n) => ls.find((l) => l.p.name === n);
@@ -299,12 +310,12 @@
         return '<li class="ci"><div class="ci-img">' + thumb(l.p) + '</div><div><div class="ci-name">' + nm + '</div>' +
           '<div class="ci-unit">' + money(l.unit) + ' ' + esc(t('each')) + '</div>' +
           '<div class="ci-bottom">' + qControls(l.pid, l.qty, nm) +
-          '<span class="ci-total">' + money(l.total) + '</span></div>' + qChips(l.pid, nm) + (minOf(l.p) > 0 ? '<div class="ci-min">' + esc(t('min_note', { n: fmtQ(minOf(l.p)), u: l.p.unit || 'lb' })) + '</div>' : '') +
+          '<span class="ci-total">' + money(l.total) + '</span></div>' + qChips(l.pid, nm) + (cnotes[l.p.name] ? '<div class="ci-note">✂ ' + esc(cnotes[l.p.name]) + '</div>' : '') + (minOf(l.p) > 0 ? '<div class="ci-min">' + esc(t('min_note', { n: fmtQ(minOf(l.p)), u: l.p.unit || 'lb' })) + '</div>' : '') +
           '<button class="ci-rm" type="button" data-act="rm" data-pid="' + l.pid + '">' + esc(t('remove')) + '</button></div></li>';
-      }).join('') + '</ul>' + (() => { const ps = promoState(); return ps.free.map((f) => '<div class="ci-free"><b>' + esc(t('free_lbl')) + '</b> ' + f.qty + ' × ' + esc(DD().pName(f.p, L)) + '</div>').join('') + ps.hints.map((h) => '<div class="ci-hint">' + esc(h) + '</div>').join(''); })();
+      }).join('') + '</ul>' + minBox() + (() => { const ps = promoState(); return ps.free.map((f) => '<div class="ci-free"><b>' + esc(t('free_lbl')) + '</b> ' + f.qty + ' × ' + esc(DD().pName(f.p, L)) + '</div>').join('') + ps.hints.map((h) => '<div class="ci-hint">' + esc(h) + '</div>').join(''); })();
       foot = '<div class="cd-row"><span>' + esc(t('cart_subtotal')) + '</span><b>' + money(subtotal()) + '</b></div>' +
         '<p class="cd-note">' + esc(t('cart_note')) + '</p>' +
-        '<button class="cd-btn" type="button" data-act="checkout">' + esc(t('cart_checkout')) + '</button>' +
+        (lbLeft() ? '<button class="cd-btn cd-btn-wait" type="button" data-act="shop">' + esc(t('min_btn', { n: lbLeft() })) + '</button>' : '<button class="cd-btn" type="button" data-act="checkout">' + esc(t('cart_checkout')) + '</button>') +
         '<button class="cd-link" type="button" data-act="clear">' + esc(t('cart_clear')) + '</button>';
     }
     drawer.innerHTML = head + '<div class="cd-body">' + body + '</div>' + (foot ? '<div class="cd-foot">' + foot + '</div>' : '');
@@ -374,6 +385,7 @@
   }
 
   function startCheckout() {
+    if (lbLeft() > 0) { toast(t('min_toast', { n: lbLeft(), min: minLb() })); renderCart(); return; }
     if (!currentUser()) {
       SS.set('dd_after_login', '1'); closeCart(); location.hash = '#/account'; toast(t('need_signin')); return;
     }
@@ -413,14 +425,16 @@
     if (!codOn() && pay === 'cod') { toast(t('co_nopay')); if (btn) btn.disabled = false; return; }
     try {
       const s = session();
-      const r = await BE().placeOrder({ items: ls.map((l) => ({ name: l.p.name, qty: l.qty })), name: (s && s.name) || '', phone, address, notes, pay: pay });
+      const r = await BE().placeOrder({ items: ls.map((l) => (cnotes[l.p.name] ? { name: l.p.name, qty: l.qty, note: String(cnotes[l.p.name]).slice(0, 300) } : { name: l.p.name, qty: l.qty })), name: (s && s.name) || '', phone, address, notes, pay: pay });
       lastOrder = { id: r.code, live: true, total: Math.round(Number(r.total) * 100), fee: Number(r.delivery_fee) };
       BE().saveProfile({ phone, address }).catch(() => {});
-      beAt = 0; cart = {}; persist();
+      beAt = 0; cart = {}; cnotes = {}; LS.set('dd_cart_notes', cnotes); persist();
+      try { if (BE().emailReceipt) BE().emailReceipt(r.id).catch(() => {}); } catch (e) { /* receipt e-mail is a bonus */ }
       if (pay === 'card') { if (await payByCard(r.id)) return; cview = 'cart'; renderCart(); closeCart(); if (location.hash !== '#/account') location.hash = '#/account'; return; }
       cview = 'done'; renderCart();
     } catch (err) {
       const m = String(err && err.message || '');
+      if (/minimum order/i.test(m)) { cview = 'cart'; renderCart(); toast(t('min_toast', { n: lbLeft() || minLb(), min: minLb() })); return; }
       toast(/not available|stock|unknown product/i.test(m) ? t('e_stock') : /sign|auth|jwt/i.test(m) ? t('e_signin_again') : t('e_backend') + (m ? ' (' + m + ')' : ''));
       if (btn) btn.disabled = false;
     }
@@ -446,7 +460,7 @@
   const USERS = 'dd_users', SESS = 'dd_session';
   const session = () => LS.get(SESS, null);
   const currentUser = () => { const s = session(); return s ? (LS.get(USERS, {})[s.key] || s) : null; };
-  const PN = { google: 'Google', facebook: 'Facebook', tiktok: 'TikTok' };
+  const PN = { google: 'Google', facebook: 'Facebook', apple: 'Apple' };
   const hex = (buf) => Array.prototype.map.call(new Uint8Array(buf), (b) => ('0' + b.toString(16)).slice(-2)).join('');
   async function hashPw(pw, salt, method) {
     if (method !== 'f' && window.crypto && crypto.subtle) {
@@ -503,7 +517,7 @@
       '<div class="social-login">' +
       socialBtn('google', '<svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg>') +
       socialBtn('facebook', '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="#1877F2"/><path fill="#fff" d="M13.5 19v-6h2l.4-2.5h-2.4V9c0-.7.3-1.2 1.3-1.2H16V5.6c-.2 0-1-.1-1.8-.1-1.9 0-3.1 1.1-3.1 3.2v1.8H9V13h2.1v6z"/></svg>') +
-      socialBtn('tiktok', '<svg viewBox="0 0 24 24" fill="#000" aria-hidden="true"><path d="M14 3c.4 2.2 1.9 3.8 4.2 4v2.6c-1.5.1-2.9-.3-4.2-1.2v6.4a5.3 5.3 0 1 1-5.3-5.3c.3 0 .6 0 .9.1v2.7a2.6 2.6 0 1 0 1.8 2.5V3h2.6z"/></svg>') +
+      socialBtn('apple', '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701"/></svg>') +
       '</div><p class="switch-line"><button type="button" class="link-btn" data-act="mode" data-mode="' + (su ? 'signin' : 'signup') + '">' + esc(su ? t('sw_signin') : t('sw_signup')) + '</button></p></section>';
     msgHtml = '';
   }
@@ -617,17 +631,12 @@
     const u = await new Promise((ok) => window.FB.api('/me', { fields: 'id,name,email,picture' }, ok));
     return { id: u.id, name: u.name, email: u.email || '', picture: u.picture && u.picture.data && u.picture.data.url };
   }
-  function tiktokLogin() {                                           // needs a server to finish (see js/config.js)
-    const c = CFG.tiktok, st = rnd(); SS.set('dd_tt_state', st);
-    location.href = 'https://www.tiktok.com/v2/auth/authorize/?client_key=' + encodeURIComponent(c.clientKey) + '&scope=user.info.basic&response_type=code&redirect_uri=' + encodeURIComponent(c.redirectUri) + '&state=' + st;
-    return new Promise(() => {});
-  }
   async function socialLogin(p, btn) {
     const c = CFG[p] || {};
-    const live = p === 'google' ? c.clientId : p === 'facebook' ? c.appId : (c.clientKey && c.redirectUri);
+    const live = p === 'google' ? c.clientId : p === 'facebook' ? c.appId : false;   // Apple works through the Supabase backend; locally it runs in demo mode
     btn.disabled = true;
     try {
-      const prof = live ? await (p === 'google' ? googleLogin() : p === 'facebook' ? facebookLogin() : tiktokLogin())
+      const prof = live ? await (p === 'google' ? googleLogin() : facebookLogin())
         : { id: 'demo', name: 'Demo ' + PN[p] + ' User', email: 'demo.' + p + '@example.com' };
       const key = (prof.email || p + ':' + prof.id).toLowerCase(), users = LS.get(USERS, {});
       users[key] = Object.assign({}, users[key], { key, name: prof.name || PN[p] + ' user', email: prof.email || '', picture: prof.picture || '', provider: p });
@@ -701,7 +710,7 @@
       BE().resetPassword(em).then(() => { msgHtml = msg('ok', t('reset_sent')); renderAccount(); }).catch((err) => showMsg('err', t('e_backend') + ' (' + (err.message || '') + ')'));
     }
     else if (act === 'signout') { if (BE()) { BE().signOut().then(() => { beAt = 0; mode = 'signin'; renderAccount(); toast(t('signed_out')); }); } else { LS.set(SESS, null); mode = 'signin'; renderAccount(); toast(t('signed_out')); } }
-    else if (act === 'social') { if (BE()) { if (b.dataset.p === 'tiktok') toast(t('tiktok_na')); else BE().oauth(b.dataset.p).catch((err) => toast(t('e_backend') + ' (' + (err.message || '') + ')')); } else socialLogin(b.dataset.p, b); }
+    else if (act === 'social') { if (BE()) { BE().oauth(b.dataset.p).catch((err) => toast(err && err.code === 'provider_disabled' ? t('e_provider', { p: PN[b.dataset.p] }) : t('e_backend') + ' (' + ((err && err.message) || '') + ')')); } else socialLogin(b.dataset.p, b); }
     else if (act === 'pw') {
       const i = $(b.dataset.for), show = i.type === 'password'; i.type = show ? 'text' : 'password';
       b.textContent = t(show ? 'hide' : 'show'); b.setAttribute('aria-label', b.textContent);
@@ -741,5 +750,15 @@
   const cr = /[?&]card=(ok|cancel)\b/.exec(location.search);
   if (cr) { try { history.replaceState(null, '', location.pathname + location.hash); } catch (e) { /* ignore */ } beAt = 0; setTimeout(() => toast(t(cr[1] === 'ok' ? 'card_ok' : 'card_cancel')), 900); }
 
+  // "Customize your order" (js/custom.js) adds several cuts at once, with an optional comment for the butcher
+  window.__ddShop = { toast: (m) => toast(m),
+    thumb: (p) => thumb(p), cents, money, open: () => openCart('cart'), minOf, cart: () => cart,
+    addCustom(list, comment) {
+      list.forEach((x) => { const pid = pidOf(x.name); if (pid < 0) return; const m = minOf(DD().products[pid]); let q = Math.max(1, Math.round(x.qty) || 1); if (m > 0 && q < m) q = m; cart[x.name] = Math.min(999, Math.round((cart[x.name] || 0) + q)); });
+      comment = String(comment || '').trim().slice(0, 240);
+      if (comment && list.length) { const first = list[0].name; const names = list.map((x) => x.name.replace(/\s*\(per lb\)/i, '')).join(', '); const txt = comment + (list.length > 1 ? ' (for: ' + names + ')' : ''); cnotes[first] = (cnotes[first] ? cnotes[first] + ' | ' : '') + txt; cnotes[first] = cnotes[first].slice(0, 290); LS.set('dd_cart_notes', cnotes); }
+      persist(); updateBadges(true); openCart('cart');
+    }
+  };
   cleanCart(); persist(); applyStatic(); labelAdd();
 })();
