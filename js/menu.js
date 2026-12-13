@@ -58,13 +58,17 @@
   }
   function pick(cat, sub) {
     close(); const key = String(cat);
-    if (window.__goCat) window.__goCat(key);
-    if (!sub || sub === 'all') { bar(); return; }
-    setTimeout(() => {
-      if (cat === 'meat') { const c = chips().find((x) => x.dataset.sub === sub); if (c) c.click(); }
-      else if (cat === 'fish') { window.__catFilter = (p) => p.cat === 'Fish' && p.sub === sub; if (window.__resetProdPage) window.__resetProdPage(); window.__renderProductsForLang(window.__currentProductLang || 'en'); bar('Fish', sub); }
-      const g = document.getElementById('categories'); if (g) g.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    }, 320);
+    const lbl = () => { const b = pills().find((x) => x.dataset.cat === key), c = (b && (b.querySelector('.cp-t') || b).textContent.trim()) || key; return sub && sub !== 'all' ? sub : c; };
+    const apply = () => {
+      if (window.__goCat) window.__goCat(key);
+      if (!sub || sub === 'all') { bar(); return; }
+      setTimeout(() => {
+        if (cat === 'meat') { const c = chips().find((x) => x.dataset.sub === sub); if (c) c.click(); }
+        else if (cat === 'fish') { window.__catFilter = (p) => p.cat === 'Fish' && p.sub === sub; if (window.__resetProdPage) window.__resetProdPage(); window.__renderProductsForLang(window.__currentProductLang || 'en'); bar('Fish', sub); }
+        const g = document.getElementById('categories'); if (g) g.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }, 120);
+    };
+    if (window.__ddScene && key !== 'grocery' && key !== 'bakery' && key !== 'beverage') setTimeout(() => window.__ddScene.play({ cat: key, sub: sub, label: lbl() }, apply), 220); else setTimeout(apply, 320);
   }
   function onClick(e) {
     const x = e.target.closest('[data-x]'); if (x) { close(); return; }

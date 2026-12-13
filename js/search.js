@@ -8,9 +8,9 @@
   const mq = window.matchMedia ? window.matchMedia('(max-width: 760px)') : { matches: false };
   const lang = () => window.__currentProductLang || document.documentElement.lang || 'en';
   const TXT = {
-    en: { ph: 'Search meat, fish, groceries…', none: 'No products found for', hint: 'Start typing to search', close: 'Close search', clear: 'Clear', add: 'Add to cart', pop: 'Popular right now' },
-    bn: { ph: 'মাংস, মাছ, মুদি খুঁজুন…', none: 'কোনো পণ্য পাওয়া যায়নি:', hint: 'খুঁজতে লিখুন', close: 'সার্চ বন্ধ করুন', clear: 'মুছুন', add: 'কার্টে যোগ করুন', pop: 'এখন জনপ্রিয়' },
-    ar: { ph: 'ابحث عن اللحوم والسمك والبقالة…', none: 'لا توجد منتجات لـ', hint: 'ابدأ الكتابة للبحث', close: 'إغلاق البحث', clear: 'مسح', add: 'أضف إلى السلة', pop: 'الأكثر طلبًا الآن' }
+    en: { ph: 'Search meat, fish, groceries…', none: 'No products found for', hint: 'Start typing to search', close: 'Close search', clear: 'Clear', add: 'Add to cart', vc: 'View cart', co: 'Checkout', items1: 'item', itemsN: 'items', ready: '✓ Ready to check out', need: 'Add {n} lb more to check out', dec: 'Remove one', inc: 'Add one', added: 'In cart', pop: 'Popular right now' },
+    bn: { ph: 'মাংস, মাছ, মুদি খুঁজুন…', none: 'কোনো পণ্য পাওয়া যায়নি:', hint: 'খুঁজতে লিখুন', close: 'সার্চ বন্ধ করুন', clear: 'মুছুন', add: 'কার্টে যোগ করুন', vc: 'কার্ট দেখুন', co: 'চেকআউট', items1: 'আইটেম', itemsN: 'আইটেম', ready: '✓ চেকআউটের জন্য প্রস্তুত', need: 'চেকআউটের জন্য আরও {n} পাউন্ড যোগ করুন', dec: 'একটি কমান', inc: 'একটি বাড়ান', added: 'কার্টে আছে', pop: 'এখন জনপ্রিয়' },
+    ar: { ph: 'ابحث عن اللحوم والسمك والبقالة…', none: 'لا توجد منتجات لـ', hint: 'ابدأ الكتابة للبحث', close: 'إغلاق البحث', clear: 'مسح', add: 'أضف إلى السلة', vc: 'عرض السلة', co: 'إتمام الطلب', items1: 'منتج', itemsN: 'منتجات', ready: '✓ جاهز لإتمام الطلب', need: 'أضف {n} رطل إضافي لإتمام الطلب', dec: 'إنقاص واحد', inc: 'زيادة واحد', added: 'في السلة', pop: 'الأكثر طلبًا الآن' }
   };
   const T = (k) => (TXT[lang()] || TXT.en)[k];
   const norm = (s) => String(s || '').toLowerCase().normalize('NFKD').replace(/[̀-ͯ]/g, '').replace(/[^\p{L}\p{N}\s]/gu, ' ').replace(/\s+/g, ' ').trim();
@@ -34,14 +34,18 @@
     out.sort((a, b) => a.score - b.score || a.i - b.i);
     return out.slice(0, 8);
   }
+  const inCart = (p) => { const c = window.__ddShop && window.__ddShop.cart ? window.__ddShop.cart() : {}; return c[p.name] || 0; };
+  const ctl = (p, i) => { if (p.in_stock === false) return ''; const q = inCart(p); return q > 0
+    ? '<div class="sg-step" role="group"><button type="button" data-act="dec" data-pid="' + i + '" aria-label="' + esc(T('dec')) + '">−</button><b>' + (Math.round(q * 100) / 100) + '</b><button type="button" data-act="inc" data-pid="' + i + '" aria-label="' + esc(T('inc')) + '">+</button></div>'
+    : '<button class="add-btn sg-add" type="button" data-pid="' + i + '" aria-label="' + esc(T('add')) + '">+</button>'; };
   function rows(list) {
     return list.map(({ i, p }) => {
       const price = p.deal ? '<s>' + esc(p.price) + '</s> <b>' + esc(p.salePrice) + '</b>' : '<b>' + esc(p.price) + '</b>';
-      return '<li class="sg-row"><div class="sg-img">' + thumb(p) + '</div><div class="sg-txt"><span class="sg-name">' + esc(D().pName(p, lang())) +
-        '</span><span class="sg-cat">' + esc(D().pCat(p, lang())) + '</span></div><span class="sg-price">' + price + '</span>' +
-        (p.in_stock === false ? '' : '<button class="add-btn sg-add" type="button" data-pid="' + i + '" aria-label="' + esc(T('add')) + '">+</button>') + '</li>';
+      return '<li class="sg-row" data-pid="' + i + '"><div class="sg-img">' + thumb(p) + '</div><div class="sg-txt"><span class="sg-name">' + esc(D().pName(p, lang())) +
+        '</span><span class="sg-cat">' + esc(D().pCat(p, lang())) + '</span></div><span class="sg-price">' + price + '</span><span class="sg-ctl">' + ctl(p, i) + '</span></li>';
     }).join('');
   }
+  function syncRows(root) { root.querySelectorAll('.sg-row[data-pid]').forEach((r) => { const i = +r.dataset.pid, p = D().products[i]; if (!p) return; const c = r.querySelector('.sg-ctl'), h = ctl(p, i); if (c && c.innerHTML !== h) c.innerHTML = h; }); }
   function listHTML(q) {
     if (!norm(q)) {
       const pops = D().products.map((p, i) => ({ p, i })).filter((x) => x.p.tag === 'Popular').slice(0, 5);
@@ -56,25 +60,39 @@
   ov.className = 'sg-ov'; ov.hidden = true; ov.setAttribute('role', 'dialog'); ov.setAttribute('aria-modal', 'true');
   ov.innerHTML = '<div class="sg-bar"><label class="sg-field"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>' +
     '<input type="search" class="sg-in" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search"><button type="button" class="sg-clr" hidden></button></label>' +
-    '<button type="button" class="sg-x"></button></div><button type="button" class="sg-cart" data-open-cart hidden></button><ul class="sg-list" aria-live="polite"></ul>';
+    '<button type="button" class="sg-x"></button></div><ul class="sg-list" aria-live="polite"></ul><div class="sg-dock" hidden></div>';
   document.body.appendChild(ov);
-  const ocart = ov.querySelector('.sg-cart'), oin = ov.querySelector('.sg-in'), olist = ov.querySelector('.sg-list'), oclr = ov.querySelector('.sg-clr'), ox = ov.querySelector('.sg-x');
+  const odock = ov.querySelector('.sg-dock'), oin = ov.querySelector('.sg-in'), olist = ov.querySelector('.sg-list'), oclr = ov.querySelector('.sg-clr'), ox = ov.querySelector('.sg-x');
   oclr.innerHTML = '&times;'; ox.textContent = '';
   function labels() { oin.placeholder = T('ph'); oclr.setAttribute('aria-label', T('clear')); ox.setAttribute('aria-label', T('close')); ox.textContent = { en: 'Cancel', bn: 'বাতিল', ar: 'إلغاء' }[lang()] || 'Cancel'; hdrInput.placeholder = T('ph'); }
-  const paintO = () => { olist.innerHTML = listHTML(oin.value); oclr.hidden = !oin.value; };
-  function openO() { if (!ov.hidden) return; labels(); ov.hidden = false; document.body.classList.add('sg-open'); paintCart(); oin.value = hdrInput.value || ''; paintO(); setTimeout(() => oin.focus(), 30); }
+  const paintO = () => { olist.innerHTML = listHTML(oin.value); oclr.hidden = !oin.value; paintDock(); };
+  function openO() { if (!ov.hidden) return; labels(); ov.hidden = false; document.body.classList.add('sg-open'); paintDock(); oin.value = hdrInput.value || ''; paintO(); setTimeout(() => oin.focus(), 30); }
   function closeO() { if (ov.hidden) return; ov.hidden = true; document.body.classList.remove('sg-open'); hdrInput.value = ''; hdrInput.blur(); }
 
-  /* "View cart" bar: shows when the cart has items, so the customer can go straight to checkout after adding from search */
-  const CT = { en: ['View cart', 'item', 'items'], bn: ['কার্ট দেখুন', 'আইটেম', 'আইটেম'], ar: ['عرض السلة', 'منتج', 'منتجات'] };
-  function paintCart() {
-    const i = window.__ddCartInfo ? window.__ddCartInfo() : { n: 0, total: '' }, c = CT[lang()] || CT.en;
-    ocart.hidden = !i.n;
-    if (i.n) ocart.innerHTML = '<span class="sg-cart-ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.7 13.4a2 2 0 0 0 2 1.6h9.7a2 2 0 0 0 2-1.6L23 6H6"/></svg><b>' + i.n + '</b></span>' +
-      '<span class="sg-cart-t">' + c[0] + '<small>' + i.n + ' ' + (i.n === 1 ? c[1] : c[2]) + ' · ' + i.total + '</small></span><span class="sg-cart-go" aria-hidden="true">&rarr;</span>';
+  /* Smart cart dock: thumbnails + total + "how much more to reach the minimum" + View cart / Checkout, so the customer can finish from search */
+  function dockHTML() {
+    const sh = window.__ddShop, cart = sh && sh.cart ? sh.cart() : {}, names = Object.keys(cart).filter((n) => cart[n] > 0); if (!names.length) return '';
+    const info = window.__ddCartInfo ? window.__ddCartInfo() : { n: names.length, total: '' }, M = window.__ddMin, left = M && M.min() ? M.left() : 0;
+    const prods = names.map((n) => D().products.find((p) => p.name === n)).filter(Boolean), pct = M && M.min() ? Math.min(100, Math.round(M.have() / M.min() * 100)) : 100;
+    const th = prods.slice(-3).reverse().map((p) => '<span class="dk-th">' + thumb(p) + '</span>').join('');
+    return '<div class="dk-top"><span class="dk-stack">' + th + '<b class="dk-n">' + info.n + '</b></span><span class="dk-info"><strong>' + info.total + '</strong><small>' + info.n + ' ' + (info.n === 1 ? T('items1') : T('itemsN')) + '</small></span>' +
+      '<span class="dk-btns"><button type="button" class="dk-vc" data-dock="view">' + esc(T('vc')) + '</button><button type="button" class="dk-co' + (left ? ' wait' : '') + '" data-dock="checkout">' + (left ? '+' + left + ' lb' : esc(T('co')) + ' <i aria-hidden="true">→</i>') + '</button></span></div>' +
+      (M && M.min() ? '<div class="dk-min' + (left ? '' : ' ok') + '"><span class="dk-bar"><i style="width:' + pct + '%"></i></span><em>' + esc(left ? T('need').replace('{n}', left) : T('ready')) + '</em></div>' : '');
   }
-  ocart.addEventListener('click', () => { closeO(); });   // the shop script opens the cart drawer from the data-open-cart attribute
-  document.addEventListener('ddcart', paintCart);
+  function paintDock() {
+    const h = dockHTML();
+    odock.hidden = !h; if (odock.innerHTML !== h) odock.innerHTML = h;
+    dd.querySelectorAll('.sg-dockli').forEach((x) => x.remove());
+    if (h && !dd.hidden) { const li = document.createElement('li'); li.className = 'sg-dockli sg-dock'; li.innerHTML = h; dd.appendChild(li); }
+    syncRows(ov); syncRows(dd);
+  }
+  function dockClick(e) {
+    const b = e.target.closest('[data-dock]'); if (!b) return; e.preventDefault(); e.stopPropagation();
+    closeO(); closeD();
+    if (b.dataset.dock === 'checkout' && window.__ddShop && window.__ddShop.checkout) window.__ddShop.checkout(); else if (window.__ddShop) window.__ddShop.open();
+  }
+  odock.addEventListener('click', dockClick);
+  document.addEventListener('ddcart', paintDock);
   hdrInput.addEventListener('focus', () => { if (mq.matches) openO(); });
   hdrInput.addEventListener('click', () => { if (mq.matches) openO(); });
   oin.addEventListener('input', paintO);
@@ -86,10 +104,11 @@
 
   /* ---- dropdown (desktop) ---- */
   const dd = document.createElement('ul'); dd.className = 'sg-list sg-dd'; dd.hidden = true; box.style.position = 'relative'; box.appendChild(dd);
-  const paintD = () => { dd.innerHTML = listHTML(hdrInput.value); dd.hidden = false; };
+  const paintD = () => { dd.innerHTML = listHTML(hdrInput.value); dd.hidden = false; paintDock(); };
   function closeD() { dd.hidden = true; }
   hdrInput.addEventListener('input', () => { if (!mq.matches) paintD(); });
   hdrInput.addEventListener('focus', () => { if (!mq.matches) { labels(); paintD(); } });
+  dd.addEventListener('click', dockClick);
   document.addEventListener('click', (e) => { if (!box.contains(e.target)) closeD(); });
   hdrInput.setAttribute('autocomplete', 'off');
   labels();

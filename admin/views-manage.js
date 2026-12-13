@@ -359,28 +359,32 @@ VIEWS.juma = adminOnly(async () => {
   S.juma = r.data;
   $('#view').innerHTML = `<div class="head"><h2>🕌 Jumu'ah mosques</h2></div>
   <p class="mute">Visitors to the website see this list on <b>Fridays between Sunrise and Asr</b>: they type their Michigan ZIP and get the next Jumu'ah (1st, 2nd, 3rd…) at the nearest mosques. Only enter times the mosque itself published.</p>
-  <div class="card mt scroll"><table class="tbl"><thead><tr><th>Mosque</th><th>City · ZIP</th><th>Jumu'ah times</th><th>Show</th><th></th></tr></thead><tbody>
+  <div class="card mt scroll"><table class="tbl"><thead><tr><th>Mosque</th><th>City · ZIP</th><th>Jumu'ah times</th><th>Auto-update</th><th>Show</th><th></th></tr></thead><tbody>
   ${S.juma.map((m) => `<tr><td><b>${esc(m.name)}</b><div class="mute small">${esc(m.address)}</div></td><td>${esc(m.city)} · ${esc(m.zip)}</td>
   <td class="small">${(m.sessions || []).map((x, i) => `<b>${i + 1}.</b> ${clk(x.t)}${x.label ? ' (' + esc(x.label) + ')' : ''}`).join('<br>') || '<span class="mute">not added</span>'}</td>
+  <td class="small">${m.source_url ? `🔄 <a href="${esc(m.source_url)}" target="_blank" rel="noopener">website</a><div class="mute">${m.source_checked_at ? 'checked ' + new Date(m.source_checked_at).toLocaleDateString() : 'not checked yet'}</div>${m.source_note ? `<div class="mute">${esc(m.source_note)}</div>` : ''}` : '<span class="mute">manual</span>'}</td>
   <td><input type="checkbox" data-act="jm-on" data-id="${m.id}" ${m.active ? 'checked' : ''} aria-label="Show"></td>
   <td><button class="btn ghost sm" data-act="jm-edit" data-id="${m.id}">Edit</button> <button class="btn ghost sm red" data-act="jm-del" data-id="${m.id}">✕</button></td></tr>`).join('') || '<tr><td colspan="5" class="empty">No mosques yet</td></tr>'}</tbody></table></div>
+  <div class="row mt"><button class="btn ghost" data-act="jm-check">🔄 Check mosque websites now</button><span class="mute small">Runs automatically every week for mosques that have a website address below.</span></div>
   <div class="card mt" id="jm-form"><h3 id="jm-ft">Add a mosque</h3><input type="hidden" id="jm-id">
   <div class="f"><div class="full"><label>Mosque name</label><input id="jm-n" maxlength="120" placeholder="Masjid name"></div>
   <div class="full"><label>Street address</label><input id="jm-a" maxlength="160" placeholder="9945 W Vernor Hwy"></div>
   <div><label>City</label><input id="jm-c" maxlength="80" placeholder="Dearborn"></div><div><label>ZIP code (Michigan)</label><input id="jm-z" maxlength="5" inputmode="numeric" placeholder="48120"></div>
   ${[1, 2, 3, 4].map((i) => `<div><label>${['1st', '2nd', '3rd', '4th'][i - 1]} Jumu'ah time (leave empty if none)</label><input id="jm-t${i}" type="time"></div><div><label>${['1st', '2nd', '3rd', '4th'][i - 1]} label (optional: English, Arabic…)</label><input id="jm-l${i}" maxlength="30"></div>`).join('')}
+  <div class="full"><label>Auto-update from website (optional — the mosque page that shows “1st Jumu'ah … 2nd Jumu'ah …” times; must start with https://)</label><input id="jm-src" maxlength="200" placeholder="https://ionamasjid.org/"></div>
   <div class="full"><label>Note (optional, e.g. “Summer times”)</label><input id="jm-no" maxlength="200"></div></div>
   <div class="row mt"><button class="btn" data-act="jm-save">Save mosque</button><button class="btn ghost" data-act="jm-new">Clear form</button></div>
   <p class="mute small">The website sorts by the next prayer and then by distance from the visitor's ZIP. Times change with the season — update them here whenever a mosque changes its schedule.</p></div>`;
 });
-ACT['jm-edit'] = (a) => { const m = S.juma.find((x) => String(x.id) === String(a.dataset.id)); if (!m) return; $('#jm-ft').textContent = 'Edit mosque'; $('#jm-id').value = m.id; $('#jm-n').value = m.name; $('#jm-a').value = m.address; $('#jm-c').value = m.city; $('#jm-z').value = m.zip; $('#jm-no').value = m.note || '';
+ACT['jm-edit'] = (a) => { const m = S.juma.find((x) => String(x.id) === String(a.dataset.id)); if (!m) return; $('#jm-ft').textContent = 'Edit mosque'; $('#jm-id').value = m.id; $('#jm-n').value = m.name; $('#jm-a').value = m.address; $('#jm-c').value = m.city; $('#jm-z').value = m.zip; $('#jm-no').value = m.note || ''; $('#jm-src').value = m.source_url || '';
   for (let i = 1; i <= 4; i++) { const x = (m.sessions || [])[i - 1]; $('#jm-t' + i).value = x ? x.t : ''; $('#jm-l' + i).value = x ? x.label || '' : ''; } $('#jm-form').scrollIntoView({ behavior: 'smooth' }); };
 ACT['jm-new'] = () => D.go('juma');
 ACT['jm-save'] = async () => {
-  const zip = $('#jm-z').value.trim(), name = $('#jm-n').value.trim(); if (!name) return toast('Please type the mosque name'); if (!/^\d{5}$/.test(zip)) return toast('Please enter a 5-digit ZIP code');
+  const zip = $('#jm-z').value.trim(), name = $('#jm-n').value.trim(); if (!name) return toast('Please type the mosque name'); if (!/^\d{5}$/.test(zip)) return toast('Please enter a 5-digit ZIP code'); if ($('#jm-src').value.trim() && !/^https:\/\//.test($('#jm-src').value.trim())) return toast('The website address must start with https://');
   const sessions = []; for (let i = 1; i <= 4; i++) { const t = $('#jm-t' + i).value; if (t) sessions.push({ t, label: $('#jm-l' + i).value.trim() }); } sessions.sort((x, y) => x.t.localeCompare(y.t));
-  const row = { name, address: $('#jm-a').value.trim(), city: $('#jm-c').value.trim(), zip, sessions, note: $('#jm-no').value.trim(), updated_at: new Date().toISOString() }, id = $('#jm-id').value;
+  const row = { name, address: $('#jm-a').value.trim(), city: $('#jm-c').value.trim(), zip, sessions, note: $('#jm-no').value.trim(), source_url: $('#jm-src').value.trim() || null, updated_at: new Date().toISOString() }, id = $('#jm-id').value;
   must(id ? await S.sb.from('jumuah_mosques').update(row).eq('id', id) : await S.sb.from('jumuah_mosques').insert(row)); toast('Saved — visitors see it right away'); D.go('juma');
 };
+ACT['jm-check'] = async () => { toast('Checking the websites…'); const { data, error } = await S.sb.functions.invoke('refresh-jumuah', { body: {} }); if (error || !data || data.error) return toast('Could not check now — is the refresh-jumuah function deployed? (see UPLOAD-GUIDE)'); toast(`Checked ${data.checked} website(s); ${data.results.filter((x) => x.updated).length} updated`); D.go('juma'); };
 ACT['jm-on'] = async (a) => { must(await S.sb.from('jumuah_mosques').update({ active: a.checked }).eq('id', a.dataset.id)); toast('Saved'); };
 ACT['jm-del'] = async (a) => { if (!confirm('Delete this mosque?')) return; must(await S.sb.from('jumuah_mosques').delete().eq('id', a.dataset.id)); D.go('juma'); };

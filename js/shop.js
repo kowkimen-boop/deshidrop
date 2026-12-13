@@ -751,7 +751,7 @@
   if (cr) { try { history.replaceState(null, '', location.pathname + location.hash); } catch (e) { /* ignore */ } beAt = 0; setTimeout(() => toast(t(cr[1] === 'ok' ? 'card_ok' : 'card_cancel')), 900); }
 
   // "Customize your order" (js/custom.js) adds several cuts at once, with an optional comment for the butcher
-  window.__ddShop = { toast: (m) => toast(m),
+  window.__ddShop = { toast: (m) => toast(m), checkout: () => { openCart('cart'); setTimeout(() => startCheckout(), 60); },
     thumb: (p) => thumb(p), cents, money, open: () => openCart('cart'), minOf, cart: () => cart,
     addCustom(list, comment) {
       list.forEach((x) => { const pid = pidOf(x.name); if (pid < 0) return; const m = minOf(DD().products[pid]); let q = Math.max(1, Math.round(x.qty) || 1); if (m > 0 && q < m) q = m; cart[x.name] = Math.min(999, Math.round((cart[x.name] || 0) + q)); });
