@@ -289,3 +289,83 @@ footer .foot-grid > div:first-child { display: flex !important; flex-direction: 
 footer .foot-grid > div:first-child .brand { justify-content: center !important; margin-inline: auto; }
 footer .foot-grid > div:first-child p { margin-inline: auto !important; text-align: center !important; max-width: 300px !important; }
 footer .foot-bottom, footer .foot-bottom span { text-align: center !important; width: 100%; display: block; }
+
+/* ---------- trust badges v2: 6 neat cards ---------- */
+.trust-badges { padding: 26px 14px 22px; background: radial-gradient(120% 90% at 50% 0%, #e6f3ea 0%, #f6faf7 55%, #fff 100%); }
+.trust-badges .tb-row { max-width: 1040px; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px 10px; align-items: stretch; }
+.trust-badges .tb-item { position: relative; justify-content: flex-start; gap: 10px; padding: 16px 6px 14px; background: #fff; border-radius: 20px; box-shadow: 0 6px 18px rgba(15,93,51,.09), inset 0 0 0 1px rgba(28,107,60,.12); overflow: hidden; transition: transform .25s, box-shadow .25s; font-size: 11.5px; letter-spacing: .3px; }
+.trust-badges .tb-item::before { content: ""; position: absolute; inset: 0 0 auto; height: 3px; background: linear-gradient(90deg, #1c6b3c, #f6d36a, #c8202f); opacity: .85; }
+.trust-badges .tb-item::after { content: ""; position: absolute; inset: 0; background: linear-gradient(120deg, transparent 35%, rgba(255,255,255,.7) 50%, transparent 65%); transform: translateX(-130%); transition: transform .7s; pointer-events: none; }
+.trust-badges .tb-item:hover { transform: translateY(-4px); box-shadow: 0 14px 28px rgba(15,93,51,.18), inset 0 0 0 1px rgba(28,107,60,.3); } .trust-badges .tb-item:hover::after { transform: translateX(130%); }
+.trust-badges .tb-item span:last-child { display: flex; align-items: center; justify-content: center; min-height: 2.5em; max-width: 12ch; margin-inline: auto; text-wrap: balance; }
+.tb-item.tb-first .tb-ico { background: linear-gradient(135deg, #ffe08a 0%, #e9a512 100%); color: #6b4300; box-shadow: 0 6px 16px rgba(233,165,18,.45); }
+.tb-item.tb-first { background: linear-gradient(180deg, #fffaf0, #fff); }
+.tb-item.tb-first .tb-ico svg { animation: tbStar 2.6s ease-in-out infinite; }
+@keyframes tbStar { 0%, 100% { transform: scale(1) rotate(0); } 50% { transform: scale(1.18) rotate(12deg); } }
+@media (min-width: 760px) { .trust-badges .tb-row { grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 14px; } .trust-badges .tb-item { font-size: 12px; padding: 20px 8px 16px; } }
+
+/* ---------- tighter spacing around the category chips (no big gap when jumping here from the menu, banners or buttons) ---------- */
+#categories.section { padding-top: 6px; padding-bottom: 8px; }
+#shop.section { padding-top: 10px; }
+#shop.section .section-head { margin-bottom: 8px; }
+#categories + #shop .section-sub, #shop .section-head + p { margin-top: 4px; }
+.trust-badges .tb-item span:last-child { max-width: 15ch; }
+.trust-badges .tb-line { text-wrap: balance; font-size: 14.5px; padding-inline: 8px; }
+
+/* ---------- welcome popup: 15-second auto-continue bar ---------- */
+.welcome-btn { position: relative; overflow: hidden; }
+.wl-count { position: absolute; inset: auto 0 0 0; height: 4px; background: rgba(255,255,255,.28); pointer-events: none; }
+.wl-count::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, #f6d36a, #fff); transform-origin: left; animation: wlCount 35s linear forwards; }
+.welcome.no-auto .wl-count { display: none; }
+@keyframes wlCount { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+
+/* ---------- meat type tiles (All meat / Beef / Chicken / Lamb & Goat) ---------- */
+:is(#meat-tools, #fish-tools) .sub-menu { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; padding: 8px; margin: 0 0 14px; border-radius: 22px; background: linear-gradient(135deg, #eef7f0, #fff 55%, #fff4f4); box-shadow: 0 8px 22px rgba(15,93,51,.12), inset 0 0 0 1px rgba(28,107,60,.15); }
+:is(#meat-tools, #fish-tools) .sub-chip { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 5px; min-height: 76px; padding: 10px 2px 9px; border: 0; border-radius: 16px; background: #fff; color: #24402f; font: 800 12.5px/1.15 'Inter', sans-serif; text-align: center; box-shadow: 0 2px 8px rgba(0,0,0,.06), inset 0 0 0 1px rgba(28,107,60,.14); transition: transform .2s, box-shadow .2s, color .2s; }
+:is(#meat-tools, #fish-tools) .sub-chip span { display: block; max-width: 100%; text-wrap: balance; }
+:is(#meat-tools, #fish-tools) .sc-i { font-style: normal; font-size: 25px; line-height: 1; filter: drop-shadow(0 2px 3px rgba(0,0,0,.18)); transition: transform .25s; }
+:is(#meat-tools, #fish-tools) .sub-chip::before { background: linear-gradient(160deg, #2f9e5f, #14572f); }
+:is(#meat-tools, #fish-tools) .sub-chip:hover { transform: translateY(-3px); box-shadow: 0 10px 18px rgba(15,93,51,.2), inset 0 0 0 1px rgba(28,107,60,.3); } :is(#meat-tools, #fish-tools) .sub-chip:hover .sc-i { transform: scale(1.15) rotate(-6deg); }
+:is(#meat-tools, #fish-tools) .sub-chip.active { color: #fff; box-shadow: 0 10px 20px rgba(15,93,51,.35), 0 0 0 2px #f6d36a; transform: translateY(-2px); }
+:is(#meat-tools, #fish-tools) .sub-chip.active::after { content: ""; position: absolute; bottom: 5px; left: 50%; width: 18px; height: 3px; margin-left: -9px; border-radius: 3px; background: #f6d36a; }
+:is(#meat-tools, #fish-tools) .sub-chip.active .sc-i { animation: scBob 2.4s ease-in-out infinite; }
+@keyframes scBob { 50% { transform: translateY(-3px) scale(1.12); } }
+@media (max-width: 360px) { :is(#meat-tools, #fish-tools) .sub-chip { font-size: 11.5px; min-height: 70px; } :is(#meat-tools, #fish-tools) .sc-i { font-size: 22px; } }
+
+#fish-tools .sub-menu { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+@media (min-width: 640px) { #fish-tools .sub-menu { grid-template-columns: repeat(var(--fn, 6), minmax(0, 1fr)); } }
+
+/* ---------- welcome popup: fits the screen without scrolling ---------- */
+.welcome-card { max-height: calc(100dvh - 24px); }
+.welcome-overlay { padding: 12px; }
+.welcome-card.wl-t1 .wl-logo { width: 76px; height: 76px; }
+.welcome-card.wl-t1 .verse .quran-ar { font-size: 22px; line-height: 1.8; margin-bottom: 4px; }
+.welcome-card.wl-t1 .verse p { font-size: 13.5px; line-height: 1.4; margin: 2px 0; }
+.welcome-card.wl-t1 .verse { padding: 10px 12px 8px; margin-top: 8px; }
+.welcome-card.wl-t1 .wl-prayer { margin-top: 6px; }
+.welcome-card.wl-t2 .wl-logo { width: 60px; height: 60px; margin-bottom: 2px; }
+.welcome-card.wl-t2 .fx-title { font-size: 17px; }
+.welcome-card.wl-t2 .verse .quran-ar { font-size: 19px; line-height: 1.65; }
+.welcome-card.wl-t2 .verse p { font-size: 12.5px; }
+.welcome-card.wl-t2 .wl-prayer-row li { padding-block: 4px; }
+.welcome-card.wl-t3 .wl-logo { width: 46px; height: 46px; }
+.welcome-card.wl-t3 .verse .quran-ar { font-size: 16.5px; line-height: 1.55; }
+.welcome-card.wl-t3 .verse p { font-size: 11.5px; margin: 1px 0; }
+.welcome-card.wl-t3 .verse figcaption { margin-top: 4px; font-size: 11px; }
+.welcome-card.wl-t3 .wl-prayer-row li { padding-block: 2px; }
+
+/* ---------- Start Shopping button v2 ---------- */
+#welcome-go.welcome-btn { min-height: 60px; padding: 8px 10px 8px 12px !important; gap: 12px; justify-content: space-between; border-radius: 999px; font-size: 18px !important; font-weight: 800; letter-spacing: .2px; color: #fff; border: 2px solid rgba(246,211,106,.9); box-shadow: 0 10px 26px rgba(15,93,51,.5), inset 0 2px 0 rgba(255,255,255,.35), inset 0 -3px 0 rgba(0,0,0,.18); }
+#welcome-go .wb-ic { flex: none; width: 40px; height: 40px; display: grid; place-items: center; font-size: 21px; border-radius: 50%; background: rgba(255,255,255,.2); box-shadow: inset 0 0 0 1px rgba(255,255,255,.4); }
+#welcome-go .wb-tx { flex: 1; text-align: center; text-shadow: 0 1px 2px rgba(0,0,0,.3); }
+#welcome-go .wl-arrow { flex: none; width: 42px; height: 42px; display: grid; place-items: center; font-style: normal; font-size: 22px; font-weight: 900; border-radius: 50%; background: linear-gradient(135deg, #ffe08a, #e9a512); color: #0f5d33; box-shadow: 0 3px 8px rgba(0,0,0,.3); animation: wlNudge 1.2s ease-in-out infinite; }
+#welcome-go .wl-count { inset: auto 22px 3px 22px; height: 3px; border-radius: 3px; overflow: hidden; }
+[dir="rtl"] #welcome-go .wl-arrow { transform: scaleX(-1); }
+@media (prefers-reduced-motion: reduce) { #welcome-go .wl-arrow { animation: none; } }
+.welcome-card { padding-bottom: 0 !important; }
+.welcome-card .wl-cta { bottom: 0 !important; margin-bottom: 0 !important; padding-bottom: 14px !important; }
+
+/* ---------- Bangla / Arabic: never space out letters (it breaks joined letters) ---------- */
+html[lang="bn"] *, html[lang="ar"] * { letter-spacing: normal !important; }
+.sc-t span.w { margin-inline: .12em; }
+.mn-si { font-style: normal; margin-inline-end: 6px; }

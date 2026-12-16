@@ -3,25 +3,52 @@
   'use strict';
   const menu = document.getElementById('cat-menu'), grid = document.getElementById('product-grid'), panel = document.getElementById('soon-panel');
   if (!menu || !grid || !panel) return;
+  let busy = 0;
   const pills = Array.from(menu.querySelectorAll('.cat-pill'));
   const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const tools = document.getElementById('meat-tools'), chips = Array.from(document.querySelectorAll('#sub-menu .sub-chip'));
-  let sub = 'all';
-  const FILTERS = { all: null, fish: (p) => p.cat === 'Fish', meat: (p) => p.cat === 'Meat' && (sub === 'all' || p.sub === sub) };
-  let busy = 0;
+  let sub = 'all', fsub = 'all';
+
+  /* ---- fish sub-menu: All fish / Rohu / Mrigal / Showl / Karfu / Shrimp (built from the products) ---- */
+  const FT = { en: { all: 'All fish', Rohu: 'Rohu', Mrigal: 'Mrigal', Showl: 'Showl', Karfu: 'Karfu', Shrimp: 'Shrimp' }, bn: { all: 'সব মাছ', Rohu: 'রুই', Mrigal: 'মৃগেল', Showl: 'শোল', Karfu: 'কার্ফু', Shrimp: 'চিংড়ি' }, ar: { all: 'كل الأسماك', Rohu: 'روهو', Mrigal: 'مريغال', Showl: 'شول', Karfu: 'كارفو', Shrimp: 'روبيان' } };
+  const FI = { all: '🐟', Rohu: '🐟', Mrigal: '🐠', Showl: '🐡', Karfu: '🎣', Shrimp: '🦐' };
+  window.__ddFish = { label: (k, l) => ((FT[l] || FT.en)[k] || k), icon: (k) => FI[k] || '🐟' };
+  const ftools = document.createElement('div'); ftools.id = 'fish-tools'; ftools.className = 'meat-tools'; ftools.hidden = true;
+  ftools.innerHTML = '<div class="sub-menu" id="fish-menu" role="group" aria-label="Fish type"></div>';
+  (tools || grid).parentNode.insertBefore(ftools, grid);
+  const fishKeys = () => { const D = window.__DD, m = []; ((D && D.products) || []).forEach((p) => { if (p.cat === 'Fish' && p.sub && m.indexOf(p.sub) < 0) m.push(p.sub); }); return m; };
+  const flang = () => { const l = String(window.__currentProductLang || document.documentElement.lang || 'en').slice(0, 2); return FT[l] ? l : 'en'; };
+  function paintFish() {
+    const L = FT[flang()], keys = ['all'].concat(fishKeys()), box = document.getElementById('fish-menu');
+    box.style.setProperty('--fn', keys.length);
+    box.innerHTML = keys.map((k) => '<button class="sub-chip' + (k === fsub ? ' active' : '') + '" type="button" data-fsub="' + k.replace(/"/g, '') + '" aria-pressed="' + (k === fsub) + '"><i class="sc-i" aria-hidden="true">' + (FI[k] || '🐟') + '</i><span>' + (L[k] || k) + '</span></button>').join('');
+  }
+  function setFish(k, instant) {
+    fsub = k || 'all'; paintFish(); clearTimeout(busy);
+    const run = () => { window.__catFilter = FILTERS.fish; if (window.__resetProdPage) window.__resetProdPage(); window.__renderProductsForLang(window.__currentProductLang || 'en'); requestAnimationFrame(() => grid.classList.remove('swapping')); };
+    if (reduce || instant) return run();
+    grid.classList.add('swapping'); busy = setTimeout(run, 200);
+  }
+  ftools.addEventListener('click', (e) => { const c = e.target.closest('.sub-chip'); if (c && !c.classList.contains('active')) setFish(c.dataset.fsub); });
+  window.__setFishSub = (k) => { if (ftools.hidden) { ftools.hidden = false; } setFish(k, true); };
+  document.addEventListener('ddlang', () => { if (!ftools.hidden) paintFish(); });
+
+  const FILTERS = { all: null, fish: (p) => p.cat === 'Fish' && (fsub === 'all' || p.sub === fsub), meat: (p) => p.cat === 'Meat' && (sub === 'all' || p.sub === sub) };
   function apply(key, pill) {
     const soon = pill.classList.contains('soon');
+    if (key !== 'fish') fsub = 'all';
     if (key !== 'meat') { sub = 'all'; chips.forEach((x) => { const on = x.dataset.sub === 'all'; x.classList.toggle('active', on); x.setAttribute('aria-pressed', on ? 'true' : 'false'); }); }
     pills.forEach((b) => { const on = b === pill; b.classList.toggle('active', on); b.setAttribute('aria-pressed', on ? 'true' : 'false'); });
     clearTimeout(busy);
     const run = () => {
       if (soon) {
         panel.querySelector('.soon-cat').textContent = pill.querySelector('.cp-t').textContent;
-        panel.hidden = false; grid.hidden = true; if (tools) tools.hidden = true;
+        panel.hidden = false; grid.hidden = true; if (tools) tools.hidden = true; ftools.hidden = true;
       } else {
         panel.hidden = true; grid.hidden = false;
         window.__catFilter = FILTERS[key] || null; if (window.__resetProdPage) window.__resetProdPage();
         if (tools) tools.hidden = key !== 'meat';
+        ftools.hidden = key !== 'fish'; if (key === 'fish') paintFish();
         if (window.__renderProductsForLang) window.__renderProductsForLang(window.__currentProductLang || 'en');
       }
       requestAnimationFrame(() => grid.classList.remove('swapping'));

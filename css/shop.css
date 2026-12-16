@@ -484,3 +484,8 @@ html[dir="rtl"] .wl-arrow { display: inline-block; transform: scaleX(-1); }
 .dk-min em { font-style: normal; font: 700 12px 'Inter', sans-serif; }
 @keyframes wlNudge { 50% { transform: translateX(4px); } }
 @media (max-width: 380px) { .dk-vc { padding: 10px 9px; } .dk-stack { display: none; } .dk-info { margin-inline-start: 0; } }
+
+/* delivery fee estimate in checkout */
+.co-fee { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; margin: -2px 0 12px; padding: 10px 13px; border-radius: 12px; background: linear-gradient(135deg, #eef7f0, #fff8e3); box-shadow: inset 0 0 0 1px rgba(28,107,60,.2); font-size: 13px; }
+.co-fee:empty { display: none; }
+.cf-h { font-weight: 800; color: #1c6b3c; } .cf-v { font: 800 18px 'Manrope', sans-serif; color: #c8202f; } .cf-s { color: #44524a; } .cf-n { flex-basis: 100%; font-size: 11.5px; color: #6b7a70; }

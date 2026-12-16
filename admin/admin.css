@@ -82,3 +82,12 @@ label{display:block;font-size:12px;color:var(--mute);font-weight:600;margin:0 0 
 [data-theme=dark] .tbl tr:hover td{background:#1b2a21}[data-theme=dark] .btn.ghost{background:transparent;color:var(--ink);border-color:var(--line)}
 [data-theme=dark] .picbox,[data-theme=dark] .thumb{background:#0f1913}
 .theme-sw{display:flex;align-items:center;gap:10px}
+
+/* delivery fee editor */
+.dt-wrap { display: flex; flex-direction: column; gap: 10px; margin-top: 14px; }
+.dt-row { display: flex; align-items: center; gap: 10px; padding: 10px 12px; border-radius: 14px; background: linear-gradient(135deg, #f1f8f3, #fff); border: 1px solid rgba(28,107,60,.2); flex-wrap: wrap; }
+.dt-last { margin-top: 12px; background: linear-gradient(135deg, #fff6e0, #fff); border-color: rgba(233,178,31,.5); }
+.dt-l { font-weight: 700; min-width: 70px; } .dt-ar { color: #1c6b3c; font-weight: 800; }
+.dt-in { display: inline-flex; align-items: center; gap: 6px; margin: 0; } .dt-in input { width: 90px; } .dt-in i { font-style: normal; color: var(--mute, #667); font-weight: 700; }
+.dt-res { margin-top: 12px; padding: 12px 14px; border-radius: 12px; background: #f4f6f4; min-height: 20px; } .dt-res.ok { background: #e6f5ea; } .dt-res.bad { background: #fde8e8; }
+.card.warn { background: #fff6e0; border: 1px solid #f0dca0; }

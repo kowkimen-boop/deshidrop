@@ -54,13 +54,15 @@
     // steam wisps / bubbles
     let air = ''; if (T.steam) for (let i = 0; i < 4; i++) air += '<u class="sc-steam" style="left:' + (36 + i * 8) + '%;--d:' + (i * .5).toFixed(1) + 's"></u>'; else for (let i = 0; i < 16; i++) air += '<u class="sc-bub" style="left:' + rnd(6, 94).toFixed(0) + '%;--s:' + rnd(8, 26).toFixed(0) + 'px;--d:' + rnd(0, 2).toFixed(2) + 's;--t:' + rnd(2.5, 4.5).toFixed(1) + 's"></u>';
     const heroHTML = hero.length ? hero.map((u, i) => '<img class="sc-hero h' + i + '" alt="" src="' + esc(u) + '">').join('') : '<span class="sc-hero h0 emoji">' + (key === 'fish' ? '🐟' : key === 'all' ? '🛒' : '🥩') + '</span>';
-    const label = String(o.label || '').trim(), letters = Array.from(label).map((ch, i) => '<span style="--i:' + i + '">' + (ch === ' ' ? '&nbsp;' : esc(ch)) + '</span>').join('');
+    const label = String(o.label || '').trim(), letters = /[^\u0000-\u024F\s]/.test(label)
+      ? label.split(/\s+/).map((w, i) => '<span class="w" style="--i:' + (i * 2) + '">' + esc(w) + '</span>').join(' ')   /* Bangla / Arabic: animate whole words — never split letters, or the joined letters break apart */
+      : Array.from(label).map((ch, i) => '<span style="--i:' + i + '">' + (ch === ' ' ? '&nbsp;' : esc(ch)) + '</span>').join('');
     el.innerHTML = '<div class="sc-bg"></div><div class="sc-light l1"></div><div class="sc-light l2"></div>' +
       '<svg class="sc-ribbon" viewBox="0 0 400 800" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="scg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f6d36a"/><stop offset=".5" stop-color="#fff3bf"/><stop offset="1" stop-color="#c9902a"/></linearGradient></defs>' +
       '<path class="r1" d="M-20 500 C 120 380, 220 640, 420 250" fill="none" stroke="url(#scg)" stroke-width="16" stroke-linecap="round"/><path class="r2" d="M-20 560 C 160 470, 250 700, 420 330" fill="none" stroke="url(#scg)" stroke-width="7" stroke-linecap="round" opacity=".7"/></svg>' +
       '<div class="sc-air">' + air + '</div><div class="sc-bits">' + bits + '</div>' +
       '<div class="sc-stage"><div class="sc-glow"></div><div class="sc-ring"></div><div class="sc-ring r2"></div><div class="sc-ped"></div><div class="sc-heroes">' + heroHTML + '</div><div class="sc-drops">' + drops + '</div></div>' +
-      '<div class="sc-txt"><div class="sc-k">Deshi Drop</div><h2 class="sc-t" aria-label="' + esc(label) + '">' + letters + '</h2><p class="sc-s">' + esc(T.tag[L] || T.tag.en) + '</p>' + (n ? '<span class="sc-n">' + n + ' ' + esc(ITEMS[L] || ITEMS.en) + '</span>' : '') + '</div>';
+      '<div class="sc-txt"><div class="sc-k">Deshi Drop</div><h2 class="sc-t"' + (/[^\u0000-\u024F\s]/.test(label) ? '' : ' dir="ltr"') + ' aria-label="' + esc(label) + '">' + letters + '</h2><p class="sc-s">' + esc(T.tag[L] || T.tag.en) + '</p>' + (n ? '<span class="sc-n">' + n + ' ' + esc(ITEMS[L] || ITEMS.en) + '</span>' : '') + '</div>';
     document.body.appendChild(el);
     document.body.classList.add('sc-on');
     let done = false, t1, t2;

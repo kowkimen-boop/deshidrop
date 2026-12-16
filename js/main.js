@@ -409,6 +409,7 @@
     "tb3": "হাতে জবাই",
     "tb4": "উচ্চ মান",
     "tb5": "নিরাপদ ও স্বাস্থ্যকর ডেলিভারি",
+    "tb6": "মিশিগানে প্রথম",
     "tb_line": "তাজা মাংস। বিশ্বস্ত উৎস। আপনার দরজায় পৌঁছে।",
     "featured_p": "স্বাস্থ্যকর, পরিচ্ছন্ন ও উচ্চমানের মাংস, পৌঁছে যাবে আপনার দরজায়।",
     "mn_free": "১০০ পাউন্ডের বেশি অর্ডারে ফ্রি ডেলিভারি",
@@ -544,6 +545,7 @@
     "tb3": "ذبح يدوي",
     "tb4": "جودة عالية",
     "tb5": "توصيل آمن وصحي",
+    "tb6": "الأول في ميشيغان",
     "tb_line": "لحم طازج. مصدر موثوق. يصلك إلى بابك.",
     "featured_p": "لحوم صحية ونظيفة وعالية الجودة تصل إلى باب منزلك.",
     "mn_free": "توصيل مجاني للطلبات فوق ١٠٠ رطل",
@@ -655,7 +657,7 @@
   const dbText = (lang, key) => { const T = window.__DD_TEXT; return T && T[lang] && T[lang][key] || ''; };
   /* delivery fee shown in texts follows Dashboard -> Settings (built-in texts say 9.99) */
   window.__ddFee = (s, lang) => {
-    const f = window.__DD_SETTINGS && Number(window.__DD_SETTINGS.delivery_fee);
+    const S0 = window.__DD_SETTINGS || {}, T0 = S0.delivery_tiers, f = T0 && Array.isArray(T0.tiers) && T0.tiers.length ? Math.min.apply(null, T0.tiers.map((x) => Number(x.fee)).concat([Number(T0.beyond) || 1e9])) : Number(S0.delivery_fee);
     if (!(f >= 0) || f === 9.99 || typeof s !== 'string') return s;
     const n = f.toFixed(2), bn = n.replace(/\d/g, (d) => '০১২৩৪৫৬৭৮৯'[d]), ar = n.replace(/\d/g, (d) => '٠١٢٣٤٥٦٧٨٩'[d]).replace('.', '٫');
     return s.split('9.99').join(n).split('৯.৯৯').join(bn).split('٩٫٩٩').join(ar);
@@ -770,6 +772,19 @@
   document.body.classList.add('modal-open');
   document.addEventListener('keydown', onKey);
   closeBtn.focus();
+  /* a single verse should never need scrolling: shrink spacing / text step by step until the whole card fits the screen */
+  const card = pop.querySelector('.welcome-card');
+  function fit() {
+    if (pop.hidden) return;
+    card.classList.remove('wl-t1', 'wl-t2', 'wl-t3');
+    for (let i = 1; i <= 3 && card.scrollHeight > card.clientHeight + 2; i++) card.classList.add('wl-t' + i);
+  }
+  fit(); setTimeout(fit, 400); window.addEventListener('resize', fit); document.addEventListener('ddlang', () => setTimeout(fit, 60));
+  /* if the visitor does nothing for 15 seconds, take them to the home page; typing a ZIP in the Jumu'ah finder cancels it */
+  const auto = setTimeout(closePopup, 35000);
+  const stopAuto = () => { clearTimeout(auto); pop.classList.add('no-auto'); };
+  pop.addEventListener('focusin', (e) => { if (e.target.matches('input, select, textarea')) stopAuto(); });
+  pop.addEventListener('input', stopAuto);
 })();
 
 /* ---- Prayer times + live "next prayer" countdown: IONA Masjid (28630 Ryan Rd, Warren, MI) ----

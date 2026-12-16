@@ -72,12 +72,12 @@
   /* Smart cart dock: thumbnails + total + "how much more to reach the minimum" + View cart / Checkout, so the customer can finish from search */
   function dockHTML() {
     const sh = window.__ddShop, cart = sh && sh.cart ? sh.cart() : {}, names = Object.keys(cart).filter((n) => cart[n] > 0); if (!names.length) return '';
-    const info = window.__ddCartInfo ? window.__ddCartInfo() : { n: names.length, total: '' }, M = window.__ddMin, left = M && M.min() ? M.left() : 0;
-    const prods = names.map((n) => D().products.find((p) => p.name === n)).filter(Boolean), pct = M && M.min() ? Math.min(100, Math.round(M.have() / M.min() * 100)) : 100;
+    const info = window.__ddCartInfo ? window.__ddCartInfo() : { n: names.length, total: '' }, M = window.__ddMin, on = M && M.min() && M.active(), left = on ? M.left() : 0;
+    const prods = names.map((n) => D().products.find((p) => p.name === n)).filter(Boolean), pct = on ? Math.min(100, Math.round(M.have() / M.min() * 100)) : 100;
     const th = prods.slice(-3).reverse().map((p) => '<span class="dk-th">' + thumb(p) + '</span>').join('');
     return '<div class="dk-top"><span class="dk-stack">' + th + '<b class="dk-n">' + info.n + '</b></span><span class="dk-info"><strong>' + info.total + '</strong><small>' + info.n + ' ' + (info.n === 1 ? T('items1') : T('itemsN')) + '</small></span>' +
       '<span class="dk-btns"><button type="button" class="dk-vc" data-dock="view">' + esc(T('vc')) + '</button><button type="button" class="dk-co' + (left ? ' wait' : '') + '" data-dock="checkout">' + (left ? '+' + left + ' lb' : esc(T('co')) + ' <i aria-hidden="true">→</i>') + '</button></span></div>' +
-      (M && M.min() ? '<div class="dk-min' + (left ? '' : ' ok') + '"><span class="dk-bar"><i style="width:' + pct + '%"></i></span><em>' + esc(left ? T('need').replace('{n}', left) : T('ready')) + '</em></div>' : '');
+      (on ? '<div class="dk-min' + (left ? '' : ' ok') + '"><span class="dk-bar"><i style="width:' + pct + '%"></i></span><em>' + esc(left ? T('need').replace('{n}', left) : T('ready')) + '</em></div>' : '');
   }
   function paintDock() {
     const h = dockHTML();

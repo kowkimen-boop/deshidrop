@@ -42,7 +42,7 @@ const CUTS = [["Regular / Curry cut", "সাধারণ কাট", "قطع ع
   }
   function totals() {
     const ps = DD().products; let t = 0, lb = 0, n = 0;
-    Object.keys(sel).forEach((k) => { const p = ps.find((x) => x.name === k); if (p) { t += price(p) * sel[k]; if (isLb(p)) lb += sel[k]; n++; } });
+    Object.keys(sel).forEach((k) => { const p = ps.find((x) => x.name === k); if (p) { t += price(p) * sel[k]; if (isLb(p) && window.__ddMin && window.__ddMin.counts(p)) lb += sel[k]; n++; } });
     return { t, lb, n };
   }
   function paintBar() {
@@ -51,7 +51,7 @@ const CUTS = [["Regular / Curry cut", "সাধারণ কাট", "قطع ع
     bar.querySelector('.cz-tot b').textContent = money(x.t);
     bar.querySelector('[data-a="go"]').disabled = !x.n;
     const mm = bar.querySelector('.cz-min'), M = window.__ddMin;
-    if (mm && M && M.min()) { const left = Math.max(0, Math.round((M.min() - M.have() - x.lb) * 100) / 100); mm.className = 'cz-min' + (left ? '' : ' ok'); mm.textContent = left ? tt('minleft', { n: left, min: M.min() }) : tt('minok'); mm.hidden = false; } else if (mm) mm.hidden = true;
+    if (mm && M && M.min() && (M.active() || x.lb > 0)) { const left = Math.max(0, Math.round((M.min() - M.have() - x.lb) * 100) / 100); mm.className = 'cz-min' + (left ? '' : ' ok'); mm.textContent = left ? tt('minleft', { n: left, min: M.min() }) : tt('minok'); mm.hidden = false; } else if (mm) mm.hidden = true;
   }
   function paint(keepScroll) {
     const body = root.querySelector('.cz-body'), st = body.scrollTop, note = root.querySelector('#cz-note');

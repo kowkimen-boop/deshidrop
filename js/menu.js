@@ -36,7 +36,7 @@
       return '<div class="mn-cat' + (open ? ' open' : '') + '"><div class="mn-row"><button type="button" class="mn-go" data-cat="' + c + '"><span class="mn-ic" aria-hidden="true">' + (ICON[c] || '•') + '</span><span class="mn-lb">' + esc(label) + '</span>' +
         (soon ? '<em class="mn-soon">' + esc(t('soon')) + '</em>' : (n ? '<em class="mn-n">' + n + '</em>' : '')) + '</button>' +
         (subs.length ? '<button type="button" class="mn-tg" data-tg="' + c + '" aria-expanded="' + open + '" aria-label="' + esc(label) + ' ▾"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button>' : '') + '</div>' +
-        (subs.length ? '<div class="mn-subs"><div class="mn-subs-in"><button type="button" class="mn-sub" data-cat="' + c + '" data-sub="all">' + esc(t('allin', { c: label })) + '</button>' + subs.map((s) => '<button type="button" class="mn-sub" data-cat="' + c + '" data-sub="' + esc(s.key) + '">' + esc(s.label) + (c === 'fish' || countOf(c, s.key) ? '<em>' + (c === 'fish' ? s.n : countOf(c, s.key)) + '</em>' : '') + '</button>').join('') + '</div></div>' : '') + '</div>';
+        (subs.length ? '<div class="mn-subs"><div class="mn-subs-in"><button type="button" class="mn-sub" data-cat="' + c + '" data-sub="all"><i class="mn-si" aria-hidden="true">' + (c === 'fish' ? '🐟' : '🥩') + '</i>' + esc(t('allin', { c: label })) + '</button>' + subs.map((s) => '<button type="button" class="mn-sub" data-cat="' + c + '" data-sub="' + esc(s.key) + '">' + '<i class="mn-si" aria-hidden="true">' + (c === 'fish' ? (window.__ddFish ? window.__ddFish.icon(s.key) : '🐟') : ({ Beef: '🐄', Chicken: '🐔', 'Lamb & Goat': '🐑' }[s.key] || '🥩')) + '</i>' + esc(c === 'fish' && window.__ddFish ? window.__ddFish.label(s.key, L()) : s.label) + (c === 'fish' || countOf(c, s.key) ? '<em>' + (c === 'fish' ? s.n : countOf(c, s.key)) + '</em>' : '') + '</button>').join('') + '</div></div>' : '') + '</div>';
     }).join('');
     const langs = Array.from(document.querySelectorAll('.lang-opt')).filter((b, i, a) => a.findIndex((x) => x.dataset.lang === b.dataset.lang) === i).map((b) => '<button type="button" class="mn-lang' + (b.classList.contains('active') ? ' on' : '') + '" data-lang="' + b.dataset.lang + '">' + esc(b.textContent) + '</button>').join('');
     return '<div class="mn-head"><i class="mn-orb o1"></i><i class="mn-orb o2"></i><i class="mn-orb o3"></i><b class="mn-sp s1">✦</b><b class="mn-sp s2">✦</b><b class="mn-sp s3">✦</b><div class="mn-brand"><img class="mn-logo" src="' + esc(logoSrc()) + '" alt=""><span class="mn-bt"><span class="mn-bn"><span style="color:var(--fm-accent)">Deshi</span> <span style="color:var(--fm-red)">Drop</span></span><span class="mn-sl">' + esc(t('slogan')) + '</span></span></div><button type="button" class="mn-x" data-x aria-label="' + esc(t('close')) + '">×</button></div>' +
@@ -58,9 +58,10 @@
   }
   function pick(cat, sub) {
     close(); const key = String(cat);
-    const lbl = () => { const b = pills().find((x) => x.dataset.cat === key), c = (b && (b.querySelector('.cp-t') || b).textContent.trim()) || key; return sub && sub !== 'all' ? sub : c; };
+    const lbl = () => { const b = pills().find((x) => x.dataset.cat === key), c = (b && (b.querySelector('.cp-t') || b).textContent.trim()) || key; if (sub && sub !== 'all') { if (key === 'fish' && window.__ddFish) return window.__ddFish.label(sub, L()); if (key === 'meat') { const ch = chips().find((x) => x.dataset.sub === sub), sp = ch && ch.querySelector('span'); if (sp) return sp.textContent.trim(); } return sub; } return c; };
     const apply = () => {
       if (window.__goCat) window.__goCat(key);
+      if (key === 'fish' && window.__setFishSub) { setTimeout(() => { window.__setFishSub(sub || 'all'); const g = document.getElementById('categories'); if (g) g.scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 260); return; }
       if (!sub || sub === 'all') { bar(); return; }
       setTimeout(() => {
         if (cat === 'meat') { const c = chips().find((x) => x.dataset.sub === sub); if (c) c.click(); }

@@ -24,11 +24,11 @@
       free_lbl: 'FREE', promo_more: 'Add {n} more lb of meat to get a free {item}', promo_more_buy: 'Add {n} more to get 1 free',
       cart_title: 'Your Cart', cart_empty: 'Your cart is empty', cart_empty_sub: 'Add fresh meat, produce and groceries to get started.',
       cart_start: 'Start Shopping', cart_subtotal: 'Subtotal', cart_note: 'Delivery fee is calculated at checkout (from $9.99).',
-      cart_checkout: 'Checkout', min_have: 'You have {have} lb in your cart', min_need: 'Add {n} more lb to reach the {min} lb minimum order', min_ok: '✓ Minimum order reached', min_hint: 'Minimum order is {min} lb in total — any mix of beef, chicken, lamb, goat or fish counts.', min_btn: 'Add {n} more lb to check out', min_more: 'Add more items', min_toast: 'Almost there — add {n} more lb to reach the {min} lb minimum.',  cart_clear: 'Clear cart', remove: 'Remove', each: 'each', dec: 'Decrease quantity', inc: 'Increase quantity',
+      cart_checkout: 'Checkout', min_have: 'You have {have} lb in your cart', min_need: 'Add {n} more lb to reach the {min} lb minimum order', min_ok: '✓ Minimum order reached', min_hint: 'Minimum order is {min} lb in total — beef, chicken, lamb and goat (per lb) count together. Other items have no minimum.', min_btn: 'Add {n} more lb to check out', min_more: 'Add more items', min_toast: 'Almost there — add {n} more lb to reach the {min} lb minimum.',  cart_clear: 'Clear cart', remove: 'Remove', each: 'each', dec: 'Decrease quantity', inc: 'Increase quantity',
       co_title: 'Confirm Order', co_address: 'Delivery address', co_phone: 'Phone', co_notes: 'Notes (optional)', co_place: 'Place order', co_back: 'Back to cart',
       co_proto: 'Prototype: your order is saved on this device only and payment is not connected yet.', co_total: 'Total (before delivery)',
       co_done: 'Order placed!', co_done_sub: 'Your order {id} has been saved. You can see it in your account.', co_orders: 'View my orders',
-      e_addr: 'Please enter your delivery address.', e_phone: 'Please enter a valid phone number.', need_signin: 'Please sign in to place your order.',
+      e_addr: 'Please enter your delivery address.', e_zip: 'Please include your ZIP code in the address so we can work out delivery.', fee_h: 'Delivery fee', fee_zip: 'Add your ZIP code to the address to see the delivery fee.', fee_to: 'ZIP {zip} · about {mi} mi from our shop', fee_to2: 'ZIP {zip}', fee_note: 'Free delivery on your first order and on orders of {n} lb or more.', e_phone: 'Please enter a valid phone number.', need_signin: 'Please sign in to place your order.',
       acct_title: 'My Account', acct_eyebrow: 'Deshi Drop account', acct_h1: 'Welcome back', acct_sub: 'Sign in or create an account to order faster and track your orders.',
       tab_signin: 'Sign In', tab_signup: 'Sign Up', f_name: 'Full name', f_email: 'Email', f_phone: 'Phone (optional)', f_pass: 'Password', f_pass2: 'Confirm password',
       show: 'Show', hide: 'Hide', forgot: 'Forgot password?', terms: 'I agree to the Terms and Privacy Policy', btn_signin: 'Sign In', btn_signup: 'Create Account',
@@ -51,7 +51,7 @@
       co_title: 'অর্ডার নিশ্চিত করুন', co_address: 'ডেলিভারির ঠিকানা', co_phone: 'ফোন', co_notes: 'নোট (ঐচ্ছিক)', co_place: 'অর্ডার করুন', co_back: 'কার্টে ফিরুন',
       co_proto: 'প্রোটোটাইপ: আপনার অর্ডার শুধু এই ডিভাইসে সংরক্ষিত হবে এবং পেমেন্ট এখনও যুক্ত হয়নি।', co_total: 'মোট (ডেলিভারি ছাড়া)',
       co_done: 'অর্ডার সম্পন্ন!', co_done_sub: 'আপনার অর্ডার {id} সংরক্ষিত হয়েছে। অ্যাকাউন্টে দেখতে পারবেন।', co_orders: 'আমার অর্ডার দেখুন',
-      e_addr: 'ডেলিভারির ঠিকানা লিখুন।', e_phone: 'সঠিক ফোন নম্বর দিন।', need_signin: 'অর্ডার করতে সাইন ইন করুন।',
+      e_addr: 'ডেলিভারির ঠিকানা লিখুন।', e_zip: 'ডেলিভারি হিসাবের জন্য ঠিকানায় আপনার জিপ কোড দিন।', fee_h: 'ডেলিভারি ফি', fee_zip: 'ডেলিভারি ফি দেখতে ঠিকানায় জিপ কোড যোগ করুন।', fee_to: 'জিপ {zip} · আমাদের দোকান থেকে প্রায় {mi} মাইল', fee_to2: 'জিপ {zip}', fee_note: 'প্রথম অর্ডারে এবং {n} পাউন্ড বা তার বেশি অর্ডারে ডেলিভারি ফ্রি।', e_phone: 'সঠিক ফোন নম্বর দিন।', need_signin: 'অর্ডার করতে সাইন ইন করুন।',
       acct_title: 'আমার অ্যাকাউন্ট', acct_eyebrow: 'দেশি ড্রপ অ্যাকাউন্ট', acct_h1: 'স্বাগতম', acct_sub: 'দ্রুত অর্ডার করতে ও অর্ডার ট্র্যাক করতে সাইন ইন বা অ্যাকাউন্ট খুলুন।',
       tab_signin: 'সাইন ইন', tab_signup: 'সাইন আপ', f_name: 'পূর্ণ নাম', f_email: 'ইমেইল', f_phone: 'ফোন (ঐচ্ছিক)', f_pass: 'পাসওয়ার্ড', f_pass2: 'পাসওয়ার্ড নিশ্চিত করুন',
       show: 'দেখান', hide: 'লুকান', forgot: 'পাসওয়ার্ড ভুলে গেছেন?', terms: 'আমি শর্তাবলী ও গোপনীয়তা নীতিতে সম্মত', btn_signin: 'সাইন ইন', btn_signup: 'অ্যাকাউন্ট খুলুন',
@@ -74,7 +74,7 @@
       co_title: 'تأكيد الطلب', co_address: 'عنوان التوصيل', co_phone: 'الهاتف', co_notes: 'ملاحظات (اختياري)', co_place: 'إرسال الطلب', co_back: 'العودة إلى السلة',
       co_proto: 'نموذج أولي: يُحفظ طلبك على هذا الجهاز فقط والدفع غير متصل بعد.', co_total: 'الإجمالي (قبل التوصيل)',
       co_done: 'تم إرسال الطلب!', co_done_sub: 'تم حفظ طلبك {id}. يمكنك رؤيته في حسابك.', co_orders: 'عرض طلباتي',
-      e_addr: 'يرجى إدخال عنوان التوصيل.', e_phone: 'يرجى إدخال رقم هاتف صالح.', need_signin: 'يرجى تسجيل الدخول لإرسال طلبك.',
+      e_addr: 'يرجى إدخال عنوان التوصيل.', e_zip: 'يرجى إضافة الرمز البريدي إلى العنوان لحساب التوصيل.', fee_h: 'رسوم التوصيل', fee_zip: 'أضف الرمز البريدي إلى العنوان لعرض رسوم التوصيل.', fee_to: 'الرمز {zip} · حوالي {mi} ميل من متجرنا', fee_to2: 'الرمز {zip}', fee_note: 'التوصيل مجاني لطلبك الأول وللطلبات من {n} رطل فأكثر.', e_phone: 'يرجى إدخال رقم هاتف صالح.', need_signin: 'يرجى تسجيل الدخول لإرسال طلبك.',
       acct_title: 'حسابي', acct_eyebrow: 'حساب ديشي دروب', acct_h1: 'أهلًا بعودتك', acct_sub: 'سجّل الدخول أو أنشئ حسابًا لتطلب أسرع وتتابع طلباتك.',
       tab_signin: 'تسجيل الدخول', tab_signup: 'إنشاء حساب', f_name: 'الاسم الكامل', f_email: 'البريد الإلكتروني', f_phone: 'الهاتف (اختياري)', f_pass: 'كلمة المرور', f_pass2: 'تأكيد كلمة المرور',
       show: 'إظهار', hide: 'إخفاء', forgot: 'نسيت كلمة المرور؟', terms: 'أوافق على الشروط وسياسة الخصوصية', btn_signin: 'تسجيل الدخول', btn_signup: 'إنشاء الحساب',
@@ -164,6 +164,25 @@
   const money = (c) => '$' + (c / 100).toFixed(2);
   const pidOf = (name) => DD().products.findIndex((p) => p.name === name);
 
+  /* ---- delivery fee by distance (same maths as the server's delivery_quote); tiers come from Dashboard -> Delivery ---- */
+  function quoteFee(addr) {
+    const T = window.__DD_SETTINGS && window.__DD_SETTINGS.delivery_tiers, G = window.__MI_ZIPS || {};
+    if (!T || !Array.isArray(T.tiers)) return null;
+    const zs = String(addr || '').match(/(?<![0-9])[0-9]{5}(?![0-9])/g) || []; if (!zs.length) return { zip: '' };
+    let z = zs[zs.length - 1]; for (let i = zs.length - 1; i >= 0; i--) if (G[zs[i]]) { z = zs[i]; break; }
+    const top = Number(T.beyond) || 0, o = G[String(T.origin || '48092')], d = G[z]; if (!o || !d) return { zip: z, fee: top };
+    const r = Math.PI / 180, a = Math.sin((d[0] - o[0]) * r / 2) ** 2 + Math.cos(o[0] * r) * Math.cos(d[0] * r) * Math.sin((d[1] - o[1]) * r / 2) ** 2;
+    const mi = 3958.8 * 2 * Math.asin(Math.sqrt(a)) * Math.max(1, Number(T.factor) || 1); let fee = top;
+    T.tiers.slice().sort((x, y) => x.upto - y.upto).some((x) => { if (mi <= x.upto) { fee = Number(x.fee); return true; } return false; });
+    return { zip: z, mi: Math.round(mi * 10) / 10, fee: fee };
+  }
+  window.__ddQuote = quoteFee;
+  function feeHTML(addr) {
+    const q = quoteFee(addr); if (!q) return '';
+    if (!q.zip) return '<span class="cf-h">' + esc(t('fee_h')) + '</span><span class="cf-s">' + esc(t('fee_zip')) + '</span>';
+    const fl = (window.__DD_SETTINGS && Number(window.__DD_SETTINGS.free_delivery_lb)) || 100;
+    return '<span class="cf-h">' + esc(t('fee_h')) + '</span><b class="cf-v">' + money(Math.round(q.fee * 100)) + '</b><span class="cf-s">' + esc(q.mi != null ? t('fee_to', { zip: q.zip, mi: q.mi }) : t('fee_to2', { zip: q.zip })) + '</span><span class="cf-n">' + esc(t('fee_note', { n: fl })) + '</span>';
+  }
   const minOf = (p) => Number(p && p.min_qty) || 0;
   const fmtQ = (q) => String(Math.round(q * 100) / 100);
   function cleanCart() {
@@ -175,15 +194,18 @@
   // free items from offers (the server adds the same ones when the order is placed)
   const isLb = (p) => p.unit ? p.unit === 'lb' : /\(per lb\)/i.test(p.name);
   const minLb = () => { const v = window.__DD_SETTINGS && window.__DD_SETTINGS.min_order_lb; const n = v == null ? 10 : Number(v); return n > 0 ? n : 0; };
-  const cartLb = () => lines().reduce((a, l) => a + (isLb(l.p) ? l.qty : 0), 0);
-  const lbLeft = () => Math.max(0, Math.round((minLb() - cartLb()) * 100) / 100);
+  // only beef, chicken, lamb and goat sold by the pound count toward the minimum (not Chicken Hard pieces, fish, groceries...)
+  const counts = (p) => !!p && isLb(p) && p.cat === 'Meat' && /^(Beef|Chicken|Lamb & Goat)$/.test(p.sub || '');
+  const cartLb = () => lines().reduce((a, l) => a + (counts(l.p) ? l.qty : 0), 0);
+  const minActive = () => lines().some((l) => counts(l.p));      // no beef/chicken/lamb/goat in the cart = no minimum
+  const lbLeft = () => minActive() ? Math.max(0, Math.round((minLb() - cartLb()) * 100) / 100) : 0;
   function minBox() {
-    const m = minLb(); if (!m) return '';
+    const m = minLb(); if (!m || !minActive()) return '';
     const have = cartLb(), left = lbLeft(), pct = Math.min(100, Math.round(have / m * 100));
     return '<div class="mo-box' + (left ? '' : ' ok') + '" role="status"><div class="mo-top"><b>' + esc(left ? t('min_need', { n: left, min: m }) : t('min_ok')) + '</b></div>' +
       '<div class="mo-bar"><i style="width:' + pct + '%"></i></div><div class="mo-sub">' + esc(t('min_have', { have: have })) + ' · ' + esc(t('min_hint', { min: m })) + '</div></div>';
   }
-  window.__ddMin = { min: minLb, have: cartLb, left: lbLeft };
+  window.__ddMin = { min: minLb, have: cartLb, left: lbLeft, active: minActive, counts: counts };
   function promoState() {
     const ls = lines(), now = Date.now(), free = [], hints = [];
     const byName = (n) => ls.find((l) => l.p.name === n);
@@ -293,6 +315,7 @@
           return '<div class="co-sum">' + rows.join(''); })() +
         '<div><span>' + esc(t('co_total')) + '</span><span>' + money(subtotal()) + '</span></div></div>' +
         field('co-addr', t('co_address'), 'text', { auto: 'street-address', val: u.address || '' }) +
+        (quoteFee('') ? '<div class="co-fee" id="co-fee" aria-live="polite">' + feeHTML(u.address || '') + '</div>' : '') +
         field('co-phone', t('co_phone'), 'tel', { auto: 'tel', val: u.phone || '', mode: 'tel' }) +
         '<div class="fld"><label for="co-notes">' + esc(t('co_notes')) + '</label><textarea id="co-notes" rows="2"></textarea></div>' +
         (BE() && cardOn() && codOn() ? '<fieldset class="pay-opt"><label class="po"><input type="radio" name="co-pay" value="cod" checked> <span>' + esc(t('co_paycod')) + '</span></label><label class="po"><input type="radio" name="co-pay" value="card"> <span>' + esc(t('co_paycard')) + ' · Visa, Mastercard, Amex, Discover</span></label><p class="co-proto" id="co-cardnote" hidden>' + esc(t('co_card_note', { pct: cardPct() }) + cardSmallNote()) + '</p></fieldset><p class="co-proto">' + esc(t('co_delivery_note')) + '</p>'
@@ -319,7 +342,7 @@
         '<button class="cd-link" type="button" data-act="clear">' + esc(t('cart_clear')) + '</button>';
     }
     drawer.innerHTML = head + '<div class="cd-body">' + body + '</div>' + (foot ? '<div class="cd-foot">' + foot + '</div>' : '');
-    const f = $('co-form'); if (f) { f.addEventListener('submit', placeOrder); addrSuggest($('co-addr')); }
+    const f = $('co-form'); if (f) { f.addEventListener('submit', placeOrder); addrSuggest($('co-addr')); const ca = $('co-addr'), cf = $('co-fee'); if (ca && cf) { const up = () => { cf.innerHTML = feeHTML(ca.value); }; ['input', 'change', 'blur'].forEach((ev) => ca.addEventListener(ev, up)); } }
     if (focusKey) { const [a, p] = focusKey.split('|'); const el = drawer.querySelector('[data-act="' + a + '"]' + (p ? '[data-pid="' + p + '"]' : '')); if (el) el.focus(); }
   }
 
@@ -396,6 +419,7 @@
     const a = $('co-addr'), ph = $('co-phone'); let bad = false;
     const check = (el, ok, msg) => { const w = el.closest('.fld'); w.classList.toggle('bad', !ok); w.querySelector('.f-err').textContent = ok ? '' : msg; el.setAttribute('aria-invalid', ok ? 'false' : 'true'); if (!ok && !bad) { el.focus(); bad = true; } };
     check(a, a.value.trim().length >= 6, t('e_addr'));
+    if (quoteFee('') && a.value.trim().length >= 6) { const q = quoteFee(a.value); check(a, !!(q && q.zip), t('e_zip')); }
     check(ph, ph.value.replace(/\D/g, '').length >= 7, t('e_phone'));
     if (bad) return;
     const s = session(), ls = lines();
@@ -435,6 +459,7 @@
     } catch (err) {
       const m = String(err && err.message || '');
       if (/minimum order/i.test(m)) { cview = 'cart'; renderCart(); toast(t('min_toast', { n: lbLeft() || minLb(), min: minLb() })); return; }
+      if (/ZIP code/i.test(m)) { toast(t('e_zip')); if (btn) btn.disabled = false; return; }
       toast(/not available|stock|unknown product/i.test(m) ? t('e_stock') : /sign|auth|jwt/i.test(m) ? t('e_signin_again') : t('e_backend') + (m ? ' (' + m + ')' : ''));
       if (btn) btn.disabled = false;
     }

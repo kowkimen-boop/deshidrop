@@ -64,7 +64,7 @@ async function enter() {
   } catch (e) { loginView(e.message); }
 }
 const NAV = {
-  admin: [['overview', '📊', 'Overview'], ['orders', '🧾', 'Orders'], ['neworder', '➕', 'New order'], ['products', '🥩', 'Products'], ['deals', '🏷️', 'Deals'], ['juma', '🕌', "Jumu'ah"], ['slides', '🎞️', 'Slideshow'], ['content', '✏️', 'Site text'], ['money', '💰', 'Money'], ['reports', '📈', 'Reports'], ['people', '👥', 'People'], ['settings', '⚙️', 'Settings'], ['siteimages', '🖼️', 'Site pictures'], ['activity', '🕘', 'Activity']],
+  admin: [['overview', '📊', 'Overview'], ['orders', '🧾', 'Orders'], ['neworder', '➕', 'New order'], ['products', '🥩', 'Products'], ['deals', '🏷️', 'Deals'], ['delivery', '🚚', 'Delivery'], ['juma', '🕌', "Jumu'ah"], ['slides', '🎞️', 'Slideshow'], ['content', '✏️', 'Site text'], ['money', '💰', 'Money'], ['reports', '📈', 'Reports'], ['people', '👥', 'People'], ['settings', '⚙️', 'Settings'], ['siteimages', '🖼️', 'Site pictures'], ['activity', '🕘', 'Activity']],
   staff: [['overview', '📊', 'Overview'], ['orders', '🧾', 'Orders'], ['neworder', '➕', 'New order']],
   driver: [['deliveries', '🚚', 'My deliveries']]
 };
