@@ -62,17 +62,36 @@
     sub = c.dataset.sub;
     chips.forEach((x) => { const on = x === c; x.classList.toggle('active', on); x.setAttribute('aria-pressed', on ? 'true' : 'false'); });
     clearTimeout(busy);
-    const run = () => { window.__catFilter = FILTERS.meat; if (window.__resetProdPage) window.__resetProdPage(); window.__renderProductsForLang(window.__currentProductLang || 'en'); requestAnimationFrame(() => grid.classList.remove('swapping')); };
+    const run = () => { panel.hidden = true; grid.hidden = false; if (tools) tools.hidden = false; ftools.hidden = true; pills.forEach((b) => { const on = b.dataset.cat === 'meat'; b.classList.toggle('active', on); b.setAttribute('aria-pressed', on ? 'true' : 'false'); }); window.__catFilter = FILTERS.meat; if (window.__resetProdPage) window.__resetProdPage(); window.__renderProductsForLang(window.__currentProductLang || 'en'); requestAnimationFrame(() => grid.classList.remove('swapping')); };
     if (reduce) return run();
     grid.classList.add('swapping'); busy = setTimeout(run, 200);
   }));
-  pills.forEach((b) => b.addEventListener('click', () => { if (!b.classList.contains('active')) apply(b.dataset.cat, b); }));
+  pills.forEach((b) => b.addEventListener('click', () => { if (!b.classList.contains('active')) apply(b.dataset.cat, b); if (window.__scrollToMenu) window.__scrollToMenu(); }));
+
+  /* Smooth scroll up to the category menu (All · Meat & Poultry · Fish · Grocery · Bakery · Beverage).
+     #categories is position:sticky, so scrollIntoView does nothing once it is stuck at the top; we scroll to a non-sticky anchor placed just before it. */
+  (function () {
+    const sec = document.getElementById('categories'); if (!sec || document.getElementById('categories-anchor')) return;
+    const anchor = document.createElement('span'); anchor.id = 'categories-anchor'; anchor.setAttribute('aria-hidden', 'true'); anchor.style.cssText = 'display:block;height:0;width:0;pointer-events:none'; sec.parentNode.insertBefore(anchor, sec);
+    let raf = 0;
+    const stop = () => { cancelAnimationFrame(raf); raf = 0; };
+    ['wheel', 'touchstart', 'keydown'].forEach((ev) => window.addEventListener(ev, stop, { passive: true }));
+    window.__scrollToMenu = function (extra) {
+      const hdr = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--hdr-h')) || 0;
+      const target = Math.max(0, Math.round(anchor.getBoundingClientRect().top + window.scrollY - hdr - (extra || 0))), from = window.scrollY, dist = target - from;
+      stop(); if (Math.abs(dist) < 4) return;
+      if (reduce) { window.scrollTo({ top: target, behavior: 'instant' }); return; }
+      const dur = Math.min(900, Math.max(450, Math.abs(dist) * 0.35)), t0 = performance.now(), ease = (p) => (p < .5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2);
+      const step = (now) => { const p = Math.min(1, (now - t0) / dur); window.scrollTo({ top: from + dist * ease(p), behavior: 'instant' }); if (p < 1) raf = requestAnimationFrame(step); else raf = 0; };
+      raf = requestAnimationFrame(step);
+    };
+  })();
   // carousel buttons: jump to a category (meat shows the meat section only), then scroll to the menu
   window.__goCat = function (key, label) {
     const pill = pills.find((b) => b.dataset.cat === key) || pills[0];
     if (pill.dataset.cat === 'meat' && sub !== 'all') { sub = 'all'; chips.forEach((x) => { const on = x.dataset.sub === 'all'; x.classList.toggle('active', on); x.setAttribute('aria-pressed', on ? 'true' : 'false'); }); if (pill.classList.contains('active')) { window.__catFilter = FILTERS.meat; window.__renderProductsForLang(window.__currentProductLang || 'en'); } }
     if (!pill.classList.contains('active')) apply(pill.dataset.cat, pill);
-    const sec = document.getElementById('categories'); if (sec) sec.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
+    if (window.__scrollToMenu) window.__scrollToMenu();
     if (pill.classList.contains('soon')) setTimeout(() => { panel.querySelector('.soon-cat').textContent = label || pill.querySelector('.cp-t').textContent; }, reduce ? 0 : 260);
   };
   // keep the panel's category name in step when the language changes

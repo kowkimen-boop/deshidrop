@@ -304,6 +304,7 @@
     if (cview === 'done') {
       body = '<div class="cd-done"><div class="tick"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></div>' +
         '<h3>' + esc(t('co_done')) + '</h3><p>' + esc(lastOrder && lastOrder.live ? t('co_done_live', { id: lastOrder.id, total: money(lastOrder.total), fee: lastOrder.fee ? money(Math.round(lastOrder.fee * 100)) : t('fee_free') }) : t('co_done_sub', { id: lastOrder ? lastOrder.id : '' })) + '</p>' +
+        waBtn() +
         '<button class="cd-btn" type="button" data-act="orders">' + esc(t('co_orders')) + '</button>' +
         '<button class="cd-btn ghost" type="button" data-act="shop">' + esc(t('keep_shopping')) + '</button></div>';
     } else if (cview === 'checkout' && ls.length) {
@@ -431,6 +432,13 @@
     lastOrder = order; cart = {}; persist(); cview = 'done'; renderCart();
   }
 
+  function waBtn() {
+    const num = String((window.__DD_SETTINGS && window.__DD_SETTINGS.shop_whatsapp) || '').replace(/\D/g, '');
+    if (!num || !lastOrder || !lastOrder.wa) return '';
+    const L = { en: 'Send my order to WhatsApp', bn: 'আমার অর্ডার WhatsApp-এ পাঠান', ar: 'أرسل طلبي عبر واتساب' }[document.documentElement.lang] || 'Send my order to WhatsApp';
+    const w = lastOrder.wa, txt = ['*Deshi Drop order ' + lastOrder.id + '*', w.name ? 'Name: ' + w.name : '', 'Phone: ' + w.phone, 'Address: ' + w.address, '', w.items.join('\n'), '', 'Delivery: $' + lastOrder.fee.toFixed(2), 'Total: $' + (lastOrder.total / 100).toFixed(2), 'Payment: ' + (w.pay === 'card' ? 'Card' : 'Cash on delivery'), w.notes ? 'Notes: ' + w.notes : ''].filter((x, i, a) => x !== '' || (a[i - 1] !== '' && i)).join('\n');
+    return '<a class="cd-btn wa" target="_blank" rel="noopener" href="https://wa.me/' + num + '?text=' + encodeURIComponent(txt) + '">💬 ' + esc(L) + '</a>';
+  }
   const codOn = () => !!(window.__DD_SETTINGS && window.__DD_SETTINGS.cod_enabled === true);
   const cardOn = () => !!(window.__DD_SETTINGS && window.__DD_SETTINGS.card_enabled === true);
   const cardPct = () => { const p = window.__DD_SETTINGS && Number(window.__DD_SETTINGS.card_hold_buffer_pct); return p >= 0 ? p : 15; };
@@ -450,7 +458,7 @@
     try {
       const s = session();
       const r = await BE().placeOrder({ items: ls.map((l) => (cnotes[l.p.name] ? { name: l.p.name, qty: l.qty, note: String(cnotes[l.p.name]).slice(0, 300) } : { name: l.p.name, qty: l.qty })), name: (s && s.name) || '', phone, address, notes, pay: pay });
-      lastOrder = { id: r.code, live: true, total: Math.round(Number(r.total) * 100), fee: Number(r.delivery_fee) };
+      lastOrder = { id: r.code, live: true, total: Math.round(Number(r.total) * 100), fee: Number(r.delivery_fee), wa: { items: ls.map((l) => l.p.name.replace(/\s*\(per lb\)/i, '') + ' x ' + l.qty + (/\(per lb\)/i.test(l.p.name) ? ' lb' : '')), address: address, phone: phone, notes: notes, name: (s && s.name) || '', pay: pay } };
       BE().saveProfile({ phone, address }).catch(() => {});
       beAt = 0; cart = {}; cnotes = {}; LS.set('dd_cart_notes', cnotes); persist();
       try { if (BE().emailReceipt) BE().emailReceipt(r.id).catch(() => {}); } catch (e) { /* receipt e-mail is a bonus */ }

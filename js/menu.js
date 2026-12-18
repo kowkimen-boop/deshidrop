@@ -21,7 +21,7 @@
     return Object.keys(m).map((k) => ({ key: k, label: k, n: m[k] }));
   }
   function subsOf(cat) {
-    if (cat === 'meat') return chips().filter((c) => c.dataset.sub && c.dataset.sub !== 'all').map((c) => ({ key: c.dataset.sub, label: (c.textContent || '').trim(), n: 0 }));
+    if (cat === 'meat') return chips().filter((c) => c.dataset.sub && c.dataset.sub !== 'all').map((c) => ({ key: c.dataset.sub, label: ((c.querySelector('span') || c).textContent || '').trim(), n: 0 }));
     if (cat === 'fish') return fishSubs();
     return [];
   }
@@ -61,12 +61,12 @@
     const lbl = () => { const b = pills().find((x) => x.dataset.cat === key), c = (b && (b.querySelector('.cp-t') || b).textContent.trim()) || key; if (sub && sub !== 'all') { if (key === 'fish' && window.__ddFish) return window.__ddFish.label(sub, L()); if (key === 'meat') { const ch = chips().find((x) => x.dataset.sub === sub), sp = ch && ch.querySelector('span'); if (sp) return sp.textContent.trim(); } return sub; } return c; };
     const apply = () => {
       if (window.__goCat) window.__goCat(key);
-      if (key === 'fish' && window.__setFishSub) { setTimeout(() => { window.__setFishSub(sub || 'all'); const g = document.getElementById('categories'); if (g) g.scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 260); return; }
+      if (key === 'fish' && window.__setFishSub) { setTimeout(() => { window.__setFishSub(sub || 'all'); if (window.__scrollToMenu) window.__scrollToMenu(); }, 260); return; }
       if (!sub || sub === 'all') { bar(); return; }
       setTimeout(() => {
         if (cat === 'meat') { const c = chips().find((x) => x.dataset.sub === sub); if (c) c.click(); }
         else if (cat === 'fish') { window.__catFilter = (p) => p.cat === 'Fish' && p.sub === sub; if (window.__resetProdPage) window.__resetProdPage(); window.__renderProductsForLang(window.__currentProductLang || 'en'); bar('Fish', sub); }
-        const g = document.getElementById('categories'); if (g) g.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        if (window.__scrollToMenu) window.__scrollToMenu();
       }, 120);
     };
     if (window.__ddScene && key !== 'grocery' && key !== 'bakery' && key !== 'beverage') setTimeout(() => window.__ddScene.play({ cat: key, sub: sub, label: lbl() }, apply), 220); else setTimeout(apply, 320);

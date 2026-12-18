@@ -54,6 +54,102 @@ function pageHTML(o, set) {
 <div id="out"><div data-copy="customer">${c('customer')}</div><div data-copy="office">${c('office')}</div><div data-copy="vendor">${c('vendor', false)}</div></div>
 </body></html>`;
 }
+
+/* ---------- WhatsApp messages (free: opens WhatsApp with the receipt typed in; tap Send) ---------- */
+const digits = (v) => String(v || '').replace(/\D/g, '');
+const waNum = (v) => { let d = digits(v); if (d.length === 10) d = '1' + d; return d; };
+function waText(o, set, forOffice) {
+  const items = o.order_items || [];
+  const L = ['*DESHI DROP — ' + (forOffice ? 'NEW ORDER ' : 'Order ') + o.code + '*', when(o.created_at), '', '*Customer:* ' + (o.customer_name || ''), '*Phone:* ' + (o.phone || '—'), '*Deliver to:* ' + (o.address || '—'), ''];
+  items.forEach((i) => L.push('• ' + i.name.replace(/\s*\(per lb\)/i, '') + ' — ' + num(i.qty) + (isLb(i) ? ' lb' : '') + ' × ' + money(i.unit_price) + ' = ' + money(i.qty * i.unit_price) + (i.item_code ? ' [' + i.item_code + ']' : '')));
+  L.push('', 'Items: ' + money(o.subtotal), 'Delivery: ' + (Number(o.delivery_fee) ? money(o.delivery_fee) : 'Free'));
+  if (Number(o.card_fee) > 0) L.push('Card fee: ' + money(o.card_fee));
+  L.push('*TOTAL: ' + money(o.total) + '*', 'Payment: ' + payText(o));
+  if (o.notes) L.push('', 'Delivery notes: ' + o.notes);
+  if (o.custom_note) L.push('', '✂ Cutting instructions: ' + o.custom_note);
+  L.push('', forOffice ? weekRange(o, set) : (set.receipt_note || 'Thank you for shopping with Deshi Drop!'));
+  return L.join('\n');
+}
+async function getSettings() { const set = {}; try { must(await S.sb.from('settings').select('*')).forEach((r) => { set[r.key] = r.value; }); } catch (e) { /* defaults */ } return set; }
+const findOrder = (id) => S.orders.find((x) => x.id === id) || (S.mine || []).find((x) => x.id === id) || D.__lastOrder;
+ACT['o-wa-office'] = async (a) => {
+  const o = findOrder(a.dataset.id), set = await getSettings(), n = waNum(set.shop_whatsapp || set.shop_phone);
+  if (!n) return void toast('Add your WhatsApp number first: Settings → Shop WhatsApp number');
+  window.open('https://wa.me/' + n + '?text=' + encodeURIComponent(waText(o, set, true)), '_blank', 'noopener');
+};
+ACT['o-wa-cust'] = async (a) => {
+  const o = findOrder(a.dataset.id), set = await getSettings(), n = waNum(o.phone);
+  if (!n) return void toast('This order has no phone number');
+  window.open('https://wa.me/' + n + '?text=' + encodeURIComponent(waText(o, set, false)), '_blank', 'noopener');
+};
+
+/* ---------- PDF receipt + "Text receipt" (opens the phone's Messages app with a link; free with your own unlimited texting) ---------- */
+const latin = (t) => String(t == null ? '' : t).replace(/[‘’]/g, "'").replace(/[“”]/g, '"').replace(/[–—]/g, '-').replace(/[^\x20-\x7e\xa0-\xff]/g, '?');
+function loadPdfLib() {
+  if (window.jspdf) return Promise.resolve(window.jspdf);
+  return new Promise((res, rej) => { const sc = document.createElement('script'); sc.src = '../js/vendor/jspdf.umd.min.js?v=1'; sc.onload = () => (window.jspdf ? res(window.jspdf) : rej(new Error('PDF tool did not load'))); sc.onerror = () => rej(new Error('Could not load the PDF tool')); document.head.appendChild(sc); });
+}
+async function makePdf(o, set) {
+  const { jsPDF } = await loadPdfLib(), doc = new jsPDF({ unit: 'pt', format: 'letter' }), W = 612, M = 48; let y = 56;
+  const G = [28, 107, 60], K = [30, 40, 35], Mu = [110, 120, 115];
+  const T = (txt, x, yy, o2 = {}) => { doc.setFont('helvetica', o2.b ? 'bold' : 'normal'); doc.setFontSize(o2.s || 10.5); doc.setTextColor(...(o2.c || K)); doc.text(latin(txt), x, yy, { align: o2.a || 'left', maxWidth: o2.w }); };
+  doc.setFillColor(...G); doc.rect(0, 0, W, 92, 'F');
+  T('DESHI DROP', M, 50, { b: 1, s: 24, c: [255, 255, 255] }); T('Halal groceries, delivered fresh' + (set.shop_phone ? '  |  ' + set.shop_phone : ''), M, 70, { s: 10.5, c: [214, 243, 226] });
+  T('RECEIPT', W - M, 50, { b: 1, s: 20, c: [255, 255, 255], a: 'right' }); T('Order ' + o.code, W - M, 70, { s: 11, c: [214, 243, 226], a: 'right' });
+  y = 124; T('Date', M, y, { c: Mu, s: 9 }); T('Customer', 220, y, { c: Mu, s: 9 }); T('Deliver to', 380, y, { c: Mu, s: 9 });
+  T(when(o.created_at), M, y + 15, { w: 150 }); T(o.customer_name || '', 220, y + 15, { b: 1, w: 150 }); T(o.phone || '', 220, y + 29, { c: Mu, w: 150 }); doc.setFontSize(10.5); const addr = doc.splitTextToSize(latin(o.address || '-'), W - M - 380); T(addr.join('\n'), 380, y + 15);
+  y = 190; doc.setFillColor(233, 246, 238); doc.rect(M, y, W - 2 * M, 24, 'F');
+  T('ITEM', M + 8, y + 16, { b: 1, s: 9, c: G }); T('QTY', 340, y + 16, { b: 1, s: 9, c: G, a: 'right' }); T('PRICE', 430, y + 16, { b: 1, s: 9, c: G, a: 'right' }); T('AMOUNT', W - M - 8, y + 16, { b: 1, s: 9, c: G, a: 'right' }); y += 24;
+  (o.order_items || []).forEach((i) => {
+    if (y > 690) { doc.addPage(); y = 56; }
+    const nm = i.name.replace(/\s*\(per lb\)/i, '') + (i.item_code ? '  [' + i.item_code + ']' : '');
+    T(nm, M + 8, y + 18, { w: 270 }); T(num(i.qty) + (isLb(i) ? ' lb' : ''), 340, y + 18, { a: 'right' }); T(money(i.unit_price), 430, y + 18, { a: 'right' }); T(money(i.qty * i.unit_price), W - M - 8, y + 18, { a: 'right', b: 1 });
+    doc.setDrawColor(222, 230, 225); doc.line(M, y + 28, W - M, y + 28); y += 30;
+  });
+  y += 12; const row = (a, b, big) => { T(a, 400, y, { s: big ? 13 : 10.5, b: big, c: big ? G : K }); T(b, W - M - 8, y, { s: big ? 13 : 10.5, b: big, a: 'right', c: big ? G : K }); y += big ? 22 : 17; };
+  row('Items', money(o.subtotal)); row('Delivery', Number(o.delivery_fee) ? money(o.delivery_fee) : 'Free'); if (Number(o.card_fee) > 0) row('Card fee', money(o.card_fee)); row('TOTAL', money(o.total), true);
+  y += 6; T('Payment: ' + payText(o), M, y, { b: 1 }); y += 18;
+  if (o.notes) { T('Delivery notes: ' + o.notes, M, y, { w: W - 2 * M, c: Mu }); y += 18; }
+  if (o.custom_note) { T('Cutting instructions: ' + o.custom_note, M, y, { w: W - 2 * M, c: Mu }); y += 18; }
+  T(set.receipt_note || 'Thank you for shopping with Deshi Drop!', W / 2, 740, { a: 'center', b: 1, c: G, s: 12 }); T('www.deshillc.com', W / 2, 758, { a: 'center', c: Mu, s: 9.5 });
+  return doc.output('blob');
+}
+const hex = () => Array.from(crypto.getRandomValues(new Uint8Array(10)), (b) => b.toString(16).padStart(2, '0')).join('');
+ACT['o-sms'] = async (a) => {
+  const o = findOrder(a.dataset.id); if (!o) return toast('Order not found');
+  const d = digits(o.phone), to = d.length === 10 ? '+1' + d : d.length === 11 && d[0] === '1' ? '+' + d : d ? '+' + d : '';
+  if (!to) return toast('This order has no phone number');
+  const old = a.textContent; a.disabled = true; a.textContent = 'Making PDF…';
+  try {
+    const set = await getSettings(), blob = await makePdf(o, set), path = o.code.replace(/[^A-Za-z0-9-]/g, '') + '-' + hex() + '.pdf';
+    must(await S.sb.storage.from('receipts').upload(path, blob, { contentType: 'application/pdf', cacheControl: '31536000' }));
+    const url = S.sb.storage.from('receipts').getPublicUrl(path).data.publicUrl;
+    const body = 'Deshi Drop receipt ' + o.code + ' (total ' + money(o.total) + '). View or download your PDF: ' + url + ' - Thank you!';
+    const mobile = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
+    if (mobile) { location.href = 'sms:' + to + '?&body=' + encodeURIComponent(body); toast('Messages opened — tap Send'); }
+    else { try { await navigator.clipboard.writeText(body); toast('Receipt link copied. Open this page on your phone, or paste it into a text to ' + to); } catch (e) { window.prompt && 0; toast(url); } }
+  } catch (e) { toast(/bucket|not found|policy|row-level/i.test(String(e.message)) ? 'Run phase15.sql in Supabase first (see UPLOAD-GUIDE)' : 'Could not make the receipt: ' + (e.message || e)); }
+  a.disabled = false; a.textContent = old;
+};
+/* ---------- print many: route sheet + all receipts ---------- */
+const SHEET_CSS = CSS + `.sheet{background:#fff;max-width:1000px;margin:14px auto;padding:18px;border-radius:6px}.sheet h1{text-align:left;font-size:20px}.sheet table{font-size:12.5px}.sheet th{border-bottom:2px solid #000;text-align:left;padding:5px 4px}.sheet td{border-bottom:1px solid #bbb;padding:6px 4px;vertical-align:top}.sheet tr{break-inside:avoid}@media print{.sheet{margin:0;max-width:none;padding:0}}`;
+function openDoc(title, body) {
+  const w = window.open('', '_blank'); if (!w) { toast('Please allow pop-ups for this page, then try again'); return null; }
+  w.document.open(); w.document.write(`<!doctype html><html><head><meta charset="utf-8"><title>${esc(title)}</title><meta name="viewport" content="width=device-width,initial-scale=1"><style>@page{size:letter;margin:12mm}</style><style>${SHEET_CSS}</style></head><body><div class="bar"><b>🖨 ${esc(title)}</b><button id="go">Print</button></div>${body}</body></html>`); w.document.close();
+  w.document.getElementById('go').onclick = () => w.print(); return w;
+}
+D.printRouteSheet = (orders) => {
+  const rows = orders.slice().sort((a, b) => String(a.address || '').localeCompare(String(b.address || ''))).map((o, n) => {
+    const its = (o.order_items || []).map((i) => esc(i.name.replace(/\s*\(per lb\)/i, '')) + ' ' + num(i.qty) + (isLb(i) ? 'lb' : '')).join(', ');
+    return `<tr><td>${n + 1}</td><td><b>${esc(o.code)}</b></td><td><b>${esc(o.customer_name || '')}</b><br>${esc(o.phone || '')}</td><td>${esc(o.address || '')}${o.notes ? '<br><i>' + esc(o.notes) + '</i>' : ''}</td><td>${its}${o.custom_note ? '<br><b>✂ ' + esc(o.custom_note) + '</b>' : ''}</td><td class="r">${money(o.total)}</td><td>${o.pay_method === 'cod' && o.pay_status !== 'paid' ? '<b>COLLECT</b>' : 'Paid'}</td><td>☐</td></tr>`;
+  }).join('');
+  const cash = orders.filter((o) => o.pay_method === 'cod' && o.pay_status !== 'paid').reduce((s, o) => s + Number(o.total), 0);
+  openDoc('Delivery route sheet', `<div class="sheet"><h1>DESHI DROP — Delivery route sheet</h1><div class="small">${esc(new Date().toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric', year: 'numeric' }))} · ${orders.length} orders · Cash to collect: <b>${money(cash)}</b></div><table style="margin-top:10px"><thead><tr><th>#</th><th>Order</th><th>Customer</th><th>Address</th><th>Items</th><th class="r">Total</th><th>Pay</th><th>Done</th></tr></thead><tbody>${rows}</tbody></table></div>`);
+};
+D.printManyReceipts = async (orders) => {
+  const set = await getSettings();
+  openDoc('Receipts (' + orders.length + ')', orders.map((o) => copyHTML('customer', o, set, {}) + copyHTML('office', o, set, {})).join(''));
+};
 D.receiptCopyHTML = copyHTML;
 async function openReceipts(o) {
   const w = window.open('', '_blank'); if (!w) { toast('Please allow pop-ups for this page, then press Print again'); return; }

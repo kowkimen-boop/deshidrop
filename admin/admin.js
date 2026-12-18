@@ -69,21 +69,27 @@ const NAV = {
   driver: [['deliveries', '🚚', 'My deliveries']]
 };
 function shell() {
-  setTimeout(() => applyTheme(getTheme()), 0);
-  $('#app').innerHTML = `<div class="shell"><aside class="side" id="side"><div class="brand"><img src="../img/logo.jpg" alt="">Deshi Drop</div>
+  setTimeout(() => applyTheme(getTheme()), 0); try { document.body.classList.toggle('collapsed', !!localStorage.getItem('dd_side')); } catch (e) { /* ok */ }
+  $('#app').innerHTML = `<div class="shell"><aside class="side" id="side"><div class="brand"><img src="../img/logo.jpg" alt=""><span class="bn">Deshi Drop</span><button class="coll" data-act="collapse" title="Collapse menu" aria-label="Collapse menu">«</button></div><button class="srch" data-act="palette"><span>🔍</span><span class="bn">Quick find</span><kbd>Ctrl K</kbd></button>
     <nav class="nav">${NAV[S.role].map(([k, i, l]) => `<button data-nav="${k}"><span class="ic">${i}</span>${l}${k === 'orders' ? '<span class="bd" id="nb" hidden></span>' : ''}</button>`).join('')}</nav>
     <div class="nav"><button data-open="site"><span class="ic">🌐</span>View website</button><button data-act="theme"><span class="ic" id="th-ic">🌙</span><span id="th-tx">Dark mode</span></button><button data-act="chpw"><span class="ic">🔑</span>Change password</button><button data-act="logout"><span class="ic">🚪</span>Sign out</button></div>
     <div class="me"><b>${esc(S.me.name)}</b>${esc(S.role)}</div></aside>
-    <main class="main"><div class="top"><button class="btn ghost menu-btn" data-act="menu">☰</button><h2 id="vt"></h2><div id="va" class="row"></div></div><div id="view"></div></main></div>`;
+    <main class="main"><div class="top"><button class="btn ghost menu-btn" data-act="menu">☰</button><div class="tt"><h2 id="vt"></h2><div class="sub" id="vs"></div></div><div id="va" class="row"></div><button class="btn ghost sm bell" data-act="sound" title="Order sound on/off">🔔</button></div><div id="view"></div></main></div>`;
 }
 document.addEventListener('click', (e) => {
   const sd = $('#side'); if (sd && sd.classList.contains('open') && !e.target.closest('#side') && !e.target.closest('[data-act="menu"]')) sd.classList.remove('open');   // tap anywhere outside the menu closes it
   const n = e.target.closest('[data-nav]'); if (n) { $('#side')?.classList.remove('open'); return go(n.dataset.nav); }
-  const a = e.target.closest('[data-act]'); if (!a) { if (e.target.closest('[data-open=site]')) location.href = '../'; return; }
+  const a = e.target.closest('[data-act]'); const stp = e.target.closest('[data-stop]'); if (a && stp && a.contains(stp) && a !== stp) return;   // clicks on checkboxes/buttons inside a clickable row don't open the row
+  if (!a) { if (e.target.closest('[data-open=site]')) location.href = '../'; return; }
   const f = ACT[a.dataset.act]; if (f) { Promise.resolve(f(a, e)).catch(fail); }
 });
 document.addEventListener('change', (e) => { const c = e.target.closest && e.target.closest('[data-chg]'); if (!c) return; const f = ACT[c.dataset.chg]; if (f) Promise.resolve(f(c, e)).catch(fail); });
-document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeOv(); });
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape') closeOv();
+  const typing = /^(INPUT|TEXTAREA|SELECT)$/.test((e.target.tagName || ''));
+  if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k' && S.me) { e.preventDefault(); openPalette(); }
+  else if (e.key === '/' && !typing && S.me) { e.preventDefault(); if (S.view !== 'orders') go('orders'); setTimeout(() => { const q = document.getElementById('oq'); if (q) q.focus(); }, 400); }
+});
 const THEME_KEY = 'dd_admin_theme';
 const getTheme = () => { try { return localStorage.getItem(THEME_KEY) === 'dark' ? 'dark' : 'light'; } catch (e) { return 'light'; } };
 function applyTheme(t) { document.documentElement.setAttribute('data-theme', t); const i = document.getElementById('th-ic'), x = document.getElementById('th-tx'); if (i) i.textContent = t === 'dark' ? '☀️' : '🌙'; if (x) x.textContent = t === 'dark' ? 'Light mode' : 'Dark mode'; }
@@ -91,6 +97,10 @@ applyTheme(getTheme());
 const ACT = {
   theme: () => { const t = getTheme() === 'dark' ? 'light' : 'dark'; try { localStorage.setItem(THEME_KEY, t); } catch (e) { /* ignore */ } applyTheme(t); },
   menu: () => $('#side').classList.toggle('open'),
+  collapse: () => { const c = document.body.classList.toggle('collapsed'); try { localStorage.setItem('dd_side', c ? '1' : ''); } catch (e) { /* ok */ } },
+  sound: () => { let off = false; try { off = localStorage.getItem('dd_sound') === 'off'; localStorage.setItem('dd_sound', off ? 'on' : 'off'); } catch (e) { /* ok */ } toast(off ? '🔔 Order sound on' : '🔕 Order sound off'); if (off) ding(); },
+  palette: () => openPalette(),
+  'pal-go': (a) => { closeOv(); go(a.dataset.v); },
   logout: async () => { await S.sb.auth.signOut(); },
   close: () => closeOv(),
   chpw: () => { overlay(`<div class="modal"><button class="x" data-act="close" aria-label="Close">×</button><h2>Change password</h2>
@@ -113,25 +123,37 @@ const ACT = {
     } finally { a.disabled = false; }
   }
 };
+function openPalette() {
+  const items = NAV[S.role].map(([k, i, l]) => ({ k, i, l }));
+  const ov = overlay(`<div class="pal"><input id="pq" placeholder="Jump to… (type a page name, or an order code / customer)" autocomplete="off"><div id="pl"></div></div>`, 'pw');
+  const draw = () => { const q = $('#pq').value.trim().toLowerCase();
+    const pages = items.filter((x) => !q || x.l.toLowerCase().includes(q));
+    const ord = q.length > 1 ? (S.orders || []).filter((o) => [o.code, o.customer_name, o.phone].some((x) => (x || '').toLowerCase().includes(q))).slice(0, 6) : [];
+    $('#pl').innerHTML = pages.map((x) => `<button data-act="pal-go" data-v="${x.k}"><span>${x.i}</span>${x.l}</button>`).join('') + ord.map((o) => `<button data-act="odetail" data-id="${o.id}"><span>🧾</span>${esc(o.code)} · ${esc(o.customer_name)} <em>${money(o.total)}</em></button>`).join('') || '<div class="empty">No match</div>'; };
+  $('#pq').oninput = draw; draw(); $('#pq').focus();
+  $('#pq').onkeydown = (e) => { if (e.key === 'Enter') { const b = $('#pl button'); if (b) b.click(); } };
+}
 function closeOv() { $$('.ov').forEach((o) => o.remove()); }
 function overlay(html, cls) { closeOv(); const o = document.createElement('div'); o.className = 'ov ' + (cls || ''); o.innerHTML = html; o.addEventListener('mousedown', (e) => { if (e.target === o) closeOv(); }); document.body.appendChild(o); return o; }
 function go(v) {
   S.view = v; $$('[data-nav]').forEach((b) => b.classList.toggle('on', b.dataset.nav === v));
-  const T = { overview: 'Overview', orders: 'Orders', neworder: 'New order (phone / walk-in)', products: 'Products', deals: 'Deals', slides: 'Slideshow — the slides on your homepage', content: 'Site text', money: 'Money — expenses & investment', reports: 'Reports — daily, weekly, monthly', people: 'People', settings: 'Settings', siteimages: 'Site pictures — logo, slider, gallery', activity: 'Activity log', deliveries: 'My deliveries' };
-  $('#vt').textContent = T[v] || v; $('#va').innerHTML = ''; $('#view').innerHTML = '<div class="empty">Loading…</div>';
+  const T = { overview: 'Overview', orders: 'Orders', neworder: 'New order', products: 'Products', deals: 'Deals', delivery: 'Delivery fees', juma: "Jumu'ah times", slides: 'Slideshow', content: 'Site text', money: 'Money', reports: 'Reports', people: 'People', settings: 'Settings', siteimages: 'Site pictures', activity: 'Activity log', deliveries: 'My deliveries' };
+  const SUB = { neworder: 'Phone call or walk-in order', slides: 'The slides on your homepage', money: 'Expenses & investment', reports: 'Daily, weekly and monthly', siteimages: 'Logo, slider and gallery', delivery: 'Charge by distance from your shop' };
+  $('#vt').textContent = T[v] || (v.charAt(0).toUpperCase() + v.slice(1)); { const sb = $('#vs'); if (sb) sb.textContent = SUB[v] || ''; } $('#va').innerHTML = ''; $('#view').innerHTML = '<div class="skl"><i></i><i></i><i></i></div>';
   (VIEWS[v] || (() => {}))().catch((e) => { $('#view').innerHTML = `<div class="empty">Something went wrong: ${esc(e.message)}</div>`; });
 }
 const VIEWS = {};
 window.__DDA = { S, $, $$, esc, money, money0, STATUS, FLOW, dayKey, fmtDT, fmtD, photo, toast, must, fail, ACT, VIEWS, overlay, closeOv, go, isAdmin, isStaff, safeUrl };
 
 /* ------------------------------------------------------------------ order polling (new order alert) */
+function ding() { try { if (localStorage.getItem('dd_sound') === 'off') return; const c = new (window.AudioContext || window.webkitAudioContext)(), g = c.createGain(); g.connect(c.destination); [880, 1320].forEach((f, i) => { const o = c.createOscillator(); o.type = 'sine'; o.frequency.value = f; o.connect(g); g.gain.setValueAtTime(0.0001, c.currentTime + i * 0.18); g.gain.exponentialRampToValueAtTime(0.18, c.currentTime + i * 0.18 + 0.02); g.gain.exponentialRampToValueAtTime(0.0001, c.currentTime + i * 0.18 + 0.3); o.start(c.currentTime + i * 0.18); o.stop(c.currentTime + i * 0.18 + 0.32); }); } catch (e) { /* sound is a bonus */ } }
 async function pollOrders() {
   if (!S.me || S.role === 'driver') return;
   try {
     const rows = must(await S.sb.from('orders').select('id,code,status,customer_name,total,created_at').order('created_at', { ascending: false }).limit(30));
     if (!S.seen.size) { rows.forEach((r) => S.seen.add(r.id)); }
     const fresh = rows.filter((r) => !S.seen.has(r.id));
-    fresh.forEach((r) => { S.seen.add(r.id); toast(`🔔 New order ${r.code} — ${r.customer_name} ${money(r.total)}`); });
+    fresh.forEach((r) => { S.seen.add(r.id); ding(); toast(`🔔 New order ${r.code} — ${r.customer_name} ${money(r.total)}`); });
     S.newCount = rows.filter((r) => r.status === 'new').length;
     const b = $('#nb'); if (b) { b.hidden = !S.newCount; b.textContent = S.newCount; }
     document.title = (S.newCount ? `(${S.newCount}) ` : '') + 'Deshi Drop — Dashboard';

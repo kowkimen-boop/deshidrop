@@ -75,25 +75,52 @@ VIEWS.overview = async () => {
 ACT.range = (a) => { S.range = Number(a.dataset.d); D.go('overview'); };
 
 /* ---------- Orders ---------- */
-let OF = { st: 'all', q: '' }, drivers = [];
+let OF = { st: 'all', q: '', today: false }, drivers = [];
 VIEWS.orders = async () => {
   const [o, dr] = await Promise.all([S.sb.from('orders').select('*, order_items(id,name,qty,unit_price,list_price,photo_key,image_url,item_code)').order('created_at', { ascending: false }).limit(500), S.sb.from('profiles').select('id,full_name').eq('role', 'driver')]);
   S.orders = must(o); drivers = must(dr); S.orders.forEach((r) => S.seen.add(r.id));
   $('#va').innerHTML = isAdmin() ? '<button class="btn ghost sm" data-act="csv-orders">⬇ Export CSV</button>' : '';
   drawOrders();
 };
+const NEXT = { new: 'confirmed', confirmed: 'packing', packing: 'out_for_delivery', out_for_delivery: 'delivered' };
+const NEXTL = { new: 'Confirm', confirmed: 'Start packing', packing: 'Out for delivery', out_for_delivery: 'Delivered' };
+const sameDay = (t) => dayKey(t) === dayKey(new Date());
+let OSEL = new Set(), OVIEW = (() => { try { return localStorage.getItem('dd_ord_view') || 'table'; } catch (e) { return 'table'; } })();
+function orderList() {
+  const q = OF.q.toLowerCase();
+  return S.orders.filter((o) => (OF.st === 'all' || o.status === OF.st) && (!OF.today || sameDay(o.created_at)) && (!q || [o.code, o.customer_name, o.phone, o.address].some((x) => (x || '').toLowerCase().includes(q))));
+}
+const quick = (o) => `${NEXT[o.status] ? `<button class="btn sm" data-act="oadv" data-id="${o.id}" title="Move to the next step">▶ ${NEXTL[o.status]}</button>` : ''}<button class="btn ghost sm" data-act="o-print" data-id="${o.id}" title="Print receipts">🖨</button><button class="btn ghost sm wa" data-act="o-wa-cust" data-id="${o.id}" title="WhatsApp the customer">💬</button>`;
 function drawOrders() {
-  const q = OF.q.toLowerCase(), list = S.orders.filter((o) => (OF.st === 'all' || o.status === OF.st) && (!q || [o.code, o.customer_name, o.phone, o.address].some((x) => (x || '').toLowerCase().includes(q))));
+  const list = orderList(), live = (o) => o.status !== 'cancelled';
   const cnt = (k) => k === 'all' ? S.orders.length : S.orders.filter((o) => o.status === k).length;
-  $('#view').innerHTML = `<div class="row wrap" style="margin-bottom:12px"><div class="seg">${['all', ...Object.keys(STATUS)].map((k) => `<button data-act="ofilter" data-k="${k}" class="${OF.st === k ? 'on' : ''}">${k === 'all' ? 'All' : STATUS[k]} ${cnt(k)}</button>`).join('')}</div>
-    <input id="oq" placeholder="Search code, name, phone, address…" value="${esc(OF.q)}" style="max-width:300px"></div>
-    <div class="card scroll"><table class="tbl"><thead><tr><th>Order</th><th>Items</th><th>Customer</th><th>Total</th><th>Pay</th><th>Status</th><th>Placed</th></tr></thead><tbody>
-    ${list.map((o) => `<tr class="click" data-act="odetail" data-id="${o.id}"><td><b>${esc(o.code)}</b>${o.custom_note ? ' <span title="Customer left cutting instructions">✂</span>' : ''}<div class="mute small">Week ${o.week_no || ''}</div></td>
-      <td><div class="thumbs">${(o.order_items || []).slice(0, 4).map((i) => `<img class="thumb" src="${esc(photo(i))}" alt="" loading="lazy">`).join('')}</div></td>
+  const td = S.orders.filter((o) => sameDay(o.created_at) && live(o)), tdSum = td.reduce((s, o) => s + Number(o.total), 0), open = S.orders.filter((o) => FLOW.includes(o.status) && o.status !== 'delivered').length;
+  const sel = list.filter((o) => OSEL.has(o.id)), target = sel.length ? sel : list.filter((o) => ['confirmed', 'packing', 'out_for_delivery', 'new'].includes(o.status));
+  let body;
+  if (OVIEW === 'board') {
+    body = `<div class="board">${FLOW.map((k) => { const col = list.filter((o) => o.status === k); return `<div class="bcol c-${k}"><div class="bh"><span>${STATUS[k]}</span><b>${col.length}</b></div>${col.map((o) => `<div class="bcard" data-act="odetail" data-id="${o.id}"><div class="row sp"><b>${esc(o.code)}</b><b>${money(o.total)}</b></div><div class="small">${esc(o.customer_name)}${o.custom_note ? ' ✂' : ''}</div><div class="mute small">${esc((o.address || '').slice(0, 44))}</div><div class="mute small">${(o.order_items || []).length} items · ${fmtDT(o.created_at)}</div><div class="row wrap bq" data-stop>${quick(o)}</div></div>`).join('') || '<div class="mute small bempty">Nothing here</div>'}</div>`; }).join('')}</div>`;
+  } else {
+    body = `<div class="card scroll"><table class="tbl"><thead><tr><th><input type="checkbox" data-chg="osel-all" ${list.length && sel.length === list.length ? 'checked' : ''} aria-label="Select all"></th><th>Order</th><th>Items</th><th>Customer</th><th>Total</th><th>Pay</th><th>Status</th><th>Placed</th><th></th></tr></thead><tbody>
+    ${list.map((o) => `<tr class="click" data-act="odetail" data-id="${o.id}"><td data-stop><input type="checkbox" data-chg="osel" data-id="${o.id}" ${OSEL.has(o.id) ? 'checked' : ''} aria-label="Select"></td><td><b>${esc(o.code)}</b>${o.custom_note ? ' <span title="Customer left cutting instructions">✂</span>' : ''}<div class="mute small">Week ${o.week_no || ''}</div></td>
+      <td><div class="thumbs">${(o.order_items || []).slice(0, 3).map((i) => `<img class="thumb" src="${esc(photo(i))}" alt="" loading="lazy">`).join('')}</div></td>
       <td>${esc(o.customer_name)}<div class="mute small">${esc(o.phone || '')}</div></td><td><b>${money(o.total)}</b></td>
-      <td><span class="pill">${o.pay_method === 'cod' ? 'COD' : 'Card'} · ${esc(o.pay_status)}</span></td><td><span class="pill s-${o.status}">${STATUS[o.status]}</span></td><td class="mute small">${fmtDT(o.created_at)}</td></tr>`).join('') || '<tr><td colspan="7" class="empty">No orders match</td></tr>'}</tbody></table></div>`;
+      <td><span class="pill">${o.pay_method === 'cod' ? 'COD' : 'Card'} · ${esc(o.pay_status)}</span></td><td><span class="pill s-${o.status}">${STATUS[o.status]}</span></td><td class="mute small">${fmtDT(o.created_at)}</td><td data-stop><div class="row bq">${quick(o)}</div></td></tr>`).join('') || '<tr><td colspan="9" class="empty">No orders match</td></tr>'}</tbody></table></div>`;
+  }
+  $('#view').innerHTML = `<div class="strip"><div class="st"><span>Today</span><b>${td.length}</b><small>orders · ${money(tdSum)}</small></div><div class="st"><span>Need action</span><b>${S.orders.filter((o) => o.status === 'new').length}</b><small>new, waiting</small></div><div class="st"><span>In progress</span><b>${open}</b><small>not delivered yet</small></div>
+    <div class="st act"><button class="btn sm" data-act="o-bulk-receipts">🖨 Receipts <b>${target.length}</b></button><button class="btn ghost sm" data-act="o-bulk-route">🗺 Route sheet <b>${target.length}</b></button></div></div>
+    <div class="row wrap" style="margin-bottom:12px"><div class="seg">${['all', ...Object.keys(STATUS)].map((k) => `<button data-act="ofilter" data-k="${k}" class="${OF.st === k ? 'on' : ''}">${k === 'all' ? 'All' : STATUS[k]} ${cnt(k)}</button>`).join('')}</div>
+    <button class="chip ${OF.today ? 'on' : ''}" data-act="otoday">📅 Today only</button><span class="grow"></span>
+    <input id="oq" placeholder="Search code, name, phone, address…  ( / )" value="${esc(OF.q)}" style="max-width:280px"><div class="seg"><button data-act="oview" data-v="table" class="${OVIEW === 'table' ? 'on' : ''}">☰ List</button><button data-act="oview" data-v="board" class="${OVIEW === 'board' ? 'on' : ''}">▦ Board</button></div></div>${body}`;
   const qi = $('#oq'); qi.oninput = () => { OF.q = qi.value; const p = qi.selectionStart; drawOrders(); const n = $('#oq'); n.focus(); n.setSelectionRange(p, p); };
 }
+ACT.otoday = () => { OF.today = !OF.today; drawOrders(); };
+ACT.oview = (a) => { OVIEW = a.dataset.v; try { localStorage.setItem('dd_ord_view', OVIEW); } catch (e) { /* ok */ } drawOrders(); };
+ACT.oadv = async (a, e) => { e && e.stopPropagation(); const o = S.orders.find((x) => x.id === a.dataset.id); if (!o || !NEXT[o.status]) return; a.dataset.s = NEXT[o.status]; await ACT.ostatus(a); };
+ACT['osel'] = (a) => { a.checked ? OSEL.add(a.dataset.id) : OSEL.delete(a.dataset.id); drawOrders(); };
+ACT['osel-all'] = (a) => { const l = orderList(); l.forEach((o) => a.checked ? OSEL.add(o.id) : OSEL.delete(o.id)); drawOrders(); };
+const bulkTarget = () => { const l = orderList(), s = l.filter((o) => OSEL.has(o.id)); return s.length ? s : l.filter((o) => ['new', 'confirmed', 'packing', 'out_for_delivery'].includes(o.status)); };
+ACT['o-bulk-receipts'] = () => { const t = bulkTarget(); if (!t.length) return toast('No orders to print'); return D.printManyReceipts(t); };
+ACT['o-bulk-route'] = () => { const t = bulkTarget(); if (!t.length) return toast('No orders to print'); return D.printRouteSheet(t); };
 ACT.ofilter = (a) => { OF.st = a.dataset.k; drawOrders(); };
 ACT.odetail = (a) => orderDrawer(a.dataset.id);
 function orderDrawer(id) {
@@ -105,7 +132,7 @@ function orderDrawer(id) {
     <dl class="kv"><dt>Customer</dt><dd><b>${esc(o.customer_name)}</b></dd><dt>Phone</dt><dd>${o.phone ? `<a href="tel:${esc(o.phone.replace(/[^\d+]/g, ''))}">${esc(o.phone)}</a>` : '—'}</dd>
     <dt>Address</dt><dd>${esc(o.address || '—')} ${o.address ? `<a href="${mapUrl(o.address)}" target="_blank" rel="noopener noreferrer">map ↗</a>` : ''}</dd>${o.notes ? `<dt>Notes</dt><dd>${esc(o.notes)}</dd>` : ''}<dt>Week</dt><dd>Week ${o.week_no || '—'}</dd></dl>
     ${o.custom_note ? `<div class="card" style="box-shadow:none;border:2px solid var(--brand);margin:10px 0"><b>✂ Customer’s cutting instructions</b><div style="margin-top:6px;white-space:pre-wrap">${esc(o.custom_note)}</div></div>` : ''}
-    <div class="row wrap" style="margin:10px 0"><button class="btn sm" data-act="o-print" data-id="${o.id}">🖨 Print receipts</button><button class="btn ghost sm" data-act="o-email" data-id="${o.id}">✉ E-mail receipt${o.receipt_emailed_at ? ' again' : ''}</button></div>
+    <div class="row wrap" style="margin:10px 0"><button class="btn sm" data-act="o-print" data-id="${o.id}">🖨 Print receipts</button><button class="btn sm" data-act="o-sms" data-id="${o.id}">📱 Text receipt (PDF)</button><button class="btn sm wa" data-act="o-wa-office" data-id="${o.id}">💬 WhatsApp to office</button><button class="btn sm wa" data-act="o-wa-cust" data-id="${o.id}">💬 WhatsApp to customer</button><button class="btn ghost sm" data-act="o-email" data-id="${o.id}">✉ E-mail receipt${o.receipt_emailed_at ? ' again' : ''}</button></div>
     <h3>Items</h3>${items.map((i) => `<div class="item"><img class="thumb" src="${esc(photo(i))}" alt=""><div class="grow"><b>${esc(i.name)}</b>${i.item_code ? ` <span class="pill">${esc(i.item_code)}</span>` : ''}<div class="mute small">${Number(i.qty)} × ${money(i.unit_price)}${Number(i.list_price) > Number(i.unit_price) ? ` <s>${money(i.list_price)}</s>` : ''}</div></div><b>${money(i.qty * i.unit_price)}</b></div>`).join('')}
     <div class="row sp mt small"><span>Subtotal</span><span>${money(o.subtotal)}</span></div><div class="row sp small"><span>Delivery</span><span>${money(o.delivery_fee)}</span></div>${Number(o.card_fee) > 0 ? `<div class="row sp small"><span>Card fee (small order)</span><span>${money(o.card_fee)}</span></div>` : ''}<div class="row sp"><b>Total</b><b style="font-size:20px">${money(o.total)}</b></div>
     ${o.pay_method === 'card' && (o.stripe_payment_intent || o.pay_status === 'unpaid') ? cardBox(o) : ''}

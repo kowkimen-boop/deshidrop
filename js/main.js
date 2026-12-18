@@ -267,7 +267,7 @@
   window.__resetProdPage = function () { prodPage = 0; };
   function prodGo(k) {
     prodPage = k; renderProducts(window.__currentProductLang || 'en', k > 0 ? 1 : -1);
-    const sec = document.getElementById('categories'); if (sec) sec.scrollIntoView({ block: 'start' });
+    if (window.__scrollToMenu) window.__scrollToMenu(); else { const sec = document.getElementById('categories'); if (sec) sec.scrollIntoView({ block: 'start' }); }
   }
   if (prodPager) prodPager.addEventListener('click', (e) => { const b = e.target.closest('[data-pg]'); if (b && !b.disabled) prodGo(+b.dataset.pg); });
   function renderProducts(lang, dir) {
